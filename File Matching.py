@@ -1,66 +1,66 @@
 ##########################################
-# File Comparison Tool - Starter Code
-# This program reads two source texts, 
-# compares them word-for-word, calculates 
-# the match percentage, and prints matches.
+# Course Competency Matcher
+# Scans entire files for a specific list
+# of required math concepts to determine 
+# course equivalency.
 ##########################################
 
-# We should figure out if there is a way to make the program know which .txt files to pull to compare School 1 syllabus to UT syllabus.
-# Or if there is a way to get it tp pull it from the web in some other format. For now, we have .txt
-# Set the filenames you want to compare.
+# This is where we upload the two syllibi that are being compared.
 
-# Make sure this program is saved in the same file that the two .txt files being compared are saved. 
-filename1 = "pickanysyllabus.txt"
-filename2 = "UTsyllabus.txt"
+filename1 = "MAT 260 CALCULUS I UTAMPA.txt"
+filename2 = "Florida Southwestern State College MAC 2311.txt"
 
-stop_words = {"the", "and", "in", "is", "or", "to", "of", "it", "a", "it's", "but", "was", "when", "which", "on", "be", "will", "been",
-              "that", "as", "had", "not", "from", "this", "so", "were", "could", "have", "more", "would", "some", "now", "with",
-              "without", "for", "these"}
+# We should probably work on this part more. 
+# Keep these lowercase when inputting. 
+required_concepts = [
+    "limits",
+    "analytical strategies",
+    "continuity",
+    "continuous",
+    "derivatives of functions"
+    "discontinuity",
+    "discontinuous", 
+    "differentiation", 
+    "basic integration", 
+    "polynomials", 
+    "trigonometric functions", 
+    "exponential functions", 
+    "logarithmic functions", 
+    "related rates", 
+    "optimization", 
+    "fundamental theorem of calculus"
+]
 
-def get_words_from_file(filename):
-    """Reads a file, converts to lowercase, and splits into a list of words."""
-    with open(filename, "r") as f:
-        text = f.read()
-        text = text.lower()
-        
-        # Split into all words
-        all_words = text.split()
-        
-        # List comprehension to keep only the words not in our stop_words set
-        filtered_words = [word for word in all_words if word not in stop_words]
-        
-        return filtered_words
+def get_file_text(filename):
+    """Reads the entire file and converts it to lowercase."""
+    with open(filename, "r", encoding="utf-8") as f:
+        return f.read().lower()
 
 ########
 # MAIN #
 ########
 
-# 1. Get the word lists from both files
-words1 = get_words_from_file(filename1)
-words2 = get_words_from_file(filename2)
+# 1. Grab the full, raw, lowercased text of both files
+text1 = get_file_text(filename1)
+text2 = get_file_text(filename2)
 
-# 2. Track the matching words
-matched_words = []
+# 2. Track which concepts appear in BOTH files
+shared_concepts = []
 
-# 3. Compare word-for-word (positionally)
-# zip() pairs up the elements: (words1[0], words2[0]), (words1[1], words2[1])...
-# It automatically stops at the end of the shorter list.
-for w1, w2 in zip(words1, words2):
-    if w1 == w2:
-        matched_words.append(w1)
+# 3. Check each concept in our rubric
+for concept in required_concepts:
+    if concept in text1 and concept in text2:
+        shared_concepts.append(concept)
 
-# 4. Calculate the match percentage
-# Use the length of the longer file as the denominator to ensure an accurate 
-# percentage if the files are different lengths.
-max_length = max(len(words1), len(words2))
-
-if max_length > 0:
-    match_percentage = (len(matched_words) / max_length) * 100
+# 4. Calculate the percentage based on the preset list
+if len(required_concepts) > 0:
+    match_percentage = (len(shared_concepts) / len(required_concepts)) * 100
 else:
     match_percentage = 0.0
 
 # 5. Print the results
-print(f"Match Percentage: {match_percentage:.2f}%")
-print(f"Total Matches: {len(matched_words)}")
-print("\nMatched Words:")
-print(matched_words)
+print(f"Competency Match: {match_percentage:.2f}%")
+print(f"Concepts Found in Both Syllabi: {len(shared_concepts)} out of {len(required_concepts)}")
+print("\nShared Concepts:")
+for concept in shared_concepts:
+    print(f"- {concept.title()}")

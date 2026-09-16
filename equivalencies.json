@@ -1,48 +1,5 @@
 {
-  "odata.metadata": "https://courseatlasservices.azurewebsites.net/services/CourseAtlas.Service.V2.svc/$metadata#EquivalencySources&$select=Equivalency/EquivalencyId,Equivalency/SourceCourses/*,Equivalency/TargetCourses/*,Equivalency/SourceCourses/UnfilteredCourse/StartDate,Equivalency/SourceCourses/UnfilteredCourse/EndDate,Equivalency/TargetCourses/UnfilteredCourse/StartDate,Equivalency/TargetCourses/UnfilteredCourse/EndDate",
   "value": [
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 29797300,
-            "Prefix": "40603",
-            "Number": "",
-            "Title": "",
-            "Suffix": "",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 47530551,
-            "EquivalencySourcesId": 30120205
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1994-08-29T00:00:00",
-              "EndDate": "1994-12-15T00:00:00"
-            },
-            "EquivalencyId": 29797300,
-            "Prefix": "MKT",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "PRINC OF PURCHASING",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40612098,
-            "EquivalencyTargetsId": 30530625,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29797300
-      }
-    },
     {
       "Equivalency": {
         "SourceCourses": [
@@ -135,1310 +92,6 @@
               "StartDate": "2008-09-01T00:00:00",
               "EndDate": null
             },
-            "EquivalencyId": 29795216,
-            "Prefix": "ACG",
-            "Number": "2680",
-            "Title": "Introduction to Forensic Accounting",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39711687,
-            "EquivalencySourcesId": 30118121
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1994-08-29T00:00:00",
-              "EndDate": "1994-12-15T00:00:00"
-            },
-            "EquivalencyId": 29795216,
-            "Prefix": "ACC",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "MATERIAL ACCOUNTING",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40611594,
-            "EquivalencyTargetsId": 30528541,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29795216
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 33459554,
-            "Prefix": "AMH",
-            "Number": "2010",
-            "Title": "United States History to 1865",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39776360,
-            "EquivalencySourcesId": 33830307
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 33459554,
-            "Prefix": "HIS",
-            "Number": "122",
-            "Suffix": "",
-            "Title": "",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 47786532,
-            "EquivalencyTargetsId": 34411636,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 33459554
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 33459555,
-            "Prefix": "AMH",
-            "Number": "2020",
-            "Title": "United States History From 1865 to the Present",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39776361,
-            "EquivalencySourcesId": 33830308
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 33459555,
-            "Prefix": "HIS",
-            "Number": "123",
-            "Suffix": "",
-            "Title": "",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 47810257,
-            "EquivalencyTargetsId": 34411637,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 33459555
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29786709,
-            "Prefix": "AMH",
-            "Number": "2070",
-            "Title": "History of Florida",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39711712,
-            "EquivalencySourcesId": 30109614
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1994-08-29T00:00:00",
-              "EndDate": "1994-12-15T00:00:00"
-            },
-            "EquivalencyId": 29786709,
-            "Prefix": "HIS",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "CHINA TODAY *",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40611988,
-            "EquivalencyTargetsId": 30520033,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29786709
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29782244,
-            "Prefix": "AML",
-            "Number": "2020",
-            "Title": "American Literature:1900 to the Present",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39711750,
-            "EquivalencySourcesId": 30105149
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2020-08-20T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29782244,
-            "Prefix": "LIT",
-            "Number": "209",
-            "Suffix": null,
-            "Title": "American Literature II",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "4.00",
-            "CourseId": 47529914,
-            "EquivalencyTargetsId": 30515568,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29782244
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 35600007,
-            "Prefix": "AST",
-            "Number": "1002",
-            "Title": "Introduction to Astronomy",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39711766,
-            "EquivalencySourcesId": 35990642
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2024-08-15T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 35600007,
-            "Prefix": "AST",
-            "Number": "126",
-            "Suffix": null,
-            "Title": "Introduction to Astronomy",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 48618438,
-            "EquivalencyTargetsId": 36756402,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 35600007
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
-            },
-            "EquivalencyId": 35600008,
-            "Prefix": "BSC",
-            "Number": "1005",
-            "Title": "Life in Its Biological Environment",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 36471460,
-            "EquivalencySourcesId": 35990643
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2024-08-15T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 35600008,
-            "Prefix": "BIO",
-            "Number": "124",
-            "Suffix": null,
-            "Title": "Life Sciences",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 48618439,
-            "EquivalencyTargetsId": 36756403,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 35600008
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 36975064,
-            "Prefix": "BSC",
-            "Number": "2010",
-            "Title": "PRINC OF BIOLOGY I",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 40655320,
-            "EquivalencySourcesId": 37379210
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2018-08-27T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36975064,
-            "Prefix": "BIO",
-            "Number": "198",
-            "Suffix": null,
-            "Title": "General Biology I",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 45956428,
-            "EquivalencyTargetsId": 38295069,
-            "Hours": null
-          },
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 36975064,
-            "Prefix": "BIO",
-            "Number": "198L",
-            "Suffix": null,
-            "Title": "",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 45540683,
-            "EquivalencyTargetsId": 38295070,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 36975064
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36974763,
-            "Prefix": "BSC",
-            "Number": "2010C",
-            "Title": "Principles of Biology I",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39711700,
-            "EquivalencySourcesId": 37378909
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2018-08-27T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36974763,
-            "Prefix": "BIO",
-            "Number": "198",
-            "Suffix": null,
-            "Title": "General Biology I",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 45956428,
-            "EquivalencyTargetsId": 38294467,
-            "Hours": null
-          },
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 36974763,
-            "Prefix": "BIO",
-            "Number": "198L",
-            "Suffix": null,
-            "Title": "",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 45540683,
-            "EquivalencyTargetsId": 38294468,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 36974763
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36974516,
-            "Prefix": "BSC",
-            "Number": "2011C",
-            "Title": "Principles of Biology II",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39711799,
-            "EquivalencySourcesId": 37378662
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2018-08-27T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36974516,
-            "Prefix": "BIO",
-            "Number": "199",
-            "Suffix": null,
-            "Title": "General Biology II",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 45956430,
-            "EquivalencyTargetsId": 38293973,
-            "Hours": null
-          },
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 36974516,
-            "Prefix": "BIO",
-            "Number": "199L",
-            "Suffix": null,
-            "Title": "",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 45521928,
-            "EquivalencyTargetsId": 38293974,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 36974516
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
-            },
-            "EquivalencyId": 29793417,
-            "Prefix": "BSC",
-            "Number": "2050",
-            "Title": "Biology of Environmental Systems",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 36471457,
-            "EquivalencySourcesId": 30116322
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 29793417,
-            "Prefix": "ENS",
-            "Number": "112",
-            "Suffix": null,
-            "Title": "",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 45690179,
-            "EquivalencyTargetsId": 30526742,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29793417
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 36975075,
-            "Prefix": "BSC",
-            "Number": "2085",
-            "Title": "HUM AN & PHY I",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 40655263,
-            "EquivalencySourcesId": 37379221
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36975075,
-            "Prefix": "HSC",
-            "Number": "230",
-            "Suffix": null,
-            "Title": "Human Anatomy and Physiology I",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 40636816,
-            "EquivalencyTargetsId": 38295091,
-            "Hours": null
-          },
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36975075,
-            "Prefix": "HSC",
-            "Number": "234",
-            "Suffix": null,
-            "Title": "Human Anatomy and Physiology I Laboratory",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "1.00",
-            "CourseId": 40636818,
-            "EquivalencyTargetsId": 38295092,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 36975075
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 29785802,
-            "Prefix": "BSC",
-            "Number": "2085L",
-            "Title": "",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 45766058,
-            "EquivalencySourcesId": 30108707
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29785802,
-            "Prefix": "HSC",
-            "Number": "234",
-            "Suffix": null,
-            "Title": "Human Anatomy and Physiology I Laboratory",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "1.00",
-            "CourseId": 40636818,
-            "EquivalencyTargetsId": 30519126,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29785802
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 36974762,
-            "Prefix": "BSC",
-            "Number": "2086",
-            "Title": "HUM AN & PHY II",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 40655264,
-            "EquivalencySourcesId": 37378908
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36974762,
-            "Prefix": "HSC",
-            "Number": "231",
-            "Suffix": null,
-            "Title": "Human Anatomy and Physiology II",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 40636817,
-            "EquivalencyTargetsId": 38294465,
-            "Hours": null
-          },
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36974762,
-            "Prefix": "HSC",
-            "Number": "235",
-            "Suffix": null,
-            "Title": "Human Anatomy and Physiology II Laboratory",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "1.00",
-            "CourseId": 40636819,
-            "EquivalencyTargetsId": 38294466,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 36974762
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
-            },
-            "EquivalencyId": 36975419,
-            "Prefix": "BSC",
-            "Number": "2086C",
-            "Title": "Human Anatomy and Physiology II",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 36471459,
-            "EquivalencySourcesId": 37379565
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36975419,
-            "Prefix": "HSC",
-            "Number": "231",
-            "Suffix": null,
-            "Title": "Human Anatomy and Physiology II",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 40636817,
-            "EquivalencyTargetsId": 38295779,
-            "Hours": null
-          },
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36975419,
-            "Prefix": "HSC",
-            "Number": "235",
-            "Suffix": null,
-            "Title": "Human Anatomy and Physiology II Laboratory",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "1.00",
-            "CourseId": 40636819,
-            "EquivalencyTargetsId": 38295780,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 36975419
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 29786710,
-            "Prefix": "CCJ",
-            "Number": "2010",
-            "Title": "",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 45790411,
-            "EquivalencySourcesId": 30109615
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29786710,
-            "Prefix": "CRM",
-            "Number": "101",
-            "Suffix": null,
-            "Title": "Introduction to Criminology",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "4.00",
-            "CourseId": 40636201,
-            "EquivalencyTargetsId": 30520034,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29786710
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
-            },
-            "EquivalencyId": 29785803,
-            "Prefix": "CGS",
-            "Number": "1100",
-            "Title": "Microcomputer Applications for Business and Economics",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 36557489,
-            "EquivalencySourcesId": 30108708
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 29785803,
-            "Prefix": "BAC",
-            "Number": "100",
-            "Suffix": null,
-            "Title": "",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 45521912,
-            "EquivalencyTargetsId": 30519127,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29785803
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 35600191,
-            "Prefix": "CHM",
-            "Number": "1025",
-            "Title": "GENERAL CHEMISTRY",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 40655323,
-            "EquivalencySourcesId": 35990446
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2024-08-15T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 35600191,
-            "Prefix": "CHE",
-            "Number": "128",
-            "Suffix": null,
-            "Title": "Introductory Chemistry",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 48618442,
-            "EquivalencyTargetsId": 36756262,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 35600191
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 29786711,
-            "Prefix": "CHM",
-            "Number": "2045",
-            "Title": "GEN CHEM AND QUAL",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 40655266,
-            "EquivalencySourcesId": 30109616
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2014-08-15T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29786711,
-            "Prefix": "CHE",
-            "Number": "153L",
-            "Suffix": null,
-            "Title": "General Chemistry I Laboratory",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "1.00",
-            "CourseId": 44443511,
-            "EquivalencyTargetsId": 30520035,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29786711
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36975157,
-            "Prefix": "CHM",
-            "Number": "2045C",
-            "Title": "General Chemistry and Qualitative Analysis I",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39711959,
-            "EquivalencySourcesId": 37379303
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36975157,
-            "Prefix": "CHE",
-            "Number": "152",
-            "Suffix": null,
-            "Title": "General Chemistry I",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 40636093,
-            "EquivalencyTargetsId": 38295255,
-            "Hours": null
-          },
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2014-08-15T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36975157,
-            "Prefix": "CHE",
-            "Number": "153L",
-            "Suffix": null,
-            "Title": "General Chemistry I Laboratory",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "1.00",
-            "CourseId": 44443511,
-            "EquivalencyTargetsId": 38295256,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 36975157
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
-            },
-            "EquivalencyId": 36975210,
-            "Prefix": "CHM",
-            "Number": "2046C",
-            "Title": "General Chemistry and Qualitative Analysis II",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 36524874,
-            "EquivalencySourcesId": 37379356
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36975210,
-            "Prefix": "CHE",
-            "Number": "154",
-            "Suffix": null,
-            "Title": "General Chemistry II",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 40636095,
-            "EquivalencyTargetsId": 38295361,
-            "Hours": null
-          },
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2014-08-15T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36975210,
-            "Prefix": "CHE",
-            "Number": "155L",
-            "Suffix": null,
-            "Title": "General Chemistry II Laboratory",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "1.00",
-            "CourseId": 44443512,
-            "EquivalencyTargetsId": 38295362,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 36975210
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 36975155,
-            "Prefix": "CHM",
-            "Number": "2210",
-            "Title": "",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 45866201,
-            "EquivalencySourcesId": 37379301
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36975155,
-            "Prefix": "CHE",
-            "Number": "232",
-            "Suffix": null,
-            "Title": "Organic Chemistry I",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 40636100,
-            "EquivalencyTargetsId": 38295251,
-            "Hours": null
-          },
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2014-08-15T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36975155,
-            "Prefix": "CHE",
-            "Number": "233L",
-            "Suffix": null,
-            "Title": "Organic Chemistry I Laboratory",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "1.00",
-            "CourseId": 44443513,
-            "EquivalencyTargetsId": 38295252,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 36975155
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 36975156,
-            "Prefix": "CHM",
-            "Number": "2211",
-            "Title": "",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 45866174,
-            "EquivalencySourcesId": 37379302
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2020-08-20T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36975156,
-            "Prefix": "CHE",
-            "Number": "234",
-            "Suffix": null,
-            "Title": "Organic Chemistry II",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 47529507,
-            "EquivalencyTargetsId": 38295253,
-            "Hours": null
-          },
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2020-08-20T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36975156,
-            "Prefix": "CHE",
-            "Number": "235L",
-            "Suffix": null,
-            "Title": "Organic Chemistry II Laboratory",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "1.00",
-            "CourseId": 47529508,
-            "EquivalencyTargetsId": 38295254,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 36975156
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 35435828,
-            "Prefix": "CJJ",
-            "Number": "2002",
-            "Title": "",
-            "Suffix": "",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 48564162,
-            "EquivalencySourcesId": 35824702
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 35435828,
-            "Prefix": "CRM",
-            "Number": "212",
-            "Suffix": null,
-            "Title": "Juvenile Delinquency",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "4.00",
-            "CourseId": 40636208,
-            "EquivalencyTargetsId": 36563427,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 35435828
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 36313539,
-            "Prefix": "CJL",
-            "Number": "1500",
-            "Title": "",
-            "Suffix": "",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 48740531,
-            "EquivalencySourcesId": 36711810
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2024-08-20T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36313539,
-            "Prefix": "CRM",
-            "Number": "220",
-            "Suffix": null,
-            "Title": "Introduction to US Courts",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "4.00",
-            "CourseId": 48618229,
-            "EquivalencyTargetsId": 37574657,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 36313539
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 35423508,
-            "Prefix": "COP",
-            "Number": "1000",
-            "Title": "Introduction to Programming and Algorithm Design",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39711964,
-            "EquivalencySourcesId": 35812293
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 35423508,
-            "Prefix": "UTAMPA",
-            "Number": "200",
-            "Suffix": "",
-            "Title": "",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 47969868,
-            "EquivalencyTargetsId": 36549154,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 35423508
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29786712,
-            "Prefix": "CRW",
-            "Number": "2001",
-            "Title": "Creative Writing",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39712018,
-            "EquivalencySourcesId": 30109617
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29786712,
-            "Prefix": "WRI",
-            "Number": "200",
-            "Suffix": null,
-            "Title": "Introduction to Creative Writing",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "4.00",
-            "CourseId": 40618786,
-            "EquivalencyTargetsId": 30520036,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29786712
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
             "EquivalencyId": 29777502,
             "Prefix": "DEP",
             "Number": "2004",
@@ -1471,48 +124,6 @@
           }
         ],
         "EquivalencyId": 29777502
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 34128807,
-            "Prefix": "ECO",
-            "Number": "1931",
-            "Title": "",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 45791871,
-            "EquivalencySourcesId": 34505370
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1999-08-30T00:00:00",
-              "EndDate": "1999-12-16T00:00:00"
-            },
-            "EquivalencyId": 34128807,
-            "Prefix": "BUS",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "BEGIN TYPING",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40623446,
-            "EquivalencyTargetsId": 35164165,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 34128807
       }
     },
     {
@@ -1646,300 +257,6 @@
         "SourceCourses": [
           {
             "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
-            },
-            "EquivalencyId": 29780864,
-            "Prefix": "ENC",
-            "Number": "1102",
-            "Title": "Writing About Non-Fiction",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 36557411,
-            "EquivalencySourcesId": 30103769
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2014-08-15T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29780864,
-            "Prefix": "AWR",
-            "Number": "201",
-            "Suffix": null,
-            "Title": "Writing and Research: The Local and the Global",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "4.00",
-            "CourseId": 44443507,
-            "EquivalencyTargetsId": 30514188,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29780864
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29786713,
-            "Prefix": "ENG",
-            "Number": "1100",
-            "Title": "Introduction to Film",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39712184,
-            "EquivalencySourcesId": 30109618
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1999-08-30T00:00:00",
-              "EndDate": "1999-12-16T00:00:00"
-            },
-            "EquivalencyId": 29786713,
-            "Prefix": "LIT",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "SWEDISH LITERATURE",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40627819,
-            "EquivalencyTargetsId": 30520037,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29786713
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 29786714,
-            "Prefix": "ENG",
-            "Number": "2100",
-            "Title": "",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 45790412,
-            "EquivalencySourcesId": 30109619
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1999-08-30T00:00:00",
-              "EndDate": "1999-12-16T00:00:00"
-            },
-            "EquivalencyId": 29786714,
-            "Prefix": "LIT",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "SWEDISH LITERATURE",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40627819,
-            "EquivalencyTargetsId": 30520038,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29786714
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29782245,
-            "Prefix": "ESC",
-            "Number": "1000",
-            "Title": "Earth and Space Science",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39712090,
-            "EquivalencySourcesId": 30105150
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1993-08-30T00:00:00",
-              "EndDate": "1993-12-16T00:00:00"
-            },
-            "EquivalencyId": 29782245,
-            "Prefix": "PHY",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "EARTH SCIENCE W/LAB",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40611452,
-            "EquivalencyTargetsId": 30515569,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29782245
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29782246,
-            "Prefix": "ESC",
-            "Number": "1000L",
-            "Title": "Earth and Space Science Laboratory",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39712185,
-            "EquivalencySourcesId": 30105151
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1993-08-30T00:00:00",
-              "EndDate": "1993-12-16T00:00:00"
-            },
-            "EquivalencyId": 29782246,
-            "Prefix": "PHY",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "EARTH SCIENCE W/LAB",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40611452,
-            "EquivalencyTargetsId": 30515570,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29782246
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
-            },
-            "EquivalencyId": 29795217,
-            "Prefix": "FIN",
-            "Number": "2000",
-            "Title": "Principles of Finance",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 36524658,
-            "EquivalencySourcesId": 30118122
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1995-08-28T00:00:00",
-              "EndDate": "1995-12-14T00:00:00"
-            },
-            "EquivalencyId": 29795217,
-            "Prefix": "FIN",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "PERSONAL FINANCE",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40612717,
-            "EquivalencyTargetsId": 30528542,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29795217
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 29795218,
-            "Prefix": "FIN",
-            "Number": "3400",
-            "Title": "",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 47417477,
-            "EquivalencySourcesId": 30118123
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1995-08-28T00:00:00",
-              "EndDate": "1995-12-14T00:00:00"
-            },
-            "EquivalencyId": 29795218,
-            "Prefix": "FIN",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "PERSONAL FINANCE",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40612717,
-            "EquivalencyTargetsId": 30528543,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29795218
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
               "StartDate": "2008-09-01T00:00:00",
               "EndDate": null
             },
@@ -1975,384 +292,6 @@
           }
         ],
         "EquivalencyId": 29777506
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29795219,
-            "Prefix": "GEB",
-            "Number": "1011",
-            "Title": "Introduction to Business",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39776949,
-            "EquivalencySourcesId": 30118124
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2013-08-26T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29795219,
-            "Prefix": "BUS",
-            "Number": "101",
-            "Suffix": null,
-            "Title": "Introduction to Global Business",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "4.00",
-            "CourseId": 44151863,
-            "EquivalencyTargetsId": 30528544,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29795219
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 29795220,
-            "Prefix": "GEB",
-            "Number": "2930",
-            "Title": "",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 47417478,
-            "EquivalencySourcesId": 30118125
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1999-08-30T00:00:00",
-              "EndDate": "1999-12-16T00:00:00"
-            },
-            "EquivalencyId": 29795220,
-            "Prefix": "BUS",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "BEGIN TYPING",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40623446,
-            "EquivalencyTargetsId": 30528545,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29795220
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 29795221,
-            "Prefix": "GEB",
-            "Number": "3213",
-            "Title": "",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 47417479,
-            "EquivalencySourcesId": 30118126
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2000-08-28T00:00:00",
-              "EndDate": "2000-12-14T00:00:00"
-            },
-            "EquivalencyId": 29795221,
-            "Prefix": "WRI",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "EXPOSIT WRITING",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40613679,
-            "EquivalencyTargetsId": 30528546,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29795221
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29797309,
-            "Prefix": "GLY",
-            "Number": "1010C",
-            "Title": "Physical Geology and Laboratory",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39712331,
-            "EquivalencySourcesId": 30120214
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1993-08-30T00:00:00",
-              "EndDate": "1993-12-16T00:00:00"
-            },
-            "EquivalencyId": 29797309,
-            "Prefix": "PHY",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "EARTH SCIENCE W/LAB",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40611452,
-            "EquivalencyTargetsId": 30530634,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29797309
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
-            },
-            "EquivalencyId": 29782463,
-            "Prefix": "HUM",
-            "Number": "2020",
-            "Title": "Humanities Forum",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 36524549,
-            "EquivalencySourcesId": 30105368
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1994-08-29T00:00:00",
-              "EndDate": "1994-12-15T00:00:00"
-            },
-            "EquivalencyId": 29782463,
-            "Prefix": "HUM",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "HUMANITIES FOUNDATIONS",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40611990,
-            "EquivalencyTargetsId": 30515787,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29782463
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
-            },
-            "EquivalencyId": 29780363,
-            "Prefix": "HUM",
-            "Number": "2210",
-            "Title": "Humanities:The Foundations",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 36524550,
-            "EquivalencySourcesId": 30103268
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2001-08-27T00:00:00",
-              "EndDate": "2001-12-13T00:00:00"
-            },
-            "EquivalencyId": 29780363,
-            "Prefix": "HUM",
-            "Number": "IG",
-            "Suffix": null,
-            "Title": "HMNTIES:RNSCE-PRST (IG)",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40614195,
-            "EquivalencyTargetsId": 30513687,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29780363
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
-            },
-            "EquivalencyId": 36662808,
-            "Prefix": "HUN",
-            "Number": "1201",
-            "Title": "Human Nutrition",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 36524545,
-            "EquivalencySourcesId": 37064630
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36662808,
-            "Prefix": "HSC",
-            "Number": "203",
-            "Suffix": null,
-            "Title": "Nutrition",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 40636814,
-            "EquivalencyTargetsId": 37965931,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 36662808
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29789161,
-            "Prefix": "INR",
-            "Number": "2002",
-            "Title": "International Relations",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39712350,
-            "EquivalencySourcesId": 30112066
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 29789161,
-            "Prefix": "PSC",
-            "Number": "102",
-            "Suffix": null,
-            "Title": "",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 45718163,
-            "EquivalencyTargetsId": 30522486,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29789161
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
-            },
-            "EquivalencyId": 35441632,
-            "Prefix": "LIT",
-            "Number": "2000",
-            "Title": "Introduction to Literature:Writing About Fiction",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 36557350,
-            "EquivalencySourcesId": 35830551
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2021-08-20T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 35441632,
-            "Prefix": "LIT",
-            "Number": "120",
-            "Suffix": null,
-            "Title": "Introduction to Literary Studies",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "4.00",
-            "CourseId": 47686844,
-            "EquivalencyTargetsId": 36571365,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 35441632
       }
     },
     {
@@ -2528,132 +467,6 @@
         "SourceCourses": [
           {
             "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29789162,
-            "Prefix": "MAC",
-            "Number": "2312",
-            "Title": "Calculus With Analytic Geometry II",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39712362,
-            "EquivalencySourcesId": 30112067
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29789162,
-            "Prefix": "MAT",
-            "Number": "261",
-            "Suffix": null,
-            "Title": "Calculus II",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "4.00",
-            "CourseId": 40630543,
-            "EquivalencyTargetsId": 30522487,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29789162
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29795222,
-            "Prefix": "MAN",
-            "Number": "2021",
-            "Title": "Principles of Management",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39712422,
-            "EquivalencySourcesId": 30118127
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1999-08-30T00:00:00",
-              "EndDate": "1999-12-16T00:00:00"
-            },
-            "EquivalencyId": 29795222,
-            "Prefix": "BUS",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "BEGIN TYPING",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40623446,
-            "EquivalencyTargetsId": 30528547,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29795222
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 35423509,
-            "Prefix": "MAP",
-            "Number": "2302",
-            "Title": "Differential Equations",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39712423,
-            "EquivalencySourcesId": 35812294
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1993-08-30T00:00:00",
-              "EndDate": "1993-12-16T00:00:00"
-            },
-            "EquivalencyId": 35423509,
-            "Prefix": "MAT",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "LIBERAL ARTS MATHEMATICS II",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40611261,
-            "EquivalencyTargetsId": 36549155,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 35423509
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
               "StartDate": "2006-09-01T00:00:00",
               "EndDate": "2008-08-31T00:00:00"
             },
@@ -2689,48 +502,6 @@
           }
         ],
         "EquivalencyId": 29777512
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 35600009,
-            "Prefix": "MCB",
-            "Number": "2010",
-            "Title": "MICROBIOLOGY",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 40655326,
-            "EquivalencySourcesId": 35990205
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2024-08-15T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 35600009,
-            "Prefix": "BIO",
-            "Number": "183",
-            "Suffix": null,
-            "Title": "Microbiology for the Allied Health Sciences",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 48618440,
-            "EquivalencyTargetsId": 36755987,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 35600009
       }
     },
     {
@@ -2783,174 +554,6 @@
               "StartDate": null,
               "EndDate": null
             },
-            "EquivalencyId": 29788219,
-            "Prefix": "MUL",
-            "Number": "2010",
-            "Title": "",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 45846573,
-            "EquivalencySourcesId": 30111124
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1993-08-30T00:00:00",
-              "EndDate": "1993-12-16T00:00:00"
-            },
-            "EquivalencyId": 29788219,
-            "Prefix": "MUS",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "UM SINGERS",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40611372,
-            "EquivalencyTargetsId": 30521544,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29788219
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 35600220,
-            "Prefix": "OCB",
-            "Number": "2000",
-            "Title": "",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 45798755,
-            "EquivalencySourcesId": 35990764
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2024-08-15T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 35600220,
-            "Prefix": "MAR",
-            "Number": "126",
-            "Suffix": null,
-            "Title": "Marine Biology",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 48618393,
-            "EquivalencyTargetsId": 36756545,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 35600220
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 35600381,
-            "Prefix": "OCB",
-            "Number": "2000C",
-            "Title": "Fundamentals of Marine Biology",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39712620,
-            "EquivalencySourcesId": 35990511
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2024-08-15T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 35600381,
-            "Prefix": "MAR",
-            "Number": "126",
-            "Suffix": null,
-            "Title": "Marine Biology",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "3.00",
-            "CourseId": 48618393,
-            "EquivalencyTargetsId": 36756312,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 35600381
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2008-09-01T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 33821289,
-            "Prefix": "OCE",
-            "Number": "2001L",
-            "Title": "Oceanography Laboratory",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 39712621,
-            "EquivalencySourcesId": 34194673
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 33821289,
-            "Prefix": "UT",
-            "Number": "TR",
-            "Suffix": "",
-            "Title": "",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 47572886,
-            "EquivalencyTargetsId": 34810923,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 33821289
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
             "EquivalencyId": 29777516,
             "Prefix": "PEM",
             "Number": "2173",
@@ -2983,275 +586,6 @@
           }
         ],
         "EquivalencyId": 29777516
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
-            },
-            "EquivalencyId": 29791808,
-            "Prefix": "PHI",
-            "Number": "2010",
-            "Title": "Introduction to Philosophy",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 36524384,
-            "EquivalencySourcesId": 30114713
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29791808,
-            "Prefix": "PHL",
-            "Number": "200",
-            "Suffix": null,
-            "Title": "Introduction to Philosophy",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "4.00",
-            "CourseId": 40618499,
-            "EquivalencyTargetsId": 30525133,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29791808
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 29793418,
-            "Prefix": "PHI",
-            "Number": "2603",
-            "Title": "",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 47372858,
-            "EquivalencySourcesId": 30116323
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2016-08-29T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29793418,
-            "Prefix": "PHL",
-            "Number": "202",
-            "Suffix": null,
-            "Title": "Ethics",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "4.00",
-            "CourseId": 45523305,
-            "EquivalencyTargetsId": 30526743,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29793418
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 29793419,
-            "Prefix": "PHY",
-            "Number": "1020",
-            "Title": "",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 47372859,
-            "EquivalencySourcesId": 30116324
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1993-08-30T00:00:00",
-              "EndDate": "1993-12-16T00:00:00"
-            },
-            "EquivalencyId": 29793419,
-            "Prefix": "PHY",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "EARTH SCIENCE W/LAB",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40611452,
-            "EquivalencyTargetsId": 30526744,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29793419
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 36974805,
-            "Prefix": "PHY",
-            "Number": "2053",
-            "Title": "",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 45789969,
-            "EquivalencySourcesId": 37378951
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 36974805,
-            "Prefix": "PHY",
-            "Number": "200",
-            "Suffix": null,
-            "Title": "General Physics I",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "4.00",
-            "CourseId": 40618531,
-            "EquivalencyTargetsId": 38294551,
-            "Hours": null
-          },
-          {
-            "UnfilteredCourse": {
-              "StartDate": "1993-08-30T00:00:00",
-              "EndDate": "1993-12-16T00:00:00"
-            },
-            "EquivalencyId": 36974805,
-            "Prefix": "PHY",
-            "Number": "200L",
-            "Suffix": null,
-            "Title": "GENERAL PHYSICS I - LAB",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 40611448,
-            "EquivalencyTargetsId": 38294552,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 36974805
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
-            },
-            "EquivalencyId": 29786715,
-            "Prefix": "POS",
-            "Number": "2041",
-            "Title": "American Federal Government",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 36524369,
-            "EquivalencySourcesId": 30109620
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 29786715,
-            "Prefix": "PSC",
-            "Number": "101",
-            "Suffix": null,
-            "Title": "",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 45701470,
-            "EquivalencyTargetsId": 30520039,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29786715
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
-            },
-            "EquivalencyId": 29789163,
-            "Prefix": "PSY",
-            "Number": "1012",
-            "Title": "General Psychology",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 36524359,
-            "EquivalencySourcesId": 30112068
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": null,
-              "EndDate": null
-            },
-            "EquivalencyId": 29789163,
-            "Prefix": "PSY",
-            "Number": "101",
-            "Suffix": null,
-            "Title": "",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": null,
-            "CourseId": 45866187,
-            "EquivalencyTargetsId": 30522488,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29789163
       }
     },
     {
@@ -3472,48 +806,6 @@
               "StartDate": "2006-09-01T00:00:00",
               "EndDate": "2008-08-31T00:00:00"
             },
-            "EquivalencyId": 29791409,
-            "Prefix": "SPN",
-            "Number": "1120",
-            "Title": "Beginning Spanish I",
-            "Suffix": null,
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "MinimumGrade": "",
-            "CourseId": 36557268,
-            "EquivalencySourcesId": 30114314
-          }
-        ],
-        "TargetCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2009-10-21T00:00:00",
-              "EndDate": null
-            },
-            "EquivalencyId": 29791409,
-            "Prefix": "SPA",
-            "Number": "101",
-            "Suffix": null,
-            "Title": "Elementary Spanish I",
-            "WildcardRule": null,
-            "WildcardDescription": null,
-            "Credits": "4.00",
-            "CourseId": 40618659,
-            "EquivalencyTargetsId": 30524734,
-            "Hours": null
-          }
-        ],
-        "EquivalencyId": 29791409
-      }
-    },
-    {
-      "Equivalency": {
-        "SourceCourses": [
-          {
-            "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
-            },
             "EquivalencyId": 29777522,
             "Prefix": "SPN",
             "Number": "1121",
@@ -3546,6 +838,258 @@
           }
         ],
         "EquivalencyId": 29777522
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 29777523,
+            "Prefix": "STA",
+            "Number": "2023",
+            "Title": "Elementary Statistics",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36557253,
+            "EquivalencySourcesId": 30100428
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2014-08-15T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29777523,
+            "Prefix": "QMB",
+            "Number": "210",
+            "Suffix": null,
+            "Title": "Business Statistics and Analytics",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "4.00",
+            "CourseId": 44443537,
+            "EquivalencyTargetsId": 30510847,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29777523
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 29780363,
+            "Prefix": "HUM",
+            "Number": "2210",
+            "Title": "Humanities:The Foundations",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36524550,
+            "EquivalencySourcesId": 30103268
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2001-08-27T00:00:00",
+              "EndDate": "2001-12-13T00:00:00"
+            },
+            "EquivalencyId": 29780363,
+            "Prefix": "HUM",
+            "Number": "IG",
+            "Suffix": null,
+            "Title": "HMNTIES:RNSCE-PRST (IG)",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40614195,
+            "EquivalencyTargetsId": 30513687,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29780363
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 29780864,
+            "Prefix": "ENC",
+            "Number": "1102",
+            "Title": "Writing About Non-Fiction",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36557411,
+            "EquivalencySourcesId": 30103769
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2014-08-15T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29780864,
+            "Prefix": "AWR",
+            "Number": "201",
+            "Suffix": null,
+            "Title": "Writing and Research: The Local and the Global",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "4.00",
+            "CourseId": 44443507,
+            "EquivalencyTargetsId": 30514188,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29780864
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29782244,
+            "Prefix": "AML",
+            "Number": "2020",
+            "Title": "American Literature:1900 to the Present",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39711750,
+            "EquivalencySourcesId": 30105149
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2020-08-20T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29782244,
+            "Prefix": "LIT",
+            "Number": "209",
+            "Suffix": null,
+            "Title": "American Literature II",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "4.00",
+            "CourseId": 47529914,
+            "EquivalencyTargetsId": 30515568,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29782244
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29782245,
+            "Prefix": "ESC",
+            "Number": "1000",
+            "Title": "Earth and Space Science",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39712090,
+            "EquivalencySourcesId": 30105150
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1993-08-30T00:00:00",
+              "EndDate": "1993-12-16T00:00:00"
+            },
+            "EquivalencyId": 29782245,
+            "Prefix": "PHY",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "EARTH SCIENCE W/LAB",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40611452,
+            "EquivalencyTargetsId": 30515569,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29782245
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29782246,
+            "Prefix": "ESC",
+            "Number": "1000L",
+            "Title": "Earth and Space Science Laboratory",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39712185,
+            "EquivalencySourcesId": 30105151
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1993-08-30T00:00:00",
+              "EndDate": "1993-12-16T00:00:00"
+            },
+            "EquivalencyId": 29782246,
+            "Prefix": "PHY",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "EARTH SCIENCE W/LAB",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40611452,
+            "EquivalencyTargetsId": 30515570,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29782246
       }
     },
     {
@@ -3637,19 +1181,313 @@
         "SourceCourses": [
           {
             "UnfilteredCourse": {
-              "StartDate": "2006-09-01T00:00:00",
-              "EndDate": "2008-08-31T00:00:00"
+              "StartDate": null,
+              "EndDate": null
             },
-            "EquivalencyId": 29777523,
-            "Prefix": "STA",
-            "Number": "2023",
-            "Title": "Elementary Statistics",
+            "EquivalencyId": 29782249,
+            "Prefix": "WOH",
+            "Number": "1022",
+            "Title": "",
             "Suffix": null,
             "WildcardRule": null,
             "WildcardDescription": null,
             "MinimumGrade": "",
-            "CourseId": 36557253,
-            "EquivalencySourcesId": 30100428
+            "CourseId": 45663654,
+            "EquivalencySourcesId": 30105154
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29782249,
+            "Prefix": "HIS",
+            "Number": "103",
+            "Suffix": null,
+            "Title": "World History from 1500 to the Present",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "4.00",
+            "CourseId": 40636745,
+            "EquivalencyTargetsId": 30515573,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29782249
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 29782463,
+            "Prefix": "HUM",
+            "Number": "2020",
+            "Title": "Humanities Forum",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36524549,
+            "EquivalencySourcesId": 30105368
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1994-08-29T00:00:00",
+              "EndDate": "1994-12-15T00:00:00"
+            },
+            "EquivalencyId": 29782463,
+            "Prefix": "HUM",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "HUMANITIES FOUNDATIONS",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40611990,
+            "EquivalencyTargetsId": 30515787,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29782463
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29785802,
+            "Prefix": "BSC",
+            "Number": "2085L",
+            "Title": "",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 45766058,
+            "EquivalencySourcesId": 30108707
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29785802,
+            "Prefix": "HSC",
+            "Number": "234",
+            "Suffix": null,
+            "Title": "Human Anatomy and Physiology I Laboratory",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "1.00",
+            "CourseId": 40636818,
+            "EquivalencyTargetsId": 30519126,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29785802
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 29785803,
+            "Prefix": "CGS",
+            "Number": "1100",
+            "Title": "Microcomputer Applications for Business and Economics",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36557489,
+            "EquivalencySourcesId": 30108708
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29785803,
+            "Prefix": "BAC",
+            "Number": "100",
+            "Suffix": null,
+            "Title": "",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 45521912,
+            "EquivalencyTargetsId": 30519127,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29785803
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29785804,
+            "Prefix": "SYG",
+            "Number": "2430",
+            "Title": "Marriage and Family",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39777558,
+            "EquivalencySourcesId": 30108709
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2000-08-28T00:00:00",
+              "EndDate": "2000-12-14T00:00:00"
+            },
+            "EquivalencyId": 29785804,
+            "Prefix": "SSC",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "MEXICAN CULTURE",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40613660,
+            "EquivalencyTargetsId": 30519128,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29785804
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29786709,
+            "Prefix": "AMH",
+            "Number": "2070",
+            "Title": "History of Florida",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39711712,
+            "EquivalencySourcesId": 30109614
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1994-08-29T00:00:00",
+              "EndDate": "1994-12-15T00:00:00"
+            },
+            "EquivalencyId": 29786709,
+            "Prefix": "HIS",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "CHINA TODAY *",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40611988,
+            "EquivalencyTargetsId": 30520033,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29786709
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29786710,
+            "Prefix": "CCJ",
+            "Number": "2010",
+            "Title": "",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 45790411,
+            "EquivalencySourcesId": 30109615
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29786710,
+            "Prefix": "CRM",
+            "Number": "101",
+            "Suffix": null,
+            "Title": "Introduction to Criminology",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "4.00",
+            "CourseId": 40636201,
+            "EquivalencyTargetsId": 30520034,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29786710
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29786711,
+            "Prefix": "CHM",
+            "Number": "2045",
+            "Title": "GEN CHEM AND QUAL",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 40655266,
+            "EquivalencySourcesId": 30109616
           }
         ],
         "TargetCourses": [
@@ -3658,20 +1496,944 @@
               "StartDate": "2014-08-15T00:00:00",
               "EndDate": null
             },
-            "EquivalencyId": 29777523,
-            "Prefix": "QMB",
-            "Number": "210",
+            "EquivalencyId": 29786711,
+            "Prefix": "CHE",
+            "Number": "153L",
             "Suffix": null,
-            "Title": "Business Statistics and Analytics",
+            "Title": "General Chemistry I Laboratory",
             "WildcardRule": null,
             "WildcardDescription": null,
-            "Credits": "4.00",
-            "CourseId": 44443537,
-            "EquivalencyTargetsId": 30510847,
+            "Credits": "1.00",
+            "CourseId": 44443511,
+            "EquivalencyTargetsId": 30520035,
             "Hours": null
           }
         ],
-        "EquivalencyId": 29777523
+        "EquivalencyId": 29786711
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29786712,
+            "Prefix": "CRW",
+            "Number": "2001",
+            "Title": "Creative Writing",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39712018,
+            "EquivalencySourcesId": 30109617
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29786712,
+            "Prefix": "WRI",
+            "Number": "200",
+            "Suffix": null,
+            "Title": "Introduction to Creative Writing",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "4.00",
+            "CourseId": 40618786,
+            "EquivalencyTargetsId": 30520036,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29786712
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29786713,
+            "Prefix": "ENG",
+            "Number": "1100",
+            "Title": "Introduction to Film",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39712184,
+            "EquivalencySourcesId": 30109618
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1999-08-30T00:00:00",
+              "EndDate": "1999-12-16T00:00:00"
+            },
+            "EquivalencyId": 29786713,
+            "Prefix": "LIT",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "SWEDISH LITERATURE",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40627819,
+            "EquivalencyTargetsId": 30520037,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29786713
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29786714,
+            "Prefix": "ENG",
+            "Number": "2100",
+            "Title": "",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 45790412,
+            "EquivalencySourcesId": 30109619
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1999-08-30T00:00:00",
+              "EndDate": "1999-12-16T00:00:00"
+            },
+            "EquivalencyId": 29786714,
+            "Prefix": "LIT",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "SWEDISH LITERATURE",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40627819,
+            "EquivalencyTargetsId": 30520038,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29786714
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 29786715,
+            "Prefix": "POS",
+            "Number": "2041",
+            "Title": "American Federal Government",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36524369,
+            "EquivalencySourcesId": 30109620
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29786715,
+            "Prefix": "PSC",
+            "Number": "101",
+            "Suffix": null,
+            "Title": "",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 45701470,
+            "EquivalencyTargetsId": 30520039,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29786715
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29788219,
+            "Prefix": "MUL",
+            "Number": "2010",
+            "Title": "",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 45846573,
+            "EquivalencySourcesId": 30111124
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1993-08-30T00:00:00",
+              "EndDate": "1993-12-16T00:00:00"
+            },
+            "EquivalencyId": 29788219,
+            "Prefix": "MUS",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "UM SINGERS",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40611372,
+            "EquivalencyTargetsId": 30521544,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29788219
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29789161,
+            "Prefix": "INR",
+            "Number": "2002",
+            "Title": "International Relations",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39712350,
+            "EquivalencySourcesId": 30112066
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29789161,
+            "Prefix": "PSC",
+            "Number": "102",
+            "Suffix": null,
+            "Title": "",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 45718163,
+            "EquivalencyTargetsId": 30522486,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29789161
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29789162,
+            "Prefix": "MAC",
+            "Number": "2312",
+            "Title": "Calculus With Analytic Geometry II",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39712362,
+            "EquivalencySourcesId": 30112067
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29789162,
+            "Prefix": "MAT",
+            "Number": "261",
+            "Suffix": null,
+            "Title": "Calculus II",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "4.00",
+            "CourseId": 40630543,
+            "EquivalencyTargetsId": 30522487,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29789162
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 29789163,
+            "Prefix": "PSY",
+            "Number": "1012",
+            "Title": "General Psychology",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36524359,
+            "EquivalencySourcesId": 30112068
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29789163,
+            "Prefix": "PSY",
+            "Number": "101",
+            "Suffix": null,
+            "Title": "",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 45866187,
+            "EquivalencyTargetsId": 30522488,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29789163
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 29791409,
+            "Prefix": "SPN",
+            "Number": "1120",
+            "Title": "Beginning Spanish I",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36557268,
+            "EquivalencySourcesId": 30114314
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29791409,
+            "Prefix": "SPA",
+            "Number": "101",
+            "Suffix": null,
+            "Title": "Elementary Spanish I",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "4.00",
+            "CourseId": 40618659,
+            "EquivalencyTargetsId": 30524734,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29791409
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 29791808,
+            "Prefix": "PHI",
+            "Number": "2010",
+            "Title": "Introduction to Philosophy",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36524384,
+            "EquivalencySourcesId": 30114713
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29791808,
+            "Prefix": "PHL",
+            "Number": "200",
+            "Suffix": null,
+            "Title": "Introduction to Philosophy",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "4.00",
+            "CourseId": 40618499,
+            "EquivalencyTargetsId": 30525133,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29791808
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 29793417,
+            "Prefix": "BSC",
+            "Number": "2050",
+            "Title": "Biology of Environmental Systems",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36471457,
+            "EquivalencySourcesId": 30116322
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29793417,
+            "Prefix": "ENS",
+            "Number": "112",
+            "Suffix": null,
+            "Title": "",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 45690179,
+            "EquivalencyTargetsId": 30526742,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29793417
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29793418,
+            "Prefix": "PHI",
+            "Number": "2603",
+            "Title": "",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 47372858,
+            "EquivalencySourcesId": 30116323
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2016-08-29T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29793418,
+            "Prefix": "PHL",
+            "Number": "202",
+            "Suffix": null,
+            "Title": "Ethics",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "4.00",
+            "CourseId": 45523305,
+            "EquivalencyTargetsId": 30526743,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29793418
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29793419,
+            "Prefix": "PHY",
+            "Number": "1020",
+            "Title": "",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 47372859,
+            "EquivalencySourcesId": 30116324
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1993-08-30T00:00:00",
+              "EndDate": "1993-12-16T00:00:00"
+            },
+            "EquivalencyId": 29793419,
+            "Prefix": "PHY",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "EARTH SCIENCE W/LAB",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40611452,
+            "EquivalencyTargetsId": 30526744,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29793419
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29795216,
+            "Prefix": "ACG",
+            "Number": "2680",
+            "Title": "Introduction to Forensic Accounting",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39711687,
+            "EquivalencySourcesId": 30118121
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1994-08-29T00:00:00",
+              "EndDate": "1994-12-15T00:00:00"
+            },
+            "EquivalencyId": 29795216,
+            "Prefix": "ACC",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "MATERIAL ACCOUNTING",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40611594,
+            "EquivalencyTargetsId": 30528541,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29795216
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 29795217,
+            "Prefix": "FIN",
+            "Number": "2000",
+            "Title": "Principles of Finance",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36524658,
+            "EquivalencySourcesId": 30118122
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1995-08-28T00:00:00",
+              "EndDate": "1995-12-14T00:00:00"
+            },
+            "EquivalencyId": 29795217,
+            "Prefix": "FIN",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "PERSONAL FINANCE",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40612717,
+            "EquivalencyTargetsId": 30528542,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29795217
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29795218,
+            "Prefix": "FIN",
+            "Number": "3400",
+            "Title": "",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 47417477,
+            "EquivalencySourcesId": 30118123
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1995-08-28T00:00:00",
+              "EndDate": "1995-12-14T00:00:00"
+            },
+            "EquivalencyId": 29795218,
+            "Prefix": "FIN",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "PERSONAL FINANCE",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40612717,
+            "EquivalencyTargetsId": 30528543,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29795218
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29795219,
+            "Prefix": "GEB",
+            "Number": "1011",
+            "Title": "Introduction to Business",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39776949,
+            "EquivalencySourcesId": 30118124
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2013-08-26T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29795219,
+            "Prefix": "BUS",
+            "Number": "101",
+            "Suffix": null,
+            "Title": "Introduction to Global Business",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "4.00",
+            "CourseId": 44151863,
+            "EquivalencyTargetsId": 30528544,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29795219
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29795220,
+            "Prefix": "GEB",
+            "Number": "2930",
+            "Title": "",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 47417478,
+            "EquivalencySourcesId": 30118125
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1999-08-30T00:00:00",
+              "EndDate": "1999-12-16T00:00:00"
+            },
+            "EquivalencyId": 29795220,
+            "Prefix": "BUS",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "BEGIN TYPING",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40623446,
+            "EquivalencyTargetsId": 30528545,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29795220
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29795221,
+            "Prefix": "GEB",
+            "Number": "3213",
+            "Title": "",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 47417479,
+            "EquivalencySourcesId": 30118126
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2000-08-28T00:00:00",
+              "EndDate": "2000-12-14T00:00:00"
+            },
+            "EquivalencyId": 29795221,
+            "Prefix": "WRI",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "EXPOSIT WRITING",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40613679,
+            "EquivalencyTargetsId": 30528546,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29795221
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29795222,
+            "Prefix": "MAN",
+            "Number": "2021",
+            "Title": "Principles of Management",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39712422,
+            "EquivalencySourcesId": 30118127
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1999-08-30T00:00:00",
+              "EndDate": "1999-12-16T00:00:00"
+            },
+            "EquivalencyId": 29795222,
+            "Prefix": "BUS",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "BEGIN TYPING",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40623446,
+            "EquivalencyTargetsId": 30528547,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29795222
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 29797300,
+            "Prefix": "40603",
+            "Number": "",
+            "Title": "",
+            "Suffix": "",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 47530551,
+            "EquivalencySourcesId": 30120205
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1994-08-29T00:00:00",
+              "EndDate": "1994-12-15T00:00:00"
+            },
+            "EquivalencyId": 29797300,
+            "Prefix": "MKT",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "PRINC OF PURCHASING",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40612098,
+            "EquivalencyTargetsId": 30530625,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29797300
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 29797309,
+            "Prefix": "GLY",
+            "Number": "1010C",
+            "Title": "Physical Geology and Laboratory",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39712331,
+            "EquivalencySourcesId": 30120214
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1993-08-30T00:00:00",
+              "EndDate": "1993-12-16T00:00:00"
+            },
+            "EquivalencyId": 29797309,
+            "Prefix": "PHY",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "EARTH SCIENCE W/LAB",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40611452,
+            "EquivalencyTargetsId": 30530634,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 29797309
       }
     },
     {
@@ -3724,38 +2486,122 @@
               "StartDate": "2008-09-01T00:00:00",
               "EndDate": null
             },
-            "EquivalencyId": 29785804,
-            "Prefix": "SYG",
-            "Number": "2430",
-            "Title": "Marriage and Family",
+            "EquivalencyId": 33459554,
+            "Prefix": "AMH",
+            "Number": "2010",
+            "Title": "United States History to 1865",
             "Suffix": null,
             "WildcardRule": null,
             "WildcardDescription": null,
             "MinimumGrade": "",
-            "CourseId": 39777558,
-            "EquivalencySourcesId": 30108709
+            "CourseId": 39776360,
+            "EquivalencySourcesId": 33830307
           }
         ],
         "TargetCourses": [
           {
             "UnfilteredCourse": {
-              "StartDate": "2000-08-28T00:00:00",
-              "EndDate": "2000-12-14T00:00:00"
+              "StartDate": null,
+              "EndDate": null
             },
-            "EquivalencyId": 29785804,
-            "Prefix": "SSC",
-            "Number": "TR",
-            "Suffix": null,
-            "Title": "MEXICAN CULTURE",
+            "EquivalencyId": 33459554,
+            "Prefix": "HIS",
+            "Number": "122",
+            "Suffix": "",
+            "Title": "",
             "WildcardRule": null,
             "WildcardDescription": null,
             "Credits": null,
-            "CourseId": 40613660,
-            "EquivalencyTargetsId": 30519128,
+            "CourseId": 47786532,
+            "EquivalencyTargetsId": 34411636,
             "Hours": null
           }
         ],
-        "EquivalencyId": 29785804
+        "EquivalencyId": 33459554
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 33459555,
+            "Prefix": "AMH",
+            "Number": "2020",
+            "Title": "United States History From 1865 to the Present",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39776361,
+            "EquivalencySourcesId": 33830308
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 33459555,
+            "Prefix": "HIS",
+            "Number": "123",
+            "Suffix": "",
+            "Title": "",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 47810257,
+            "EquivalencyTargetsId": 34411637,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 33459555
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 33821289,
+            "Prefix": "OCE",
+            "Number": "2001L",
+            "Title": "Oceanography Laboratory",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39712621,
+            "EquivalencySourcesId": 34194673
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 33821289,
+            "Prefix": "UT",
+            "Number": "TR",
+            "Suffix": "",
+            "Title": "",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 47572886,
+            "EquivalencyTargetsId": 34810923,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 33821289
       }
     },
     {
@@ -3766,16 +2612,142 @@
               "StartDate": null,
               "EndDate": null
             },
-            "EquivalencyId": 29782249,
-            "Prefix": "WOH",
-            "Number": "1022",
+            "EquivalencyId": 34128807,
+            "Prefix": "ECO",
+            "Number": "1931",
             "Title": "",
             "Suffix": null,
             "WildcardRule": null,
             "WildcardDescription": null,
             "MinimumGrade": "",
-            "CourseId": 45663654,
-            "EquivalencySourcesId": 30105154
+            "CourseId": 45791871,
+            "EquivalencySourcesId": 34505370
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1999-08-30T00:00:00",
+              "EndDate": "1999-12-16T00:00:00"
+            },
+            "EquivalencyId": 34128807,
+            "Prefix": "BUS",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "BEGIN TYPING",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40623446,
+            "EquivalencyTargetsId": 35164165,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 34128807
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 35423508,
+            "Prefix": "COP",
+            "Number": "1000",
+            "Title": "Introduction to Programming and Algorithm Design",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39711964,
+            "EquivalencySourcesId": 35812293
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 35423508,
+            "Prefix": "UTAMPA",
+            "Number": "200",
+            "Suffix": "",
+            "Title": "",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 47969868,
+            "EquivalencyTargetsId": 36549154,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 35423508
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 35423509,
+            "Prefix": "MAP",
+            "Number": "2302",
+            "Title": "Differential Equations",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39712423,
+            "EquivalencySourcesId": 35812294
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1993-08-30T00:00:00",
+              "EndDate": "1993-12-16T00:00:00"
+            },
+            "EquivalencyId": 35423509,
+            "Prefix": "MAT",
+            "Number": "TR",
+            "Suffix": null,
+            "Title": "LIBERAL ARTS MATHEMATICS II",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40611261,
+            "EquivalencyTargetsId": 36549155,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 35423509
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 35435828,
+            "Prefix": "CJJ",
+            "Number": "2002",
+            "Title": "",
+            "Suffix": "",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 48564162,
+            "EquivalencySourcesId": 35824702
           }
         ],
         "TargetCourses": [
@@ -3784,20 +2756,1047 @@
               "StartDate": "2009-10-21T00:00:00",
               "EndDate": null
             },
-            "EquivalencyId": 29782249,
-            "Prefix": "HIS",
-            "Number": "103",
+            "EquivalencyId": 35435828,
+            "Prefix": "CRM",
+            "Number": "212",
             "Suffix": null,
-            "Title": "World History from 1500 to the Present",
+            "Title": "Juvenile Delinquency",
             "WildcardRule": null,
             "WildcardDescription": null,
             "Credits": "4.00",
-            "CourseId": 40636745,
-            "EquivalencyTargetsId": 30515573,
+            "CourseId": 40636208,
+            "EquivalencyTargetsId": 36563427,
             "Hours": null
           }
         ],
-        "EquivalencyId": 29782249
+        "EquivalencyId": 35435828
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 35441632,
+            "Prefix": "LIT",
+            "Number": "2000",
+            "Title": "Introduction to Literature:Writing About Fiction",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36557350,
+            "EquivalencySourcesId": 35830551
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2021-08-20T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 35441632,
+            "Prefix": "LIT",
+            "Number": "120",
+            "Suffix": null,
+            "Title": "Introduction to Literary Studies",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "4.00",
+            "CourseId": 47686844,
+            "EquivalencyTargetsId": 36571365,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 35441632
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 35600009,
+            "Prefix": "MCB",
+            "Number": "2010",
+            "Title": "MICROBIOLOGY",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 40655326,
+            "EquivalencySourcesId": 35990205
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2024-08-15T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 35600009,
+            "Prefix": "BIO",
+            "Number": "183",
+            "Suffix": null,
+            "Title": "Microbiology for the Allied Health Sciences",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 48618440,
+            "EquivalencyTargetsId": 36755987,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 35600009
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 35600191,
+            "Prefix": "CHM",
+            "Number": "1025",
+            "Title": "GENERAL CHEMISTRY",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 40655323,
+            "EquivalencySourcesId": 35990446
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2024-08-15T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 35600191,
+            "Prefix": "CHE",
+            "Number": "128",
+            "Suffix": null,
+            "Title": "Introductory Chemistry",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 48618442,
+            "EquivalencyTargetsId": 36756262,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 35600191
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 35600381,
+            "Prefix": "OCB",
+            "Number": "2000C",
+            "Title": "Fundamentals of Marine Biology",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39712620,
+            "EquivalencySourcesId": 35990511
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2024-08-15T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 35600381,
+            "Prefix": "MAR",
+            "Number": "126",
+            "Suffix": null,
+            "Title": "Marine Biology",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 48618393,
+            "EquivalencyTargetsId": 36756312,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 35600381
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 35600007,
+            "Prefix": "AST",
+            "Number": "1002",
+            "Title": "Introduction to Astronomy",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39711766,
+            "EquivalencySourcesId": 35990642
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2024-08-15T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 35600007,
+            "Prefix": "AST",
+            "Number": "126",
+            "Suffix": null,
+            "Title": "Introduction to Astronomy",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 48618438,
+            "EquivalencyTargetsId": 36756402,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 35600007
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 35600008,
+            "Prefix": "BSC",
+            "Number": "1005",
+            "Title": "Life in Its Biological Environment",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36471460,
+            "EquivalencySourcesId": 35990643
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2024-08-15T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 35600008,
+            "Prefix": "BIO",
+            "Number": "124",
+            "Suffix": null,
+            "Title": "Life Sciences",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 48618439,
+            "EquivalencyTargetsId": 36756403,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 35600008
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 35600220,
+            "Prefix": "OCB",
+            "Number": "2000",
+            "Title": "",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 45798755,
+            "EquivalencySourcesId": 35990764
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2024-08-15T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 35600220,
+            "Prefix": "MAR",
+            "Number": "126",
+            "Suffix": null,
+            "Title": "Marine Biology",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 48618393,
+            "EquivalencyTargetsId": 36756545,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 35600220
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 36313539,
+            "Prefix": "CJL",
+            "Number": "1500",
+            "Title": "",
+            "Suffix": "",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 48740531,
+            "EquivalencySourcesId": 36711810
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2024-08-20T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36313539,
+            "Prefix": "CRM",
+            "Number": "220",
+            "Suffix": null,
+            "Title": "Introduction to US Courts",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "4.00",
+            "CourseId": 48618229,
+            "EquivalencyTargetsId": 37574657,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 36313539
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 36662808,
+            "Prefix": "HUN",
+            "Number": "1201",
+            "Title": "Human Nutrition",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36524545,
+            "EquivalencySourcesId": 37064630
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36662808,
+            "Prefix": "HSC",
+            "Number": "203",
+            "Suffix": null,
+            "Title": "Nutrition",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 40636814,
+            "EquivalencyTargetsId": 37965931,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 36662808
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36974516,
+            "Prefix": "BSC",
+            "Number": "2011C",
+            "Title": "Principles of Biology II",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39711799,
+            "EquivalencySourcesId": 37378662
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2018-08-27T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36974516,
+            "Prefix": "BIO",
+            "Number": "199",
+            "Suffix": null,
+            "Title": "General Biology II",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 45956430,
+            "EquivalencyTargetsId": 38293973,
+            "Hours": null
+          },
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 36974516,
+            "Prefix": "BIO",
+            "Number": "199L",
+            "Suffix": null,
+            "Title": "",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 45521928,
+            "EquivalencyTargetsId": 38293974,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 36974516
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 36974762,
+            "Prefix": "BSC",
+            "Number": "2086",
+            "Title": "HUM AN & PHY II",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 40655264,
+            "EquivalencySourcesId": 37378908
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36974762,
+            "Prefix": "HSC",
+            "Number": "231",
+            "Suffix": null,
+            "Title": "Human Anatomy and Physiology II",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 40636817,
+            "EquivalencyTargetsId": 38294465,
+            "Hours": null
+          },
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36974762,
+            "Prefix": "HSC",
+            "Number": "235",
+            "Suffix": null,
+            "Title": "Human Anatomy and Physiology II Laboratory",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "1.00",
+            "CourseId": 40636819,
+            "EquivalencyTargetsId": 38294466,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 36974762
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36974763,
+            "Prefix": "BSC",
+            "Number": "2010C",
+            "Title": "Principles of Biology I",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39711700,
+            "EquivalencySourcesId": 37378909
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2018-08-27T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36974763,
+            "Prefix": "BIO",
+            "Number": "198",
+            "Suffix": null,
+            "Title": "General Biology I",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 45956428,
+            "EquivalencyTargetsId": 38294467,
+            "Hours": null
+          },
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 36974763,
+            "Prefix": "BIO",
+            "Number": "198L",
+            "Suffix": null,
+            "Title": "",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 45540683,
+            "EquivalencyTargetsId": 38294468,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 36974763
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 36974805,
+            "Prefix": "PHY",
+            "Number": "2053",
+            "Title": "",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 45789969,
+            "EquivalencySourcesId": 37378951
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36974805,
+            "Prefix": "PHY",
+            "Number": "200",
+            "Suffix": null,
+            "Title": "General Physics I",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "4.00",
+            "CourseId": 40618531,
+            "EquivalencyTargetsId": 38294551,
+            "Hours": null
+          },
+          {
+            "UnfilteredCourse": {
+              "StartDate": "1993-08-30T00:00:00",
+              "EndDate": "1993-12-16T00:00:00"
+            },
+            "EquivalencyId": 36974805,
+            "Prefix": "PHY",
+            "Number": "200L",
+            "Suffix": null,
+            "Title": "GENERAL PHYSICS I - LAB",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 40611448,
+            "EquivalencyTargetsId": 38294552,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 36974805
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 36975064,
+            "Prefix": "BSC",
+            "Number": "2010",
+            "Title": "PRINC OF BIOLOGY I",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 40655320,
+            "EquivalencySourcesId": 37379210
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2018-08-27T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36975064,
+            "Prefix": "BIO",
+            "Number": "198",
+            "Suffix": null,
+            "Title": "General Biology I",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 45956428,
+            "EquivalencyTargetsId": 38295069,
+            "Hours": null
+          },
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 36975064,
+            "Prefix": "BIO",
+            "Number": "198L",
+            "Suffix": null,
+            "Title": "",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": null,
+            "CourseId": 45540683,
+            "EquivalencyTargetsId": 38295070,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 36975064
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 36975075,
+            "Prefix": "BSC",
+            "Number": "2085",
+            "Title": "HUM AN & PHY I",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 40655263,
+            "EquivalencySourcesId": 37379221
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36975075,
+            "Prefix": "HSC",
+            "Number": "230",
+            "Suffix": null,
+            "Title": "Human Anatomy and Physiology I",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 40636816,
+            "EquivalencyTargetsId": 38295091,
+            "Hours": null
+          },
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36975075,
+            "Prefix": "HSC",
+            "Number": "234",
+            "Suffix": null,
+            "Title": "Human Anatomy and Physiology I Laboratory",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "1.00",
+            "CourseId": 40636818,
+            "EquivalencyTargetsId": 38295092,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 36975075
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 36975155,
+            "Prefix": "CHM",
+            "Number": "2210",
+            "Title": "",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 45866201,
+            "EquivalencySourcesId": 37379301
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36975155,
+            "Prefix": "CHE",
+            "Number": "232",
+            "Suffix": null,
+            "Title": "Organic Chemistry I",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 40636100,
+            "EquivalencyTargetsId": 38295251,
+            "Hours": null
+          },
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2014-08-15T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36975155,
+            "Prefix": "CHE",
+            "Number": "233L",
+            "Suffix": null,
+            "Title": "Organic Chemistry I Laboratory",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "1.00",
+            "CourseId": 44443513,
+            "EquivalencyTargetsId": 38295252,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 36975155
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": null,
+              "EndDate": null
+            },
+            "EquivalencyId": 36975156,
+            "Prefix": "CHM",
+            "Number": "2211",
+            "Title": "",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 45866174,
+            "EquivalencySourcesId": 37379302
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2020-08-20T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36975156,
+            "Prefix": "CHE",
+            "Number": "234",
+            "Suffix": null,
+            "Title": "Organic Chemistry II",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 47529507,
+            "EquivalencyTargetsId": 38295253,
+            "Hours": null
+          },
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2020-08-20T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36975156,
+            "Prefix": "CHE",
+            "Number": "235L",
+            "Suffix": null,
+            "Title": "Organic Chemistry II Laboratory",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "1.00",
+            "CourseId": 47529508,
+            "EquivalencyTargetsId": 38295254,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 36975156
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2008-09-01T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36975157,
+            "Prefix": "CHM",
+            "Number": "2045C",
+            "Title": "General Chemistry and Qualitative Analysis I",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 39711959,
+            "EquivalencySourcesId": 37379303
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36975157,
+            "Prefix": "CHE",
+            "Number": "152",
+            "Suffix": null,
+            "Title": "General Chemistry I",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 40636093,
+            "EquivalencyTargetsId": 38295255,
+            "Hours": null
+          },
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2014-08-15T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36975157,
+            "Prefix": "CHE",
+            "Number": "153L",
+            "Suffix": null,
+            "Title": "General Chemistry I Laboratory",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "1.00",
+            "CourseId": 44443511,
+            "EquivalencyTargetsId": 38295256,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 36975157
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 36975210,
+            "Prefix": "CHM",
+            "Number": "2046C",
+            "Title": "General Chemistry and Qualitative Analysis II",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36524874,
+            "EquivalencySourcesId": 37379356
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36975210,
+            "Prefix": "CHE",
+            "Number": "154",
+            "Suffix": null,
+            "Title": "General Chemistry II",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 40636095,
+            "EquivalencyTargetsId": 38295361,
+            "Hours": null
+          },
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2014-08-15T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36975210,
+            "Prefix": "CHE",
+            "Number": "155L",
+            "Suffix": null,
+            "Title": "General Chemistry II Laboratory",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "1.00",
+            "CourseId": 44443512,
+            "EquivalencyTargetsId": 38295362,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 36975210
+      }
+    },
+    {
+      "Equivalency": {
+        "SourceCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2006-09-01T00:00:00",
+              "EndDate": "2008-08-31T00:00:00"
+            },
+            "EquivalencyId": 36975419,
+            "Prefix": "BSC",
+            "Number": "2086C",
+            "Title": "Human Anatomy and Physiology II",
+            "Suffix": null,
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "MinimumGrade": "",
+            "CourseId": 36471459,
+            "EquivalencySourcesId": 37379565
+          }
+        ],
+        "TargetCourses": [
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36975419,
+            "Prefix": "HSC",
+            "Number": "231",
+            "Suffix": null,
+            "Title": "Human Anatomy and Physiology II",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "3.00",
+            "CourseId": 40636817,
+            "EquivalencyTargetsId": 38295779,
+            "Hours": null
+          },
+          {
+            "UnfilteredCourse": {
+              "StartDate": "2009-10-21T00:00:00",
+              "EndDate": null
+            },
+            "EquivalencyId": 36975419,
+            "Prefix": "HSC",
+            "Number": "235",
+            "Suffix": null,
+            "Title": "Human Anatomy and Physiology II Laboratory",
+            "WildcardRule": null,
+            "WildcardDescription": null,
+            "Credits": "1.00",
+            "CourseId": 40636819,
+            "EquivalencyTargetsId": 38295780,
+            "Hours": null
+          }
+        ],
+        "EquivalencyId": 36975419
       }
     }
   ]

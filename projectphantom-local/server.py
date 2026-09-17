@@ -74,12 +74,12 @@ class Handler(BaseHTTPRequestHandler):
         try:
             length=int(self.headers.get('Content-Length','0'))
             if length<1 or length>10_000_000:return self.auth_json(413,{'error':'Maximum upload size is 10 MB.'})
+            raw=self.rfile.read(length)
             user=accounts.session(self.headers)
             if path!='/auth/login':
                 if not user:return self.auth_json(401,{'error':'Sign in again.'})
                 if not hmac.compare_digest(self.headers.get('X-CSRF-Token',''),user['csrf']):return self.auth_json(403,{'error':'Session check failed. Refresh and sign in again.'})
                 if user['must_change'] and path not in ('/auth/password','/auth/logout'):return self.auth_json(403,{'error':'Change your temporary password first.'})
-            raw=self.rfile.read(length)
             if path=='/review/upload':
                 return self.auth_json(200,reviews.add(raw,user['username']))
             data=json.loads(raw)
@@ -100,7 +100,16 @@ class Handler(BaseHTTPRequestHandler):
                 return self.auth_json(200,{'ok':True},'phantom_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0')
             if path=='/auth/users':
                 if user['role']!='admin':return self.auth_json(403,{'error':'Administrator access required.'})
-                accounts.create_user(data.get('username',''),data.get('password',''),data.get('role',''))
+                accounts.create_user(data.get('username',''),data.get('password',''),data.get('role',''),data.get('full_name',''))
+                return self.auth_json(200,{'ok':True})
+            if path=='/auth/users/delete':
+                if user['role']!='admin':return self.auth_json(403,{'error':'Administrator access required.'})
+                if data.get('confirmed') is not True:raise ValueError('Confirm account deletion.')
+                name=data.get('username','')
+                accounts.delete_user(user,name)
+                with reviews.LOCK:
+                    for key in list(reviews.STORE):
+                        if reviews.STORE[key]['owner']==name:del reviews.STORE[key]
                 return self.auth_json(200,{'ok':True})
             if path=='/review/export':
                 role=data.get('role')
@@ -126,7 +135,12 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if u.path=='/auth/me':
                 user=accounts.session(self.headers)
-                return self.auth_json(200,{'user':{k:user[k] for k in ('username','role','must_change','csrf')} if user else None})
+                return self.auth_json(200,{'user':{k:user[k] for k in ('username','role','must_change','csrf','full_name')} if user else None})
+            if u.path=='/auth/users':
+                user=accounts.session(self.headers)
+                if not user:return self.auth_json(401,{'error':'Sign in again.'})
+                if user['role']!='admin' or user['must_change']:return self.auth_json(403,{'error':'Administrator access required.'})
+                return self.auth_json(200,{'users':accounts.list_users()})
             if u.path.startswith('/review/'):
                 user=accounts.session(self.headers)
                 if not user or user['must_change']:return self.auth_json(401,{'error':'Sign in and change your temporary password first.'})

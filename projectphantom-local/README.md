@@ -12,7 +12,7 @@ Alternatively, from this folder run:
 python3 server.py
 ```
 
-Python 3.9+ is required. If another machine has certificate errors, install the trusted CA bundle with `python3 -m pip install -r requirements.txt`. TLS certificate verification stays enabled. This Mac already has it installed.
+Python 3.9+ is required. Install the PDF and certificate dependencies with `python3 -m pip install -r requirements.txt`. TLS certificate verification stays enabled. This Mac already has it installed.
 
 ## Included
 
@@ -22,13 +22,13 @@ Python 3.9+ is required. If another machine has certificate errors, install the 
 - Original UTampa two-page PDF filled locally in the browser, including optional drawn signatures.
 - Debug controls for destination changes and opening the original CollegeTransfer widget in a separate tab.
 
-The PDF application is UTampa-specific. Drafts remain only in page memory; download before refreshing or closing. Missing source credit hours still need student input. No application details or signatures are sent to the local server or CollegeTransfer.
+The PDF application is UTampa-specific. Drafts remain only in page memory; download before refreshing or closing. Missing source credit hours still need student input. Student drafts are generated in the browser. Staff review uploads send the PDF and reviewer signature to this local server, never to CollegeTransfer.
 
 ## API connection
 
 The Python server makes read-only requests to the same CollegeTransfer data service used by the userscript and keeps API keys out of the browser bundle. Current widget keys are included as defaults in `server.py` for this local prototype. Override them with `COLLEGETRANSFER_SCHOOL_KEY` and `COLLEGETRANSFER_COURSE_KEY` if supported credentials are supplied. This is not a claim of authorization for public API redistribution.
 
-API results are cached in server memory for five minutes; favicons for one day. Restart to clear the cache. Internet access is required. The server binds only to 127.0.0.1 and exposes only the app assets, two fixed API routes and favicon lookup. It is intended for local testing, not public deployment.
+API results are cached in server memory for five minutes; favicons for one day. Restart to clear the cache. Internet access is required. The server binds only to 127.0.0.1 and exposes only the app assets, account/review routes, two fixed API routes and favicon lookup. It is intended for local testing, not public deployment.
 
 Change the port with `PORT=3001 python3 server.py` if needed.
 
@@ -40,3 +40,17 @@ Change the port with `PORT=3001 python3 server.py` if needed.
 - `Start-ProjectPhantom.command`: Mac launcher.
 
 No sample student data is included in the application.
+
+## Staff review
+
+Open **Staff account** at the top right. The initial username is `admin` and password is `password`; first sign-in requires a new password of at least 12 characters. Passwords are stored as salted PBKDF2 hashes, never plaintext. Sessions expire after four hours. Admins can create staff accounts in the administrator-only Account Management tab, each requiring an initial password change. Faculty advisors and registrars cannot create accounts; the server enforces this restriction. All roles can change their own password under Settings beside Sign out in the account dropdown.
+
+In **Review applications**, upload the exported fillable PDF. Student answers and course rows appear immediately; **View PDF** opens the original including signatures. Scanned or flattened PDFs are not supported. Review the original, choose your authorized role, draw your signature and approve or reject. Approval fills that role’s original signature/date area. Both decisions append a signed decision record; rejection leaves the original approval signature lines blank. Original form and policy pages are preserved.
+
+Review PDFs are held temporarily in server memory and accessible for up to one hour; signing out or restarting clears them. Accounts, hashed sessions and a minimal activity log are stored in `private/accounts.sqlite3`. Keep this folder private and exclude it from shared copies. The initial password only applies to a new database.
+
+This is a local testing application, not an independently audited system for public deployment.
+
+Account Management lists names, usernames, roles and registration dates. New staff accounts require a full name. Older accounts show Not recorded for previously unstored details. Deleting an account requires confirmation, revokes sessions, and clears its pending review PDFs. Self-deletion and deleting the last administrator are blocked.
+
+Course queries sort by equivalency ID followed by source-row ID to avoid upstream timeouts seen with Penn State. Selected courses appear in a sticky panel above results, with removal controls and the application button.

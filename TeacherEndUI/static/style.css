@@ -1,0 +1,249 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f6f5f0;
+    color: #1f2937;
+}
+
+.syllabus-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+
+    width: 90%;
+    margin: 30px auto;
+
+    background-color: white;
+    padding: 25px;
+
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    box-sizing: border-box;
+}
+
+.syllabus-box {
+    width: 50%;
+    text-align: center;
+}
+
+.syllabus-box iframe {
+    width: 100%;
+    height: 1000px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+}
+
+.syllabus-box h2 {
+    margin-bottom: 10px;
+}
+
+.top-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin: 30px 90px;
+}
+
+.match-score {
+    background-color: white;
+    padding: 25px 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    font-size: 28px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.student-info {
+    font-size: 18px;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.student-info p {
+    margin: 6px 0;
+}
+
+
+.comments-section {
+    width: 90%;
+    margin: 30px auto;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+.comments-section h2 {
+    text-align: left;
+    margin-top: 0;
+}
+
+.comments-section textarea {
+    width: 100%;
+    height: 120px;
+    padding: 12px;
+    font-size: 16px;
+    resize: vertical;
+
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    box-sizing: border-box;
+
+    font-family: Arial, sans-serif;
+}
+
+.comments-section textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+/* Button Styling */
+
+/* From Uiverse.io by abrahamcalsin */ 
+/* From Uiverse.io by abrahamcalsin */ 
+button {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+  color: #fff;
+  font-family: "Montserrat", sans-serif;
+  box-shadow: 0px 6px 24px 0px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+}
+
+.decline-button {
+    background: #b3261e;
+}
+
+.accept-button {
+    background: #2e7d32;
+}
+
+button:after {
+    content: " ";
+    width: 0%;
+    height: 100%;
+    position: absolute;
+    transition: all 0.4s ease-in-out;
+    right: 0;
+}
+
+.decline-button:after {
+    background: #8b1a14;
+}
+
+.accept-button:after {
+    background: #1f5f24;
+}
+
+button:hover::after {
+  right: auto;
+  left: 0;
+  width: 100%;
+}
+
+button span {
+  text-align: center;
+  text-decoration: none;
+  width: 100%;
+  padding: 18px 25px;
+  color: #fff;
+  font-size: 1.125em;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  z-index: 20;
+  transition: all 0.3s ease-in-out;
+}
+
+button:hover span {
+    color: white;
+    animation: scaleUp 0.3s ease-in-out;
+}
+
+@keyframes scaleUp {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(0.95);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.button-container {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    width: 89%;
+    margin: 20px auto 40px auto;
+}
+
+button.decline-button {
+    background-color: #b3261e;
+}
+
+button.accept-button {
+    background-color: #2e7d32;
+}
+
+/* Styling for the status bar */
+.signal-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    margin-right: 15px;
+}
+
+.bar {
+    width: 8px;
+    background-color: #d1d5db;
+    border-radius: 2px;
+}
+
+.bar1 {
+    height: 10px;
+}
+
+.bar2 {
+    height: 18px;
+}
+
+.bar3 {
+    height: 26px;
+}
+
+.bar4 {
+    height: 34px;
+}
+
+.red {
+    background-color: #D6001C;
+}
+
+.orange {
+    background-color: #CC5500;
+}
+
+.yellow {
+    background-color: #FFBF00;
+}
+
+.green {
+    background-color: #16a34a;
+}

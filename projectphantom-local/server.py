@@ -101,12 +101,13 @@ class Handler(BaseHTTPRequestHandler):
             if path=='/auth/users':
                 if user['role']!='admin':return self.auth_json(403,{'error':'Administrator access required.'})
                 accounts.create_user(data.get('username',''),data.get('password',''),data.get('role',''),data.get('full_name',''))
+                with accounts.connect() as c:c.execute('INSERT INTO audit(username,action,at) VALUES (?,?,?)',(user['username'],'account:create '+data.get('role','')+': '+data.get('username',''),time.time()))
                 return self.auth_json(200,{'ok':True})
-            if path=='/auth/users/delete':
+            if path in ('/auth/users/delete','/auth/users/action'):
                 if user['role']!='admin':return self.auth_json(403,{'error':'Administrator access required.'})
-                if data.get('confirmed') is not True:raise ValueError('Confirm account deletion.')
+                if data.get('confirmed') is not True:raise ValueError('Confirm the account action.')
                 name=data.get('username','')
-                accounts.delete_user(user,name)
+                accounts.manage_user(user,name,'delete' if path.endswith('/delete') else data.get('action'),data.get('admin_password',''))
                 with reviews.LOCK:
                     for key in list(reviews.STORE):
                         if reviews.STORE[key]['owner']==name:del reviews.STORE[key]
@@ -140,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
                 user=accounts.session(self.headers)
                 if not user:return self.auth_json(401,{'error':'Sign in again.'})
                 if user['role']!='admin' or user['must_change']:return self.auth_json(403,{'error':'Administrator access required.'})
-                return self.auth_json(200,{'users':accounts.list_users()})
+                return self.auth_json(200,{'users':accounts.list_users(),'history':accounts.access_history()})
             if u.path.startswith('/review/'):
                 user=accounts.session(self.headers)
                 if not user or user['must_change']:return self.auth_json(401,{'error':'Sign in and change your temporary password first.'})

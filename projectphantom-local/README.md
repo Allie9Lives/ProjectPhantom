@@ -54,3 +54,9 @@ This is a local testing application, not an independently audited system for pub
 Account Management lists names, usernames, roles and registration dates. New staff accounts require a full name. Older accounts show Not recorded for previously unstored details. Deleting an account requires confirmation, revokes sessions, and clears its pending review PDFs. Self-deletion and deleting the last administrator are blocked.
 
 Course queries sort by equivalency ID followed by source-row ID to avoid upstream timeouts seen with Penn State. Selected courses appear in a sticky panel above results, with removal controls and the application button.
+
+## Teacher review workspace
+
+Application Review incorporates TeacherEndUI’s student overview, side-by-side syllabuses, and reviewer comments into the existing authenticated approval workflow. Upload the application, choose a course row, then add a transfer and UTampa syllabus PDF (up to 20 MB each). Each course retains its own pair while the application is open. PDFs render locally with bundled PDF.js and page controls; Open PDF provides a full-size view. No fixed match percentage or automatic decision is shown. The reviewer name defaults to the account name when available.
+
+Syllabuses are held only in browser memory; a new application, sign-out, reload, or closed tab clears them. They are not attached to the exported decision PDF. Comments and signatures continue to use the existing approval/rejection export. PDF.js is bundled under its license in public/vendor/pdfjs-LICENSE.txt.

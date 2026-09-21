@@ -159,6 +159,8 @@ class Handler(BaseHTTPRequestHandler):
                 domain=dict(parse_qsl(u.query)).get('domain','')
                 if not re.fullmatch(r'[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}',domain):return self.send(400,b'{"error":"Invalid domain"}')
                 data,kind=retrieve('https://www.google.com/s2/favicons?'+urlencode({'domain_url':'https://'+domain,'sz':64}),True)
+            elif u.path in ('/vendor/pdf.min.mjs','/vendor/pdf.worker.min.mjs'):
+                data=(ROOT/u.path.lstrip('/')).read_bytes();kind='text/javascript; charset=utf-8'
             elif u.path in ('/','/index.html','/app.js','/review-ui.js'):
                 filename=u.path[1:] if u.path in ('/app.js','/review-ui.js') else 'index.html'
                 data=(ROOT/filename).read_bytes();kind='text/javascript; charset=utf-8' if filename.endswith('.js') else 'text/html; charset=utf-8'

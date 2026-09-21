@@ -8,12 +8,12 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #171e24;
-      --panel: #202a32;
-      --line: #35434e;
-      --text: #f2f6f7;
-      --muted: #adbbc5;
-      --teal: #83d8dd;
+      --bg: #241717;
+      --panel: #322020;
+      --line: #4e3535;
+      --text: #f8f5f5;
+      --muted: #c5adad;
+      --Red: #ee3e16;
     }
 
     * {
@@ -42,20 +42,20 @@
 
     .topbar {
       height: 88px;
-      background: #4ba2b3;
-      color: #102b35;
+      background: #9a060673;
+      color: #fdfcfc;
       display: flex;
       align-items: center;
       gap: 20px;
       padding: 0 max(24px, calc((100vw - 1200px) / 2));
       position: relative;
-      border-bottom: 1px solid #6fb8c5;
+      border-bottom: 1px solid #c56f6f;
     }
 
     .menu-button {
       width: 44px;
       height: 44px;
-      border: 1px solid #245c6b66;
+      border: 1px solid #6b242466;
       border-radius: 10px;
       background: transparent;
       display: flex;
@@ -126,7 +126,7 @@
       font-size: 18px;
       letter-spacing: 2px;
       font-weight: 700;
-      color: var(--teal);
+      color: var(--red);
       text-transform: uppercase;
       margin: 0 0 16px;
     }
@@ -187,21 +187,21 @@
     }
 
     .card:hover {
-      background: #293741;
-      border-color: #83d8dd99;
+      background: #412929;
+      border-color: #dd838399;
       transform: translateY(-3px);
     }
 
     .card.featured {
       grid-column: 1 / -1;
-      background: #244653;
-      border-color: #427283;
+      background: #532424;
+      border-color: #834242;
       min-height: 220px;
       padding: 30px;
     }
 
     .card.featured:hover {
-      background: #2b5260;
+      background: #602b2b;
     }
 
     .icon {
@@ -210,13 +210,13 @@
       border-radius: 12px;
       display: grid;
       place-items: center;
-      background: #83d8dd12;
-      color: var(--teal);
+      background: #dd838312;
+      color: var(--red);
       margin-bottom: 23px;
     }
 
     .featured .icon {
-      background: #83d8dd1c;
+      background: #dd83831c;
     }
 
     .icon svg {
@@ -243,7 +243,7 @@
     .card p {
       font-size: 13px;
       line-height: 1.7;
-      color: #bdccd5;
+      color: #d5bdbd;
       margin: 0;
       max-width: 350px;
     }
@@ -252,7 +252,7 @@
       position: absolute;
       right: 24px;
       top: 25px;
-      color: var(--teal);
+      color: var(--red);
       font-size: 24px;
     }
 
@@ -263,13 +263,13 @@
       text-transform: uppercase;
       font-size: 10px;
       letter-spacing: 1.5px;
-      color: #b5dce3;
+      color: #e3b5b5;
     }
 
     .inbox {
       border: 1px solid var(--line);
       border-radius: 16px;
-      background: #1c252d;
+      background: #2d1c1c;
       min-height: 451px;
       display: flex;
       flex-direction: column;
@@ -312,9 +312,9 @@
     .empty .icon {
       width: 62px;
       height: 62px;
-      border: 1px solid #3c515c;
+      border: 1px solid #5c3c3c;
       border-radius: 50%;
-      background: #24323b;
+      background: #3b2424;
       margin-bottom: 23px;
     }
 
@@ -340,7 +340,7 @@
     .inbox-foot {
       padding: 17px 24px;
       border-top: 1px solid var(--line);
-      color: #9eafb9;
+      color: #b99e9e;
       font-size: 12px;
       line-height: 1.5;
       display: flex;
@@ -351,7 +351,7 @@
     .dot {
       width: 6px;
       height: 6px;
-      background: var(--teal);
+      background: var(--red);
       border-radius: 50%;
       flex-shrink: 0;
     }
@@ -359,18 +359,18 @@
     footer {
       margin-top: 45px;
       padding-top: 22px;
-      border-top: 1px solid #2b3740;
+      border-top: 1px solid #402b2b;
       display: flex;
       justify-content: space-between;
       gap: 16px;
-      color: #879aa7;
+      color: #a78787;
       font-size: 11px;
       line-height: 1.6;
     }
 
     a:focus-visible,
     button:focus-visible {
-      outline: 3px solid #b6f6fa;
+      outline: 3px solid #fab6b6;
       outline-offset: 5px;
     }
 

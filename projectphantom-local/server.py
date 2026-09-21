@@ -101,12 +101,13 @@ class Handler(BaseHTTPRequestHandler):
             if path=='/auth/users':
                 if user['role']!='admin':return self.auth_json(403,{'error':'Administrator access required.'})
                 accounts.create_user(data.get('username',''),data.get('password',''),data.get('role',''),data.get('full_name',''))
+                with accounts.connect() as c:c.execute('INSERT INTO audit(username,action,at) VALUES (?,?,?)',(user['username'],'account:create '+data.get('role','')+': '+data.get('username',''),time.time()))
                 return self.auth_json(200,{'ok':True})
-            if path=='/auth/users/delete':
+            if path in ('/auth/users/delete','/auth/users/action'):
                 if user['role']!='admin':return self.auth_json(403,{'error':'Administrator access required.'})
-                if data.get('confirmed') is not True:raise ValueError('Confirm account deletion.')
+                if data.get('confirmed') is not True:raise ValueError('Confirm the account action.')
                 name=data.get('username','')
-                accounts.delete_user(user,name)
+                accounts.manage_user(user,name,'delete' if path.endswith('/delete') else data.get('action'),data.get('admin_password',''))
                 with reviews.LOCK:
                     for key in list(reviews.STORE):
                         if reviews.STORE[key]['owner']==name:del reviews.STORE[key]
@@ -140,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
                 user=accounts.session(self.headers)
                 if not user:return self.auth_json(401,{'error':'Sign in again.'})
                 if user['role']!='admin' or user['must_change']:return self.auth_json(403,{'error':'Administrator access required.'})
-                return self.auth_json(200,{'users':accounts.list_users()})
+                return self.auth_json(200,{'users':accounts.list_users(),'history':accounts.access_history()})
             if u.path.startswith('/review/'):
                 user=accounts.session(self.headers)
                 if not user or user['must_change']:return self.auth_json(401,{'error':'Sign in and change your temporary password first.'})
@@ -159,6 +160,8 @@ class Handler(BaseHTTPRequestHandler):
                 domain=dict(parse_qsl(u.query)).get('domain','')
                 if not re.fullmatch(r'[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}',domain):return self.send(400,b'{"error":"Invalid domain"}')
                 data,kind=retrieve('https://www.google.com/s2/favicons?'+urlencode({'domain_url':'https://'+domain,'sz':64}),True)
+            elif u.path in ('/vendor/pdf.min.mjs','/vendor/pdf.worker.min.mjs'):
+                data=(ROOT/u.path.lstrip('/')).read_bytes();kind='text/javascript; charset=utf-8'
             elif u.path in ('/','/index.html','/app.js','/review-ui.js'):
                 filename=u.path[1:] if u.path in ('/app.js','/review-ui.js') else 'index.html'
                 data=(ROOT/filename).read_bytes();kind='text/javascript; charset=utf-8' if filename.endswith('.js') else 'text/html; charset=utf-8'

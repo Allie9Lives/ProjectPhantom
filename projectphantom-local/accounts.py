@@ -15,6 +15,10 @@ def init():
         columns={r[1] for r in c.execute('PRAGMA table_info(users)')}
         if 'full_name' not in columns:c.execute('ALTER TABLE users ADD COLUMN full_name TEXT NOT NULL DEFAULT ""')
         if 'created_at' not in columns:c.execute('ALTER TABLE users ADD COLUMN created_at REAL')
+        if 'disabled' not in columns:c.execute('ALTER TABLE users ADD COLUMN disabled INTEGER NOT NULL DEFAULT 0')
+        if 'last_login' not in columns:
+            c.execute('ALTER TABLE users ADD COLUMN last_login REAL')
+            c.execute("UPDATE users SET last_login=(SELECT max(at) FROM audit WHERE audit.username=users.username AND action='login' AND (users.created_at IS NULL OR at>=users.created_at))")
         if not c.execute('SELECT 1 FROM users LIMIT 1').fetchone():
             salt=secrets.token_hex(16);c.execute('INSERT INTO users(username,salt,hash,role,must_change,created_at) VALUES (?,?,?,?,1,?)',('admin',salt,password_hash('password',salt),'admin',time.time()))
     os.chmod(DB,0o600)
@@ -25,7 +29,7 @@ def session(headers):
     key=hashlib.sha256(token.encode()).hexdigest()
     with connect() as c:
         c.execute('DELETE FROM sessions WHERE expires < ?',(time.time(),))
-        row=c.execute('SELECT u.username,u.role,u.must_change,s.csrf,s.token,u.full_name FROM sessions s JOIN users u ON u.username=s.username WHERE s.token=?',(key,)).fetchone()
+        row=c.execute('SELECT u.username,u.role,u.must_change,s.csrf,s.token,u.full_name FROM sessions s JOIN users u ON u.username=s.username WHERE s.token=? AND u.disabled=0',(key,)).fetchone()
     return dict(zip(('username','role','must_change','csrf','token','full_name'),row)) if row else None
 
 def login(name,password):
@@ -39,6 +43,10 @@ def login(name,password):
     if not row or not valid:raise ValueError('Incorrect username or password.')
     raw=secrets.token_urlsafe(32);key=hashlib.sha256(raw.encode()).hexdigest();csrf=secrets.token_urlsafe(32)
     with connect() as c:
+        c.execute('BEGIN IMMEDIATE')
+        current=c.execute('SELECT hash,disabled FROM users WHERE username=?',(name,)).fetchone()
+        if not current or current[1] or current[0]!=expected:raise ValueError('Incorrect username or password.')
+        c.execute('UPDATE users SET last_login=? WHERE username=?',(time.time(),name))
         c.execute('INSERT INTO sessions VALUES (?,?,?,?)',(key,name,csrf,time.time()+3600*4))
         c.execute('INSERT INTO audit(username,action,at) VALUES (?,?,?)',(name,'login',time.time()))
     return raw
@@ -64,18 +72,29 @@ def create_user(name,password,role,full_name):
     except sqlite3.IntegrityError:raise ValueError('That username already exists.')
 
 
+
 def list_users():
     with connect() as c:
-        return [dict(zip(('username','role','full_name','created_at'),row)) for row in c.execute('SELECT username,role,full_name,created_at FROM users ORDER BY username COLLATE NOCASE')]
+        rows=c.execute('SELECT username,role,full_name,created_at,last_login,disabled,must_change,(SELECT count(*) FROM sessions WHERE sessions.username=users.username AND expires>?) FROM users ORDER BY username COLLATE NOCASE',(time.time(),))
+        return [dict(zip(('username','role','full_name','created_at','last_login','disabled','must_change','session_count'),r)) for r in rows]
 
-def delete_user(actor,name):
-    if actor['role']!='admin':raise ValueError('Administrator access required.')
-    if name==actor['username']:raise ValueError('You cannot delete your own account.')
+def access_history():
+    with connect() as c:
+        return [dict(zip(('actor','action','at'),r)) for r in c.execute("SELECT username,action,at FROM audit WHERE action LIKE 'account:%' ORDER BY id DESC LIMIT 30")]
+
+def manage_user(actor,name,action,password):
+    if action not in ('disable','enable','signout','delete'):raise ValueError('Unknown account action.')
+    if not isinstance(password,str) or len(password)>256:raise ValueError('Enter your administrator password.')
     with connect() as c:
         c.execute('BEGIN IMMEDIATE')
-        row=c.execute('SELECT role FROM users WHERE username=?',(name,)).fetchone()
+        admin=c.execute('SELECT salt,hash,role,disabled,must_change FROM users WHERE username=?',(actor['username'],)).fetchone()
+        if not admin or admin[2]!='admin' or admin[3] or admin[4]:raise ValueError('Administrator access required.')
+        if not hmac.compare_digest(password_hash(password,admin[0]),admin[1]):raise ValueError('Administrator password is incorrect.')
+        if name==actor['username']:raise ValueError('Use your account menu to sign out. You cannot disable or delete your own account.')
+        row=c.execute('SELECT role,disabled FROM users WHERE username=?',(name,)).fetchone()
         if not row:raise ValueError('That account no longer exists.')
-        if row[0]=='admin' and c.execute("SELECT count(*) FROM users WHERE role='admin'").fetchone()[0]<=1:raise ValueError('The last administrator cannot be deleted.')
+        if action in ('disable','delete') and row[0]=='admin' and not row[1] and c.execute("SELECT count(*) FROM users WHERE role='admin' AND disabled=0").fetchone()[0]<=1:raise ValueError('The last active administrator cannot be removed.')
+        if action=='delete':c.execute('DELETE FROM users WHERE username=?',(name,))
+        elif action in ('disable','enable'):c.execute('UPDATE users SET disabled=? WHERE username=?',(int(action=='disable'),name))
         c.execute('DELETE FROM sessions WHERE username=?',(name,))
-        c.execute('DELETE FROM users WHERE username=?',(name,))
-        c.execute('INSERT INTO audit(username,action,at) VALUES (?,?,?)',(actor['username'],'delete account: '+name,time.time()))
+        c.execute('INSERT INTO audit(username,action,at) VALUES (?,?,?)',(actor['username'],'account:'+action+': '+name,time.time()))

@@ -54,3 +54,17 @@ This is a local testing application, not an independently audited system for pub
 Account Management lists names, usernames, roles and registration dates. New staff accounts require a full name. Older accounts show Not recorded for previously unstored details. Deleting an account requires confirmation, revokes sessions, and clears its pending review PDFs. Self-deletion and deleting the last administrator are blocked.
 
 Course queries sort by equivalency ID followed by source-row ID to avoid upstream timeouts seen with Penn State. Selected courses appear in a sticky panel above results, with removal controls and the application button.
+
+## Teacher review workspace
+
+Application Review incorporates TeacherEndUI’s student overview, side-by-side syllabuses, and reviewer comments into the existing authenticated approval workflow. Upload the application, choose a course row, then add a transfer and UTampa syllabus PDF (up to 20 MB each). Each course retains its own pair while the application is open. PDFs render locally with bundled PDF.js and page controls; Open PDF provides a full-size view. No fixed match percentage or automatic decision is shown. The reviewer name defaults to the account name when available.
+
+Syllabuses are held only in browser memory; a new application, sign-out, reload, or closed tab clears them. They are not attached to the exported decision PDF. Comments and signatures continue to use the existing approval/rejection export. PDF.js is bundled under its license in public/vendor/pdfjs-LICENSE.txt.
+
+## Local topic checklist and student shortcuts
+
+Under Compare syllabuses, expand Check syllabus topics. Enter one topic per line with alternate phrases separated by |, or choose the editable Calculus I starter. Text is extracted locally from the selected course’s PDFs; evidence includes page numbers. No additional API, AI service, or OCR is used. Not found is not a judgment of course content; scanned/image-only pages require manual inspection. Topic checking is limited to 40 topics and 100 pages per file. Lists are separate for each course and cleared with the application.
+
+Student quick start links directly to course search and the existing application form. No inbox or submission service is implied.
+
+Registered users now includes last successful sign-in (backfilled from available login records), enabled/disabled/password-setup status, unexpired session counts, search, refresh, and recent account actions. Administrators can disable/enable access, revoke sessions, or delete an account after password confirmation. Disabling access blocks future logins and revokes sessions; enabling also clears old sessions. Self-disabling/deletion and removal of the last enabled administrator are blocked. Times display in the browser’s local timezone; session counts do not indicate live presence. No additional external services are used.

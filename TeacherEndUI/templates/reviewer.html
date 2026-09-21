@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Transfer Credit Review</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+
+<div class="top-section">
+
+    <div class="match-score">
+
+        <div class="signal-bars">
+            <span class="bar bar1 {% if active_bars >= 1 %}{{ bar_color }}{% endif %}"></span>
+            <span class="bar bar2 {% if active_bars >= 2 %}{{ bar_color }}{% endif %}"></span>
+            <span class="bar bar3 {% if active_bars >= 3 %}{{ bar_color }}{% endif %}"></span>
+            <span class="bar bar4 {% if active_bars >= 4 %}{{ bar_color }}{% endif %}"></span>
+        </div>
+
+        <div>
+            {{ match_score }}% Match
+        </div>
+
+    </div>
+
+    <div class="student-info">
+        <p><strong>Student Name:</strong> {{ student_name }}</p>
+        <p><strong>Student Email:</strong> {{ student_email }}</p>
+        <p><strong>Student ID:</strong> {{ student_id }}</p>
+        <br>
+        <p><strong>Transfer Institution:</strong> {{ transfer_institution }}</p>
+        <p><strong>UT Course Equivalent:</strong> {{ equivalent_course }}</p>
+        <p><strong>Request Date:</strong> {{ request_date }}</p>
+    </div>
+
+</div>
+
+
+    <div class="syllabus-container">
+
+        <div class="syllabus-box">
+            <h2>Transfer Syllabus</h2>
+        <iframe src="{{ url_for('static', filename='MAT_272_Syllabus.pdf') }}"></iframe>
+        </div>
+
+        <div class="syllabus-box">
+            <h2>University of Tampa Syllabus</h2>
+        <iframe src="{{ url_for('static', filename='MAT_272_Syllabus.pdf') }}"></iframe>
+        </div>
+    </div>
+
+    <form method="POST">
+    <div class="comments-section">
+
+    <h2>Reviewer Comments</h2>
+
+    <textarea
+        name="comments"
+        placeholder="Enter comments about this transfer request...">
+    </textarea>
+
+</div>
+<div class="button-container">
+
+    <button
+        type="submit"
+        name="decision"
+        value="declined"
+        class="decline-button">
+        <span>Decline</span>
+    </button>
+
+    <button
+        type="submit"
+        name="decision"
+        value="accepted"
+        class="accept-button">
+        <span>Accept</span>
+    </button>
+
+</div>
+
+</form>
+</body>
+
+</html>

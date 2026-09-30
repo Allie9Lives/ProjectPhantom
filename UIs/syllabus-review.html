@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabus Review | Phantom Transfer</title>
+<style>
+:root{color-scheme:light;--bg:#f5f6f8;--panel:#fff;--line:#dce2e8;--text:#243442;--muted:#637789;--red:#b82035}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}button,input{font:inherit}button,a,input{touch-action:manipulation}button{cursor:pointer}a{color:inherit}header{background:var(--red);color:white;min-height:88px;display:flex;align-items:center;gap:20px;padding:20px max(24px,calc((100vw - 1200px)/2));position:relative}.brand{font-size:25px;font-weight:800;letter-spacing:-.8px}.menu-button{width:44px;height:44px;border:1px solid #ffffff66;border-radius:10px;background:transparent;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px}.menu-button span{width:21px;height:2px;background:currentColor}.dropdown{position:absolute;top:76px;left:max(24px,calc((100vw - 1200px)/2));width:260px;padding:8px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px #24344220;z-index:2;color:var(--text)}.dropdown a{display:block;padding:13px 14px;text-decoration:none;border-radius:8px;font-size:14px}.dropdown a:hover,.dropdown a[aria-current]{background:#fbecef;color:var(--red)}[hidden]{display:none!important}main{max-width:1248px;margin:auto;padding:32px 24px}.back{font-size:13px;color:var(--muted);text-decoration:none}.eyebrow{color:var(--red);text-transform:uppercase;font-size:12px;font-weight:bold;letter-spacing:1.7px;margin:32px 0 12px}h1{font-size:32px;letter-spacing:-.8px;margin:0 0 12px}.intro{color:var(--muted);line-height:1.7;margin:0 0 30px}.layout{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:28px}h2{font-size:19px;margin:0 0 12px;letter-spacing:-.3px}.section-heading{display:flex;gap:12px;align-items:center;margin-bottom:22px}.number{background:#fbecef;color:var(--red);border-radius:8px;padding:8px 11px;font-size:13px;font-weight:bold}.section-heading h2{margin:0}.field{margin-bottom:20px}label{display:block;font-size:14px;font-weight:bold;margin-bottom:8px}input[type=text]{width:100%;padding:13px 14px;border:1px solid #cdd6df;border-radius:9px;background:white;color:var(--text)}input::placeholder{color:#72818d}.help{font-size:13px;color:var(--muted);line-height:1.6;margin:8px 0 0}.upload{border:1px dashed #c98894;border-radius:12px;background:#fffafb;padding:22px}.upload input{max-width:100%;font-size:13px}input::file-selector-button{background:white;color:var(--red);border:1px solid #dfb5bd;border-radius:8px;padding:10px 12px;margin-right:12px;cursor:pointer}.divider{border:0;border-top:1px solid var(--line);margin:28px 0}.primary{background:var(--red);color:white;border:1px solid var(--red);border-radius:9px;padding:13px 20px;font-weight:bold;width:100%}.primary:hover{background:#9e1c2e}.connection-note{padding:12px 14px;background:#f5f6f8;border-radius:8px;font-size:13px;line-height:1.6;color:var(--muted);margin:16px 0 0}.result-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px}.result-heading h2{margin:0}.badge{font-size:11px;background:#f5f6f8;color:var(--muted);border-radius:20px;padding:7px 10px}.result-empty{text-align:center;padding:42px 5px 28px}.result-symbol{display:grid;place-items:center;width:82px;height:82px;border-radius:50%;background:#fbecef;color:var(--red);margin:0 auto 24px;font-size:28px}.result-empty h3{font-size:18px;margin:0 0 12px}.result-empty p{color:var(--muted);font-size:14px;line-height:1.8;max-width:290px;margin:auto}.summary{border-top:1px solid var(--line);padding-top:20px}.summary dt{font-size:12px;color:var(--muted);margin-top:16px}.summary dd{margin:6px 0 0;font-size:14px;overflow-wrap:anywhere;line-height:1.5}.error{color:#9e1c2e;font-size:13px;line-height:1.6}.note{font-size:12px;line-height:1.7;color:var(--muted);margin:24px 0 0}footer{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;font-size:12px;color:var(--muted)}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d56a7b;outline-offset:3px}@media(max-width:850px){.layout{grid-template-columns:1fr}}@media(max-width:450px){header{padding:18px 20px;gap:12px}.brand{font-size:23px}main{padding:26px 20px}.panel{padding:22px}.dropdown{left:20px}h1{font-size:28px}}
+
+input[readonly]{background:#f5f6f8;color:var(--muted)}
+.primary:disabled{opacity:.65;cursor:wait}
+.result-symbol{width:110px;height:110px;font-size:26px}
+.evidence-row{border-top:1px solid var(--line);padding:14px 0;font-size:13px;line-height:1.6}
+.evidence-row strong{display:block;color:var(--text)}
+.evidence-row p{margin:5px 0;color:var(--muted);overflow-wrap:anywhere}
+#evidence h3{font-size:16px;margin:24px 0 12px}
+</style>
+</head>
+<body>
+<header>
+<button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false" aria-controls="dropdownMenu" type="button"><span></span><span></span><span></span></button>
+<div class="brand">Phantom Transfer</div>
+<nav class="dropdown" id="dropdownMenu" aria-label="Main navigation" hidden>
+<a href="Studentportal.html">Home</a>
+<a href="http://127.0.0.1:3000/">Explore and Submit Courses</a>
+<a href="syllabus-review.html" aria-current="page">Syllabus Review</a>
+<a href="support.html">Support</a>
+</nav>
+</header>
+<main>
+<a class="back" href="Studentportal.html">← Back to dashboard</a>
+<p class="eyebrow">Course review</p>
+<h1>Syllabus Match Review</h1>
+<p class="intro">Add the syllabus for your current course and the corresponding course you want to match.</p>
+<div class="layout">
+<form class="panel" id="reviewForm">
+<div class="section-heading"><span class="number" aria-hidden="true">01</span><h2>Your current course</h2></div>
+<div class="field"><label for="school">School you are attending</label><input type="text" id="school" name="school" placeholder="Enter your school name" required maxlength="200"></div>
+<div class="field"><label for="currentCourse">Course code and name</label><input type="text" id="currentCourse" name="currentCourse" placeholder="e.g. ACG 2021 — Financial Accounting" required maxlength="200"></div>
+<div class="field"><label for="syllabus">Upload your syllabus</label><div class="upload"><input type="file" id="syllabus" name="syllabus" accept=".pdf,.docx,.txt" required aria-describedby="fileHelp fileError"><p class="help" id="fileHelp">PDF, DOCX, or TXT · Maximum 10 MB</p><p class="error" id="fileError" role="alert" hidden></p></div></div>
+<hr class="divider">
+<div class="section-heading"><span class="number" aria-hidden="true">02</span><h2>Corresponding course</h2></div>
+<div class="field"><label for="targetSchool">Receiving school</label><input type="text" id="targetSchool" name="targetSchool" value="University of Tampa" readonly></div>
+<div class="field"><label for="targetCourse">Course to compare with</label><input type="text" id="targetCourse" name="targetCourse" value="MAT 260 — Calculus I" readonly aria-describedby="courseHelp"><p class="help" id="courseHelp">This matcher currently compares against MAT 260 at the University of Tampa. Other corresponding courses are not supported yet.</p></div>
+<button class="primary" type="submit">Run Match</button>
+<p class="connection-note">Your syllabus is compared with the MAT 260 reference. The selected file is processed locally and is not saved by this service.</p>
+</form>
+<section class="panel" aria-labelledby="resultTitle">
+<div class="result-heading"><h2 id="resultTitle">Match result</h2><span class="badge" id="resultBadge">Not run</span></div>
+<div class="result-empty" role="status" aria-live="polite" aria-atomic="true"><div class="result-symbol" id="score" aria-hidden="true">—</div><h3 id="resultHeading">Your comparison starts here</h3><p id="resultText">Add your course details and syllabus. Run the match to see the keyword-evidence percentage and competency details.</p></div>
+<dl class="summary" id="summary" hidden><dt>Your course</dt><dd id="sourceSummary"></dd><dt>Corresponding course</dt><dd id="targetSummary"></dd><dt>Selected syllabus</dt><dd id="fileSummary"></dd></dl>
+<div id="evidence" hidden></div><p class="note">This score counts keyword evidence in both syllabi across 11 core competencies. It does not measure course quality or guarantee transfer credit. Additional topics do not affect the percentage.</p>
+</section>
+</div>
+<footer>Phantom Transfer</footer>
+</main>
+<script>
+const menuButton = document.getElementById('menuButton');
+const dropdownMenu = document.getElementById('dropdownMenu');
+function setMenuOpen(open) {
+  dropdownMenu.hidden = !open;
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+}
+menuButton.addEventListener('click', () => setMenuOpen(dropdownMenu.hidden));
+document.addEventListener('click', event => {
+  if (!menuButton.contains(event.target) && !dropdownMenu.contains(event.target)) setMenuOpen(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !dropdownMenu.hidden) { setMenuOpen(false); menuButton.focus(); }
+});
+const form = document.getElementById('reviewForm');
+const fileInput = document.getElementById('syllabus');
+const fileError = document.getElementById('fileError');
+function validateFile() {
+  const file = fileInput.files[0];
+  let error = '';
+  if (file && !/\.(pdf|docx|txt)$/i.test(file.name)) error = 'Choose a PDF, DOCX, or TXT file.';
+  else if (file && file.size === 0) error = 'This file is empty. Choose another syllabus.';
+  else if (file && file.size > 10 * 1024 * 1024) error = 'Choose a file smaller than 10 MB.';
+  fileInput.setCustomValidity(error);
+  fileError.textContent = error;
+  fileError.hidden = !error;
+  return !error;
+}
+fileInput.addEventListener('change', validateFile);
+let requestVersion = 0;
+let controller = null;
+const runButton = form.querySelector('button[type="submit"]');
+const resultText = document.getElementById('resultText');
+const resultHeading = document.getElementById('resultHeading');
+const resultBadge = document.getElementById('resultBadge');
+const evidence = document.getElementById('evidence');
+form.addEventListener('input', () => {
+  requestVersion++;
+  if (controller) controller.abort();
+  runButton.disabled = false;
+  runButton.textContent = 'Run Match';
+  document.getElementById('summary').hidden = true;
+  evidence.hidden = true;
+  document.getElementById('score').textContent = '—';
+  resultBadge.textContent = 'Not run';
+  resultHeading.textContent = 'Your comparison starts here';
+  resultText.textContent = 'Run the match to see the keyword-evidence percentage and competency details.';
+});
+function fileAsBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = () => reject(new Error('Could not read the selected file. Please select it again.'));
+    reader.readAsDataURL(file);
+  });
+}
+function addText(parent, tag, text) {
+  const element = document.createElement(tag);
+  element.textContent = text;
+  parent.append(element);
+  return element;
+}
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  for (const input of form.querySelectorAll('input[type="text"]')) input.value = input.value.trim();
+  if (!validateFile() || !form.reportValidity()) return;
+  const version = ++requestVersion;
+  controller = new AbortController();
+  const activeController = controller;
+  const timer = setTimeout(() => activeController.abort(), 60000);
+  runButton.disabled = true;
+  runButton.textContent = 'Comparing…';
+  evidence.hidden = true;
+  document.getElementById('score').textContent = '—';
+  resultBadge.textContent = 'Running';
+  resultHeading.textContent = 'Comparing syllabus evidence';
+  resultText.textContent = 'Checking the 11 MAT 260 core competencies.';
+  const file = fileInput.files[0];
+  document.getElementById('sourceSummary').textContent = document.getElementById('currentCourse').value + ' · ' + document.getElementById('school').value;
+  document.getElementById('targetSummary').textContent = 'MAT 260 — Calculus I · University of Tampa';
+  document.getElementById('fileSummary').textContent = file.name;
+  document.getElementById('summary').hidden = false;
+  try {
+    const fileBase64 = await fileAsBase64(file);
+    if (version !== requestVersion) return;
+    const response = await fetch('http://127.0.0.1:3001/api/syllabus-match', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      signal: activeController.signal,
+      body: JSON.stringify({
+        school: document.getElementById('school').value,
+        currentCourse: document.getElementById('currentCourse').value,
+        targetCourse: 'MAT 260', filename: file.name, fileBase64
+      })
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'The comparison failed.');
+    if (!Number.isFinite(result.percentage) || !Array.isArray(result.competencies)) throw new Error('The matching service returned an unexpected result.');
+    if (version !== requestVersion) return;
+    document.getElementById('score').textContent = result.percentage.toFixed(2) + '%';
+    resultBadge.textContent = 'Complete';
+    resultHeading.textContent = 'Core curriculum evidence match';
+    resultText.textContent = result.percentage.toFixed(2) + '% — ' + result.matched + ' of ' + result.total + ' core competencies have keyword evidence in both syllabi.';
+    evidence.replaceChildren();
+    addText(evidence, 'h3', 'Competency evidence');
+    for (const row of result.competencies) {
+      const item = document.createElement('div');
+      item.className = 'evidence-row';
+      addText(item, 'strong', row.concept + (row.matched ? ' — Matched' : ' — Not matched'));
+      addText(item, 'p', row.classification);
+      addText(item, 'p', 'MAT 260: ' + (row.reference_terms.join(', ') || 'No keyword evidence found'));
+      addText(item, 'p', 'Your syllabus: ' + (row.comparison_terms.join(', ') || 'No keyword evidence found'));
+      evidence.append(item);
+    }
+    addText(evidence, 'h3', 'Additional topics');
+    if (!result.additional.length) addText(evidence, 'p', 'No additional topic keywords found.');
+    for (const row of result.additional) addText(evidence, 'p', row.concept + ': ' + row.terms.join(', '));
+    evidence.hidden = false;
+  } catch (error) {
+    if (version !== requestVersion) return;
+    resultBadge.textContent = 'Not completed';
+    resultHeading.textContent = 'Unable to run match';
+    resultText.textContent = error.name === 'AbortError' ? 'The comparison timed out. Please try again.' : error instanceof TypeError ? 'Cannot reach the matching service. Start syllabus_server.py and open http://127.0.0.1:3001/.' : error.message;
+  } finally {
+    clearTimeout(timer);
+    if (version === requestVersion) {
+      runButton.disabled = false;
+      runButton.textContent = 'Run Match';
+    }
+  }
+});
+</script>
+</body>
+</html>

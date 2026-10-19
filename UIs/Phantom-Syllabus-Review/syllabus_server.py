@@ -3,50 +3,25 @@ import base64
 import binascii
 import io
 import json
+import sys
+import zipfile
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
-import zipfile
 import xml.etree.ElementTree as ET
 
+
 ROOT = Path(__file__).resolve().parent
-REFERENCE = ROOT / "MAT 260 CALCULUS I UTAMPA.txt"
+UI_FOLDER = ROOT.parent
+RESOURCE_FOLDER = ROOT.parent.parent / "Resources"
+
+sys.path.insert(0, str(RESOURCE_FOLDER))
+
+from course_matching import evaluate_transfer_credit, utampa_course_catalog
+
 MAX_FILE = 10 * 1024 * 1024
-MAX_REQUEST = 14 * 1024 * 1024
-CORE = {'Limits': ['limit', 'limits'], 'Continuity': ['continuity', 'continuous', 'discontinuous'], 'Differentiation': ['derivative', 'derivatives', 'differentiation'], 'Derivative Applications': ['related rates', 'optimization', 'extrema', 'analysis of curves', 'curve sketching'], 'Integration': ['integral', 'integrals', 'definite integral', 'indefinite integral', 'basic integration'], 'Substitution': ['substitution'], 'Fundamental Theorem of Calculus': ['fundamental theorem of calculus'], 'Algebraic Functions': ['polynomials', 'algebraic functions'], 'Trigonometric Functions': ['trigonometric functions', 'trigonometric'], 'Exponential Functions': ['exponential functions', 'exponential'], 'Logarithmic Functions': ['logarithmic functions', 'logarithmic']}
-ADDITIONAL = {'Mean Value Theorem': ['mean value theorem'], 'Intermediate Value Theorem': ['intermediate value theorem'], 'Logarithmic Differentiation': ['logarithmic differentiation'], 'Implicit Differentiation': ['implicit differentiation', 'implicit form'], 'Differentiation Rules': ['sum rule', 'sum rules', 'product rule', 'product rules', 'quotient rule', 'quotient rules', 'chain rule', 'chain rules'], 'Critical Numbers': ['critical numbers'], 'Inflection Points': ['inflection points'], 'Area': ['area']}
+MAX_REQUEST = 20 * 1024 * 1024
 
-
-def match_text(reference, comparison):
-    reference, comparison = reference.lower(), comparison.lower()
-    rows = []
-    for concept, terms in CORE.items():
-        ref = [term for term in terms if term in reference]
-        comp = [term for term in terms if term in comparison]
-        if not ref:
-            classification = 'Not Found in MAT 260'
-        elif not comp:
-            classification = 'Not Found in Comparison Course'
-        elif set(ref) & set(comp):
-            classification = 'Direct Match'
-        elif concept == 'Algebraic Functions':
-            classification = 'Equivalent Terminology'
-        elif concept == 'Derivative Applications':
-            classification = 'Direct Curriculum Overlap'
-        else:
-            classification = 'Related Curriculum Match'
-        rows.append(dict(concept=concept, reference_terms=ref,
-                         comparison_terms=comp, classification=classification,
-                         matched=bool(ref and comp)))
-    count = sum(row['matched'] for row in rows)
-    additional = []
-    for concept, terms in ADDITIONAL.items():
-        found = [term for term in terms if term in comparison]
-        if found:
-            additional.append(dict(concept=concept, terms=found))
-    return dict(reference='MAT 260 — Calculus I', matched=count,
-                total=len(CORE), percentage=round(count / len(CORE) * 100, 2),
-                competencies=rows, additional=additional)
 
 
 def extract_text(filename, content):
@@ -118,12 +93,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path = urlsplit(self.path).path
         if path == '/api/health':
-            return self.reply(200, dict(ready=REFERENCE.is_file()))
+            return self.reply(200, dict(ready=True))
         files = {'/': 'syllabus-review.html', '/syllabus-review.html': 'syllabus-review.html',
                  '/Studentportal.html': 'Studentportal.html'}
         if path not in files:
             return self.reply(404, dict(error='Page not found.'))
-        body = (ROOT / files[path]).read_bytes()
+        body = (UI_FOLDER / files[path]).read_bytes()
         self.send_response(200)
         self.send_header('Content-Type', 'text/html; charset=utf-8')
         self.send_header('Content-Length', str(len(body)))
@@ -149,8 +124,9 @@ class Handler(BaseHTTPRequestHandler):
                 value = data.get(field)
                 if not isinstance(value, str) or not value.strip() or len(value) > 200:
                     raise ValueError('Enter your school and current course (up to 200 characters each).')
-            if data.get('targetCourse') != 'MAT 260':
-                raise ValueError('This matcher currently supports only MAT 260.')
+            selected_course = data.get('targetCourse')
+            if not isinstance(selected_course, str) or selected_course not in utampa_course_catalog:
+                raise ValueError('Select a target course from the list.')
             filename = data.get('filename')
             encoded = data.get('fileBase64')
             if not isinstance(filename, str) or not isinstance(encoded, str):
@@ -158,13 +134,13 @@ class Handler(BaseHTTPRequestHandler):
             content = base64.b64decode(encoded, validate=True)
             if not 0 < len(content) <= MAX_FILE:
                 raise ValueError('Choose a nonempty syllabus file no larger than 10 MB.')
-            comparison = extract_text(filename, content)
-            reference = REFERENCE.read_text(encoding='utf-8-sig')
-            if not reference.strip():
-                raise ValueError('The MAT 260 reference syllabus is empty.')
-            self.reply(200, match_text(reference, comparison))
-        except FileNotFoundError:
-            self.reply(503, dict(error='The MAT 260 reference file is missing from the server folder.'))
+            comparison_text = extract_text(filename, content)
+
+            result = evaluate_transfer_credit(
+                selected_course,
+                comparison_text
+            )
+            self.reply(200, result)
         except (ValueError, binascii.Error) as error:
             self.reply(400, dict(error=str(error)))
         except Exception:

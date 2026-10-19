@@ -29,7 +29,8 @@
     }
 
     button,
-    input {
+    input,
+    select {
       font: inherit;
     }
 
@@ -198,7 +199,8 @@
       margin-bottom: 8px;
     }
 
-    input[type="text"] {
+    input[type="text"],
+    select {
       width: 100%;
       padding: 13px 14px;
       border: 1px solid #cdd6df;
@@ -396,7 +398,8 @@
 
     a:focus-visible,
     button:focus-visible,
-    input:focus-visible {
+    input:focus-visible,
+    select:focus-visible {
       outline: 3px solid #d56a7b;
       outline-offset: 3px;
     }
@@ -554,28 +557,42 @@
 
         <div class="field">
           <label for="targetCourse">Course to compare with</label>
-          <input
-            type="text"
+
+          <select 
             id="targetCourse"
             name="targetCourse"
-            value="MAT 260 — Calculus I"
-            readonly
+            required
             aria-describedby="courseHelp"
           >
+            <option value="">Select a course</option>
+            <option value="MAT 155">
+              MAT 155 — Finite Mathematics for Liberal Arts
+            </option>
+            <option value="MAT 160"> MAT 160 - College Algebra</option>
+            <option value="MAT 170">MAT 170 — Trigonometry</option>
+            <option value="MAT 201">
+              MAT 201 — Introduction to Statistics
+            </option>
+            <option value="MAT 225">
+              MAT 225 — Calculus for Business
+            </option>
+            <option value="MAT 260">MAT 260 — Calculus I</option>
+            <option value="MAT 261">MAT 261 — Calculus II</option>
+          </select>
+
+
 
           <p class="help" id="courseHelp">
-            This matcher currently compares against MAT 260 at the
-            University of Tampa. Other corresponding courses are not
-            supported yet.
+            Select the University of Tampa course you want to compare with.
           </p>
         </div>
 
         <button class="runMatchBtn" type="submit">Run Match</button>
 
-        <p class="connection-note">
-          Your syllabus is compared with the MAT 260 reference.
-          The selected file is processed locally and is not saved
-          by this service.
+        <p class="note">
+          The percentage shows how many topic categories contain at least
+          one matching keyword. It does not confirm that every learning
+          outcome is covered or guarantee transfer credit.
         </p>
       </form>
 
@@ -746,7 +763,7 @@
     }
 
     // Run the comparison.
-    form.addEventListener('submit', async (event) => {
+     form.addEventListener('submit', async (event) => {
       event.preventDefault();
 
       for (const input of form.querySelectorAll('input[type="text"]')) {
@@ -757,6 +774,11 @@
         return;
       }
 
+      const courseDropdown = document.getElementById('targetCourse');
+      const selectedCourse = courseDropdown.value;
+      const selectedCourseName =
+        courseDropdown.options[courseDropdown.selectedIndex].text.trim();
+
       const version = ++requestVersion;
 
       controller = new AbortController();
@@ -765,7 +787,7 @@
       const timer = setTimeout(() => {
         activeController.abort();
       }, 60000);
-
+      
       runButton.disabled = true;
       runButton.textContent = 'Comparing…';
 
@@ -773,7 +795,8 @@
       score.textContent = '—';
       resultBadge.textContent = 'Running';
       resultHeading.textContent = 'Comparing syllabus evidence';
-      resultText.textContent = 'Checking the 11 MAT 260 core competencies.';
+      resultText.textContent =
+        'Checking the topic keywords for ' + selectedCourse + '.';
 
       const file = fileInput.files[0];
 
@@ -783,7 +806,7 @@
         document.getElementById('school').value;
 
       document.getElementById('targetSummary').textContent =
-        'MAT 260 — Calculus I · University of Tampa';
+        selectedCourseName + ' · University of Tampa';
 
       document.getElementById('fileSummary').textContent = file.name;
       summary.hidden = false;
@@ -806,13 +829,13 @@
             body: JSON.stringify({
               school: document.getElementById('school').value,
               currentCourse: document.getElementById('currentCourse').value,
-              targetCourse: 'MAT 260',
+              targetCourse: selectedCourse,
               filename: file.name,
               fileBase64: fileBase64
             })
           }
         );
-
+        
         const result = await response.json();
 
         if (!response.ok) {
@@ -820,8 +843,9 @@
         }
 
         if (
-          !Number.isFinite(result.percentage) ||
-          !Array.isArray(result.competencies)
+          !Number.isFinite(result.match_score) ||
+          !Array.isArray(result.matched_details) ||
+          !Array.isArray(result.missing_competencies)
         ) {
           throw new Error(
             'The matching service returned an unexpected result.'
@@ -832,62 +856,57 @@
           return;
         }
 
-        score.textContent = result.percentage.toFixed(2) + '%';
+        score.textContent = result.match_score.toFixed(2) + '%';
         resultBadge.textContent = 'Complete';
-        resultHeading.textContent = 'Core curriculum evidence match';
+        resultHeading.textContent = 'Course keyword match';
 
         resultText.textContent =
-          result.percentage.toFixed(2) +
+          result.match_score.toFixed(2) +
           '% — ' +
-          result.matched +
+          result.competencies_met +
           ' of ' +
-          result.total +
-          ' core competencies have keyword evidence in both syllabi.';
+          result.total_competencies +
+          ' topic categories contain matching keywords.';
 
         evidence.replaceChildren();
-        addText(evidence, 'h3', 'Competency evidence');
+        addText(evidence, 'h3', 'Matched topics');
 
-        for (const row of result.competencies) {
+        if (result.matched_details.length === 0) {
+          addText(evidence, 'p', 'No matching topic keywords found.');
+        }
+
+        for (const row of result.matched_details) {
           const item = document.createElement('div');
           item.className = 'evidence-row';
 
-          addText(
-            item,
-            'strong',
-            row.concept + (row.matched ? ' — Matched' : ' — Not matched')
-          );
-
-          addText(item, 'p', row.classification);
-
+          addText(item, 'strong', row.concept);
           addText(
             item,
             'p',
-            'MAT 260: ' +
-              (row.reference_terms.join(', ') || 'No keyword evidence found')
-          );
-
-          addText(
-            item,
-            'p',
-            'Your syllabus: ' +
-              (row.comparison_terms.join(', ') || 'No keyword evidence found')
+            'Keywords found: ' + row.evidence_found.join(', ')
           );
 
           evidence.append(item);
         }
 
-        addText(evidence, 'h3', 'Additional topics');
+        addText(evidence, 'h3', 'Topics without keyword evidence');
 
-        if (!result.additional.length) {
-          addText(evidence, 'p', 'No additional topic keywords found.');
-        }
-
-        for (const row of result.additional) {
+        if (result.missing_competencies.length === 0) {
           addText(
             evidence,
             'p',
-            row.concept + ': ' + row.terms.join(', ')
+            'Keywords were found for every topic category.'
           );
+        }
+
+        for (const concept of result.missing_competencies) {
+          const item = document.createElement('div');
+          item.className = 'evidence-row';
+
+          addText(item, 'strong', concept);
+          addText(item, 'p', 'No listed keywords found in your syllabus.');
+
+          evidence.append(item);
         }
 
         evidence.hidden = false;
@@ -904,7 +923,7 @@
             'The comparison timed out. Please try again.';
         } else if (error instanceof TypeError) {
           resultText.textContent =
-            'Cannot reach the matching service. Start syllabus_server.py and open http://127.0.0.1:3001/.';
+            'Cannot reach the matching service. Start syllabus_server.py.';
         } else {
           resultText.textContent = error.message;
         }
@@ -917,6 +936,7 @@
         }
       }
     });
+
   </script>
 </body>
 </html>

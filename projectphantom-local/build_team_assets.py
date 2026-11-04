@@ -18,7 +18,7 @@ def build():
         content = content.replace('This score counts keyword evidence in both syllabi across 11 core competencies. It does not measure course quality or guarantee transfer credit. Additional topics do not affect the percentage.', 'This score compares uploaded text with the selected course’s keyword rubric. It does not measure course quality or grant transfer credit. Review the evidence with your advisor.')
         if name == 'syllabus-review.html':
             content = content.replace('<main>', '<main><p style="padding:14px;border:1px solid #dce2e8;border-radius:10px">Math syllabus keyword comparison · PDF, DOCX or TXT. Results are a preliminary checklist, not a transfer credit decision. Files are sent to this site for text extraction and are not saved.</p>')
-        content = content.replace('<a href="/support.html">Support</a>', '<a href="/explorer.html#review">Staff review</a><a href="/support.html">Support</a>')
+        content = content.replace('<a href="/support.html">Support</a>', '<a href="/staff-login.html">Staff review</a><a href="/support.html">Support</a>')
         content = content.replace('Teacher responses, required forms, and actions will appear here.', 'Online messaging is not connected. Download your completed application and send it through your school’s process. <a href="/explorer.html#application">Prepare application →</a>')
         content = content.replace('Messages you send to teachers will appear here.', 'This site does not send messages yet. Keep a copy of your downloaded application and contact your advisor for next steps.')
         (public / name).write_text(content)

@@ -9,9 +9,14 @@ from __future__ import annotations
 import json
 import os
 import re
+import ssl
 import sys
+import threading
+import time
 from pathlib import Path
 from urllib.parse import parse_qsl, urlencode
+from urllib.error import HTTPError, URLError
+from urllib.request import HTTPSHandler, HTTPRedirectHandler, Request, build_opener, urlopen
 
 # Vercel's deployment filesystem is read-only.  Keep the short-lived account
 # store in /tmp unless the operator explicitly supplies another database.
@@ -26,7 +31,61 @@ from flask import Flask, Response, jsonify, request, make_response  # noqa: E402
 
 import accounts  # noqa: E402
 import reviews  # noqa: E402
-from server import KEYS, BASE, retrieve  # noqa: E402
+
+BASE = "https://courseatlasservices.azurewebsites.net/odata/v2/"
+KEYS = {
+    "SenderReceivers": os.environ.get("COLLEGETRANSFER_SCHOOL_KEY", "aaa46c88-b7d4-4eb0-b2bf-e62783d5759b"),
+    "EquivalencySources": os.environ.get("COLLEGETRANSFER_COURSE_KEY", "754dc412-ca84-492f-b597-9e64da4ffcf7"),
+}
+try:
+    import certifi
+    TLS = ssl.create_default_context(cafile=certifi.where())
+except ImportError:
+    TLS = ssl.create_default_context()
+
+
+class SafeRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = __import__("urllib.parse", fromlist=["urlsplit"]).urlsplit(newurl)
+        if target.scheme != "https" or target.hostname not in {"www.google.com", "t0.gstatic.com", "t1.gstatic.com", "t2.gstatic.com", "t3.gstatic.com"}:
+            raise URLError("Unexpected redirect")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+OPENER = build_opener(SafeRedirect(), HTTPSHandler(context=TLS))
+_CACHE, _CACHE_LOCK = {}, threading.Lock()
+
+
+def retrieve(url, icon=False):
+    with _CACHE_LOCK:
+        cached = _CACHE.get(url)
+    if cached and cached[0] > time.monotonic():
+        return cached[1:]
+    with OPENER.open(Request(url, headers={"User-Agent": "ProjectPhantom-Vercel/1.0", "Accept": "image/*" if icon else "application/json"}), timeout=40) as response:
+        data = response.read(12_000_001)
+        if len(data) > 12_000_000:
+            raise ValueError("Response too large")
+        content_type = response.headers.get_content_type()
+    if not icon:
+        body = json.loads(data)
+        envelope = body.get("d", body) if isinstance(body, dict) else {}
+        for key in ("odata.nextLink", "@odata.nextLink", "__next"):
+            if key in envelope:
+                from urllib.parse import urlsplit
+                continuation = urlsplit(envelope[key])
+                endpoint = continuation.path.rsplit("/", 1)[-1]
+                if endpoint not in KEYS:
+                    raise ValueError("Unexpected continuation")
+                envelope[key] = "/api/" + endpoint + "?" + urlencode([(k, v) for k, v in parse_qsl(continuation.query) if k != "apikey"])
+        data = json.dumps(body).encode()
+        content_type = "application/json"
+    elif content_type not in {"image/png", "image/jpeg", "image/x-icon", "image/vnd.microsoft.icon", "image/gif", "image/webp"}:
+        raise ValueError("Invalid icon")
+    with _CACHE_LOCK:
+        if len(_CACHE) > 300:
+            _CACHE.clear()
+        _CACHE[url] = (time.monotonic() + (86400 if icon else 300), data, content_type)
+    return data, content_type
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 10_000_000

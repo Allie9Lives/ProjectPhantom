@@ -7,6 +7,8 @@ from urllib.request import Request, urlopen, HTTPRedirectHandler, HTTPSHandler, 
 from urllib.error import HTTPError, URLError
 import json, os, re, time, threading, ssl, hmac
 import accounts, reviews
+if os.environ.get('VERCEL') and not os.environ.get('PHANTOM_ACCOUNT_DB'):
+    os.environ['PHANTOM_ACCOUNT_DB']='/tmp/projectphantom/accounts.sqlite3'
 accounts.init()
 try:
     import certifi
@@ -26,6 +28,13 @@ class SafeRedirect(HTTPRedirectHandler):
             raise URLError('Unexpected redirect')
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 OPENER = build_opener(SafeRedirect(), HTTPSHandler(context=TLS))
+
+# Vercel's Python preset imports this module as its serverless entrypoint.
+# Expose the WSGI application while retaining the local HTTP server below.
+try:
+    from api.index import app
+except Exception:
+    app = None
 
 def retrieve(url, icon=False):
     with LOCK:

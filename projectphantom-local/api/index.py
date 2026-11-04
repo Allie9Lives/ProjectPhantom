@@ -93,6 +93,15 @@ app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 10_000_000
 
 
+@app.post('/api/syllabus-match')
+def syllabus_match():
+    from syllabus_match import compare
+    try:
+        return json_response(compare(request.get_json(silent=True)))
+    except ValueError as error:
+        return json_response({'error': str(error)}, 400)
+
+
 def json_response(payload, status=200, cookie=None):
     response = make_response(jsonify(payload), status)
     response.headers["Cache-Control"] = "no-store"
@@ -203,7 +212,7 @@ def auth_action(action):
                 cookie=f"phantom_session={token}; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=14400",
             )
 
-        user, error = require_user(change_allowed=action == "password")
+        user, error = require_user(change_allowed=action in ("password", "logout"))
         if error:
             return error
 
@@ -254,6 +263,8 @@ def review_export():
         data = request.get_json(silent=True) or {}
         if data.get("role") == "admin":
             return json_response({"error": "Choose Faculty Advisor or Registrar for the signing role."}, 400)
+        if user['role'] != 'admin' and data.get('role') != user['role']:
+            return json_response({'error': 'Your account cannot sign in that role.'}, 403)
         if data.get("confirmed") is not True:
             return json_response({"error": "Confirm you reviewed the original PDF and required signatures."}, 400)
         entry = reviews.get(data.get("id", ""), user["username"])
@@ -278,6 +289,8 @@ def too_large(_error):
 def rewritten_request():
     """Dispatch paths rewritten by vercel.json to this single function."""
     path = request.args.get("path", "/")
+    if path == '/api/syllabus-match' and request.method == 'POST':
+        return syllabus_match()
     if path.startswith("/api/") and request.method == "GET":
         return college_transfer(path.removeprefix("/api/"))
     if path == "/favicon" and request.method == "GET":

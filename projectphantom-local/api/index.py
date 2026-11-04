@@ -32,6 +32,8 @@ from flask import Flask, Response, jsonify, request, make_response  # noqa: E402
 import accounts  # noqa: E402
 import reviews  # noqa: E402
 
+accounts.init()
+
 BASE = "https://courseatlasservices.azurewebsites.net/odata/v2/"
 KEYS = {
     "SenderReceivers": os.environ.get("COLLEGETRANSFER_SCHOOL_KEY", "aaa46c88-b7d4-4eb0-b2bf-e62783d5759b"),

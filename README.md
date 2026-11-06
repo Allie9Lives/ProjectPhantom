@@ -1,6 +1,6 @@
 Project Phantom: Transfer Credit & Syllabus Comparison System
 
-Welcome to Project Phantom! This is our collaborative capstone / software engineering project designed to streamline the transfer credit evaluation process for students and academic advisors. By leveraging automated text parsing, concept matching algorithms, and a web-based dashboard interface, Project Phantom helps institutions compare incoming course syllabi against existing course requirements.
+Welcome to Project Phantom! This is our collaborative software engineering project designed to streamline the transfer credit evaluation process for students and academic advisors. By leveraging automated text parsing, concept matching algorithms, and a web-based dashboard interface, Project Phantom helps institutions compare incoming course syllabi against existing course requirements.
 
 Features
 

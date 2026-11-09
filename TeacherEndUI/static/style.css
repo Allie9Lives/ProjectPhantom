@@ -655,9 +655,16 @@ a:focus-visible, button:focus-visible, textarea:focus-visible {
     gap: 12px;
 }
 
+.application-row-top {
+    align-items: flex-start;
+}
+
 .application-row-top h3 {
-    font-size: 15px;
+    flex: 1;
+    min-width: 0;
     margin: 0;
+    font-size: 17px;
+    line-height: 1.35;
     overflow-wrap: anywhere;
 }
 

@@ -41,6 +41,7 @@
                                 <path d="M9 3H5v18h14V3h-4M9 3v3h6V3H9zM8 12l2 2 5-5M8 18h8"/>
                             </svg>
                         </span>
+                        {% if match_score >= 0 %}
                         <div class="score-row">
                             <div class="signal-bars" aria-hidden="true">
                                 <span class="bar bar1 {% if active_bars >= 1 %}{{ bar_color }}{% endif %}">
@@ -54,6 +55,9 @@
                             </div>
                             <div class="score-value">{{ match_score }}% Match</div>
                         </div>
+                        {% else %}
+                        <p>Match score unavailable</p>
+                        {% endif %}
                         <h3 class="score-title">Syllabus match</h3>
                         <p>Compare the course materials below to evaluate this transfer request.</p>
                     </div>
@@ -73,7 +77,7 @@
                             </div>
                             <div>
                                 <dt>Student Email</dt>
-                                <dd>{{ student_email }}</dd>
+                                <dd>{{ student_email or "Not provided" }}</dd>
                             </div>
                             <div>
                                 <dt>Request Date</dt>
@@ -96,17 +100,31 @@
                 <div class="syllabus-container">
                     <div class="syllabus-box card">
                         <div class="card-header">
-                            <h2>Transfer Syllabus</h2>
+                            <h2>{{ "Transient Application PDF" if current_course == "" else "Transfer Syllabus" }}</h2>
                         </div>
+                        {% if current_course == "" %}
+                        <iframe title="Submitted transient form" src="{{ url_for('application_syllabus', application_id=application_id) }}"></iframe>
+                        {% elif current_course %}
+                        <p class="page-description card-header">{{ current_course }}</p>
+                        <iframe title="Submitted transfer syllabus" src="{{ url_for('application_syllabus', application_id=application_id) }}">
+                        </iframe>
+                        {% else %}
                         <iframe title="Transfer course syllabus" src="{{ url_for('static', filename='MAT_272_Syllabus.pdf') }}">
                         </iframe>
+                        {% endif %}
                     </div>
                     <div class="syllabus-box card">
                         <div class="card-header">
-                            <h2>University of Tampa Syllabus</h2>
+                            <h2>{{ "Review Details" if current_course == "" else "University of Tampa Syllabus" }}</h2>
                         </div>
+                        {% if current_course == "" %}
+                        <p class="page-description card-header">Review the courses and details in the submitted transient form.</p>
+                        {% elif current_course %}
+                        <p class="page-description card-header">No comparison syllabus is linked to {{ equivalent_course }} yet.</p>
+                        {% else %}
                         <iframe title="University of Tampa course syllabus" src="{{ url_for('static', filename='MAT_272_Syllabus.pdf') }}">
                         </iframe>
+                        {% endif %}
                     </div>
                 </div>
             </section>
@@ -130,3 +148,4 @@
         </script>
     </body>
 </html>
+

@@ -70,7 +70,13 @@ coursework, will be the final authority on the number of transfer credits awarde
 using this form. 
 The University of Tampa Policy on Transient Credit Requests can be found in the catalog at: 
 https://ut.smartcatalogiq.com/en/current/catalog/undergraduate-catalog/academic-policies-and-
-procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/</div></details><label class="check"><input type="checkbox" required>I have read and understand the form’s transient credit policies, and I have checked that my course information and any TABLE matches are accurate.</label><label for="signature-mode">Your signature</label><select id="signature-mode"><option value="later">Sign after downloading</option><option value="draw">Draw my signature now</option></select><div id="draw-signature" hidden><p class="muted">Draw your own signature with your mouse, trackpad, or finger. Typed names are not accepted by this form. Today’s date will be added.</p><canvas id="student-signature" width="900" height="180" aria-label="Draw your student signature"></canvas><button type="button" id="clear-signature">Clear signature</button></div><p class="muted">Your faculty advisor and the Registrar must complete their own signature sections. Downloading this form does not approve your request.</p></section><section class="panel"><h2>4. Download and send for review</h2><p>Review the PDF, add any remaining signatures, and send it to <strong>registrar@ut.edu</strong>. For courses needing an equivalency determination, send the form and course description to the appropriate department chair first.</p><p class="muted">Your details and signature stay in this page’s memory. Download before refreshing or closing; drafts are not saved.</p><button id="download-transient" class="primary" type="submit">Download my PDF</button><div id="transient-status" class="status" role="status" aria-live="polite"></div></section></form></section><footer class="debug-footer"><details id="debug-mode"><summary>Debug mode</summary><div class="debug-actions"><button id="change-destination" aria-expanded="false" aria-controls="destination-settings">Change destination</button><button id="close">Original widget</button></div><div id="destination-settings" class="settings" hidden><label for="target">Receiving institution ID</label><input id="target" type="number" min="1" value="1006"><button id="apply">Apply destination</button><p class="muted">UTampa is 1006. Other destinations require their institution ID.</p></div></details></footer></main></div>`;
+procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/</div></details><label class="check"><input type="checkbox" required>I have read and understand the form’s transient credit policies, and I have checked that my course information and any TABLE matches are accurate.</label><label for="signature-mode">Your signature</label><select id="signature-mode"><option value="later">Sign after downloading</option><option value="draw">Draw my signature now</option></select><div id="draw-signature" hidden><p class="muted">Draw your own signature with your mouse, trackpad, or finger. Typed names are not accepted by this form. Today’s date will be added.</p><canvas id="student-signature" width="900" height="180" aria-label="Draw your student signature"></canvas><button type="button" id="clear-signature">Clear signature</button></div><p class="muted">Your faculty advisor and the Registrar must complete their own signature sections. Downloading this form does not approve your request.</p></section><section class="panel"><h2>4. Submit or download your form</h2>
+        <p>Submit the completed form directly to the teacher inbox, or download a copy for your records or handwritten signature.</p>
+        <p class="muted">To submit online, draw your signature above. Your faculty advisor and the Registrar still complete their own signature sections.</p>
+        <button id="download-transient" type="submit">Download my PDF</button>
+        <button id="send-transient" class="primary" type="submit">Submit to Teacher</button>
+        <div id="transient-status" class="status" role="status" aria-live="polite"></div>
+      </section></form></section><footer class="debug-footer"><details id="debug-mode"><summary>Debug mode</summary><div class="debug-actions"><button id="change-destination" aria-expanded="false" aria-controls="destination-settings">Change destination</button><button id="close">Original widget</button></div><div id="destination-settings" class="settings" hidden><label for="target">Receiving institution ID</label><input id="target" type="number" min="1" value="1006"><button id="apply">Apply destination</button><p class="muted">UTampa is 1006. Other destinations require their institution ID.</p></div></details></footer></main></div>`;
   document.documentElement.append(host);
   const $=id=>root.getElementById(id);
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -330,16 +336,125 @@ procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/<
       for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++)if(pixels[(y*canvas.width+x)*4+3]){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
       const trimmed=document.createElement('canvas');trimmed.width=x1-x0+5;trimmed.height=y1-y0+5;trimmed.getContext('2d').drawImage(canvas,x0,y0,x1-x0+1,y1-y0+1,2,2,x1-x0+1,y1-y0+1);return trimmed.toDataURL('image/png');
     }
-    form.onsubmit=async e=>{
-      e.preventDefault();if(!form.reportValidity())return;
-      const button=$('download-transient');button.disabled=true;$('transient-status').textContent='Preparing your PDF…';
-      try{
-        const courses=Array.from(root.querySelectorAll('.transient-course')).map(row=>{const v=key=>row.querySelector('[data-field="'+key+'"]').value.trim();return {number:v('number'),title:v('title'),credits:v('credits'),approval:v('approval'),utNumber:v('utNumber'),utTitle:v('utTitle')};});
-        const draw=$('signature-mode').value==='draw';if(draw&&!ink)throw new Error('Draw your signature, or choose “Sign after downloading”.');
-        const data={name:$('tr-name').value.trim(),id:$('tr-id').value.trim(),institution:$('tr-institution').value.trim(),term:$('tr-term').value,year:$('tr-year').value,last:$('tr-last').value,courses,signature:draw?signaturePng():null,date:draw?new Date().toLocaleDateString('en-US'):''};
-        const bytes=await buildTransientPdf(data);savePdf(bytes,'UTampa-transient-credit-request.pdf');
-        $('transient-status').textContent='PDF downloaded. Review both pages'+(draw?'':', add your handwritten signature and date')+', then obtain your faculty advisor’s signature. Send the form to registrar@ut.edu for review. Attach course descriptions for courses needing department review.';
-      }catch(error){$('transient-status').textContent=error.message||'Could not create the PDF. Your entries are still here; please try again.';}finally{button.disabled=false;}
+    let preparingTransient = false;
+
+    form.onsubmit = async event => {
+      event.preventDefault();
+
+      if (preparingTransient || !form.reportValidity()) {
+        return;
+      }
+
+      const downloadButton = $('download-transient');
+      const sendButton = $('send-transient');
+      const status = $('transient-status');
+      const sendToTeacher = event.submitter === sendButton;
+      const draw = $('signature-mode').value === 'draw';
+
+      if (sendToTeacher && (!draw || !ink)) {
+        status.textContent = 'Choose “Draw my signature now” and sign above before submitting.';
+        $('signature-mode').focus();
+        return;
+      }
+
+      preparingTransient = true;
+      downloadButton.disabled = true;
+      sendButton.disabled = true;
+      status.textContent = 'Preparing your PDF…';
+
+      try {
+        const courses = Array.from(root.querySelectorAll('.transient-course')).map(row => {
+          const value = key => row.querySelector('[data-field="' + key + '"]').value.trim();
+          return {
+            number: value('number'),
+            title: value('title'),
+            credits: value('credits'),
+            approval: value('approval'),
+            utNumber: value('utNumber'),
+            utTitle: value('utTitle')
+          };
+        });
+
+        if (draw && !ink) {
+          throw new Error('Draw your signature, or choose “Sign after downloading”.');
+        }
+
+        const data = {
+          name: $('tr-name').value.trim(),
+          id: $('tr-id').value.trim(),
+          institution: $('tr-institution').value.trim(),
+          term: $('tr-term').value,
+          year: $('tr-year').value,
+          last: $('tr-last').value,
+          courses,
+          signature: draw ? signaturePng() : null,
+          date: draw ? new Date().toLocaleDateString('en-US') : ''
+        };
+        const bytes = await buildTransientPdf(data);
+        const filename = 'UTampa-transient-credit-request.pdf';
+
+        if (!sendToTeacher) {
+          savePdf(bytes, filename);
+          status.textContent = 'PDF downloaded. Review both pages' +
+            (draw ? '' : ', add your handwritten signature and date') +
+            ', then obtain your faculty advisor’s signature. Send the form to registrar@ut.edu for review. Attach course descriptions for courses needing department review.';
+          return;
+        }
+
+        const application = new FormData();
+        application.set('student_name', data.name);
+        application.set('student_id', data.id);
+        application.set('school', data.institution);
+        application.set('targetCourse', courses.map(course => {
+          if (course.approval === 'TABLE' && course.utNumber) {
+            return course.number + ' → ' + course.utNumber;
+          }
+
+          return course.number;
+        }).join(', '));
+        // Use the completed fields so a new PDF timestamp or a redrawn signature
+        // does not turn an unchanged application into a new request.
+        const formFields = [data.name, data.id, data.institution, data.term, data.year, data.last, courses];
+        const hash = await crypto.subtle.digest(
+          'SHA-256', new TextEncoder().encode(JSON.stringify(formFields))
+        );
+        const submissionKey = Array.from(new Uint8Array(hash), byte =>
+          byte.toString(16).padStart(2, '0')
+        ).join('');
+        application.set('submission_key', submissionKey);
+        application.set('transient_form', new Blob([bytes], { type: 'application/pdf' }), filename);
+
+        status.textContent = 'Sending your transient form…';
+
+        let response;
+
+        try {
+          response = await fetch('http://127.0.0.1:5000/applications', {
+            method: 'POST',
+            body: application
+          });
+        } catch {
+          throw new Error('Could not reach the teacher inbox. Check that Flask is running on port 5000.');
+        }
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.error || 'The teacher server could not save your form.');
+        }
+
+        if (result.duplicate) {
+          status.textContent = 'Application #' + result.application_id + ' was already sent to your teacher.';
+        } else {
+          status.textContent = 'Application #' + result.application_id + ' sent to your teacher.';
+        }
+      } catch (error) {
+        status.textContent = error.message || 'Could not prepare your form. Your entries are still here.';
+      } finally {
+        preparingTransient = false;
+        downloadButton.disabled = false;
+        sendButton.disabled = false;
+      }
     };
   }
   async function buildTransientPdf(data) {

@@ -6,6 +6,8 @@ from urllib.parse import urlsplit, parse_qsl, urlencode
 from urllib.request import Request, urlopen, HTTPRedirectHandler, HTTPSHandler, build_opener
 from urllib.error import HTTPError, URLError
 import json, os, re, time, threading, ssl, hmac
+if os.environ.get('VERCEL') and not os.environ.get('PHANTOM_ACCOUNT_DB'):
+    os.environ['PHANTOM_ACCOUNT_DB']='/tmp/projectphantom/accounts.sqlite3'
 import accounts, reviews
 accounts.init()
 try:
@@ -26,6 +28,11 @@ class SafeRedirect(HTTPRedirectHandler):
             raise URLError('Unexpected redirect')
         return super().redirect_request(req,fp,code,msg,headers,newurl)
 OPENER = build_opener(SafeRedirect(), HTTPSHandler(context=TLS))
+
+# Vercel's Python preset imports this module as its serverless entrypoint.
+# Expose the WSGI application while retaining the local HTTP server below.
+if os.environ.get('VERCEL'):
+    from api.index import app
 
 def retrieve(url, icon=False):
     with LOCK:
@@ -75,6 +82,9 @@ class Handler(BaseHTTPRequestHandler):
             length=int(self.headers.get('Content-Length','0'))
             if length<1 or length>10_000_000:return self.auth_json(413,{'error':'Maximum upload size is 10 MB.'})
             raw=self.rfile.read(length)
+            if path=='/api/syllabus-match':
+                from syllabus_match import compare
+                return self.auth_json(200,compare(json.loads(raw)))
             user=accounts.session(self.headers)
             if path!='/auth/login':
                 if not user:return self.auth_json(401,{'error':'Sign in again.'})
@@ -162,8 +172,8 @@ class Handler(BaseHTTPRequestHandler):
                 data,kind=retrieve('https://www.google.com/s2/favicons?'+urlencode({'domain_url':'https://'+domain,'sz':64}),True)
             elif u.path in ('/vendor/pdf.min.mjs','/vendor/pdf.worker.min.mjs'):
                 data=(ROOT/u.path.lstrip('/')).read_bytes();kind='text/javascript; charset=utf-8'
-            elif u.path in ('/','/index.html','/app.js','/review-ui.js'):
-                filename=u.path[1:] if u.path in ('/app.js','/review-ui.js') else 'index.html'
+            elif u.path in ('/','/index.html','/explorer.html','/staff-login.html','/staff-login.js','/syllabus-review.html','/support.html','/team-navigation.js','/app.js','/review-ui.js'):
+                filename=u.path[1:] if u.path!='/' else 'index.html'
                 data=(ROOT/filename).read_bytes();kind='text/javascript; charset=utf-8' if filename.endswith('.js') else 'text/html; charset=utf-8'
             elif u.path=='/health':data=b'{"status":"ok","mode":"live"}';kind='application/json'
             else:return self.send(404,b'{"error":"Not found"}')

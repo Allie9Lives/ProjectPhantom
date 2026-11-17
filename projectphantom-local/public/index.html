@@ -1,1 +1,588 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProjectPhantom — Transfer Explorer</title><style>body{margin:0;font-family:system-ui;background:#f5f6f8}</style></head><body><noscript>Enable JavaScript to use ProjectPhantom.</noscript><script src="/app.js"></script><script src="/review-ui.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phantom Transfer</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f6f8;
+      --panel: #ffffff;
+      --line: #dce2e8;
+      --text: #243442;
+      --muted: #637789;
+      --red: #b82035;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .topbar {
+      height: 88px;
+      background: #b82035;
+      color: #fdfcfc;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 0 max(24px, calc((100vw - 1200px) / 2));
+      position: relative;
+      border-bottom: 1px solid #b82035;
+    }
+
+    .menu-button {
+      width: 44px;
+      height: 44px;
+      border: 1px solid #ffffff66;
+      border-radius: 10px;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      color: white;
+    }
+
+    .menu-button span {
+      width: 21px;
+      height: 2px;
+      background: currentColor;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .menu-button[aria-expanded="true"] span:first-child {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-button[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-button[aria-expanded="true"] span:last-child {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .brand {
+      font-size: 25px;
+      letter-spacing: -0.8px;
+      font-weight: 800;
+    }
+
+    .dropdown {
+      padding: 8px;
+      position: absolute;
+      top: 76px;
+      left: max(24px, calc((100vw - 1200px) / 2));
+      width: 240px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 18px 45px rgba(119, 89, 89, 0.333);
+      z-index: 10;
+    }
+
+    .dropdown[hidden] {
+      display: none;
+    }
+
+    main {
+      max-width: 1248px;
+      margin: auto;
+      padding: 56px 24px 32px;
+    }
+
+    .eyebrow {
+      font-size: 18px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      margin: 0 0 16px;
+    }
+
+    .heading {
+      margin-bottom: 44px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .section-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .exploreSubmitBtn,
+    .syllabusReviewBtn {
+      text-decoration: none;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 25px;
+      position: relative;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
+      min-height: 215px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .exploreSubmitBtn:hover,
+    .syllabusReviewBtn:hover {
+      background: #fff7f8;
+      border-color: var(--red);
+      transform: translateY(-3px);
+    }
+
+    .exploreSubmitBtn {
+      min-height: 220px;
+      padding: 30px;
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: #fbecef;
+      color: var(--red);
+      margin-bottom: 23px;
+    }
+
+    .icon svg {
+      width: 23px;
+      height: 23px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .exploreSubmitBtn h3,
+    .syllabusReviewBtn h3 {
+      font-size: 19px;
+      line-height: 1.3;
+      margin: 0 0 9px;
+      letter-spacing: -0.4px;
+    }
+
+    .exploreSubmitBtn p,
+    .syllabusReviewBtn p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--muted);
+      margin: 0;
+      max-width: 350px;
+    }
+
+    .arrow {
+      position: absolute;
+      right: 24px;
+      top: 25px;
+      color: var(--red);
+      font-size: 24px;
+    }
+
+    .inbox {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+      min-height: 451px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .inbox-header {
+      padding: 24px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .inbox-header h2 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: -0.3px;
+    }
+
+    .inbox-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .inbox-tab {
+      padding: 8px 16px;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .inbox-tab:hover {
+      background: #fbecef;
+    }
+
+    .inbox-tab.active {
+      background: var(--red);
+      color: white;
+      border-color: var(--red);
+    }
+
+    .message-panel {
+      display: flex;
+      flex: 1;
+    }
+
+    .message-panel[hidden] {
+      display: none;
+    }
+
+    .empty {
+      padding: 54px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .empty h3 {
+      font-size: 18px;
+      font-weight: 500;
+      margin: 0 0 12px;
+    }
+
+    .empty p {
+      max-width: 285px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    footer {
+      margin-top: 45px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid #d56a7b;
+      outline-offset: 5px;
+    }
+
+    @media (max-width: 850px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .inbox {
+        min-height: 340px;
+      }
+
+      main {
+        padding-top: 36px;
+      }
+
+      .heading {
+        margin-bottom: 32px;
+      }
+    }
+
+    @media (max-width: 450px) {
+      .topbar {
+        height: 76px;
+        padding: 0 20px;
+        gap: 12px;
+      }
+
+      .brand {
+        font-size: 23px;
+      }
+
+      main {
+        padding: 32px 20px;
+      }
+
+      .exploreSubmitBtn,
+    .syllabusReviewBtn {
+        min-height: 190px;
+      }
+
+      .exploreSubmitBtn {
+        padding: 25px;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .dropdown {
+        left: 20px;
+        top: 66px;
+      }
+    }
+
+    .dropdown a {
+      display: block;
+      padding: 13px 14px;
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 14px;
+      text-decoration: none;
+}
+
+    .dropdown a:hover,
+    .dropdown a:focus-visible {
+      background: #fbecef;
+      color: #b82035;
+    }
+
+    .dropdown a[aria-current="page"] {
+      background: #fbecef;
+      color: #b82035;
+      font-weight: bold;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+
+      .exploreSubmitBtn:hover,
+    .syllabusReviewBtn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <button
+      class="menu-button"
+      id="menuButton"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="dropdownMenu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="brand">Phantom Transfer</div>
+
+    <nav
+      class="dropdown"
+      id="dropdownMenu"
+      aria-label="Main navigation"
+      hidden
+    >
+      <a href="/" aria-current="page">Home</a>
+      <a href="/explorer.html">Explore and Submit Courses</a>
+      <a href="syllabus-review.html">Syllabus Review</a>
+      <a href="/staff-login.html">Staff review</a><a href="/support.html">Support</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="heading" aria-labelledby="pageTitle">
+      <h1 class="eyebrow" id="pageTitle">Student dashboard</h1>
+    </section>
+
+    <div class="layout">
+      <section aria-labelledby="toolsTitle">
+        <h2 class="section-label" id="toolsTitle">
+          Where would you like to start?
+        </h2>
+
+        <div class="actions">
+          <!-- Change the links to match future page filenames. -->
+
+          <a class="exploreSubmitBtn" href="/explorer.html">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle cx="10.5" cy="10.5" r="6.5"/>
+                <path d="m16 16 5 5"/>
+              </svg>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+            <h3>Explore and Submit Courses</h3>
+            <p>
+              Explore your transfer possibilities and<br>
+              submit transient forms
+            </p>
+          </a>
+
+          <a class="syllabusReviewBtn" href="syllabus-review.html">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M14 3H5v18h14V8zM14 3v5h5M8 12h8M8 16h5"/>
+              </svg>
+            </span>
+            <span class="arrow" aria-hidden="true">↗</span>
+            <h3>Syllabus Review</h3>
+            <p>Have your course syllabus reviewed for transfer.</p>
+          </a>
+        </div>
+      </section>
+
+      <section aria-labelledby="inboxTitle">
+        <h2 class="section-label">Stay up to date</h2>
+
+        <div class="inbox">
+          <div class="inbox-header">
+            <h2 id="inboxTitle">Inbox &amp; Forms</h2>
+          </div>
+
+          <div class="inbox-tabs" role="group" aria-label="Message folders">
+            <button type="button" class="inbox-tab active" id="receivedBtn"
+              aria-pressed="true" aria-controls="receivedMessages">
+              Received
+            </button>
+            <button type="button" class="inbox-tab" id="sentBtn"
+              aria-pressed="false" aria-controls="sentMessages">
+              Sent
+            </button>
+          </div>
+
+          <div class="message-panel" id="receivedMessages">
+            <div class="empty">
+              <h3>No received messages yet</h3>
+              <p>Online messaging is not connected. Download your completed application and send it through your school’s process. <a href="/explorer.html#application">Prepare application →</a></p>
+            </div>
+          </div>
+
+          <div class="message-panel" id="sentMessages" hidden>
+            <div class="empty">
+              <h3>No sent messages yet</h3>
+              <p>This site does not send messages yet. Keep a copy of your downloaded application and contact your advisor for next steps.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <span>Phantom Transfer</span>
+    </footer>
+  </main>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    const receivedBtn = document.getElementById('receivedBtn');
+    const sentBtn = document.getElementById('sentBtn');
+    const receivedMessages = document.getElementById('receivedMessages');
+    const sentMessages = document.getElementById('sentMessages');
+
+    function showMessages(folder) {
+      const showReceived = folder === 'received';
+
+      receivedMessages.hidden = !showReceived;
+      sentMessages.hidden = showReceived;
+
+      receivedBtn.classList.toggle('active', showReceived);
+      sentBtn.classList.toggle('active', !showReceived);
+
+      receivedBtn.setAttribute('aria-pressed', String(showReceived));
+      sentBtn.setAttribute('aria-pressed', String(!showReceived));
+    }
+
+    receivedBtn.addEventListener('click', () => {
+      showMessages('received');
+    });
+
+    sentBtn.addEventListener('click', () => {
+      showMessages('sent');
+    });
+
+    function setMenuOpen(open) {
+      dropdownMenu.hidden = !open;
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute(
+        'aria-label',
+        open ? 'Close navigation' : 'Open navigation'
+      );
+    }
+
+    menuButton.addEventListener('click', () => {
+      setMenuOpen(dropdownMenu.hidden);
+    });
+
+    // Close the menu when clicking outside it.
+    document.addEventListener('click', (event) => {
+      if (
+        !dropdownMenu.contains(event.target) &&
+        !menuButton.contains(event.target)
+      ) {
+        setMenuOpen(false);
+      }
+    });
+
+    // Close the menu when Escape is pressed.
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !dropdownMenu.hidden) {
+        setMenuOpen(false);
+        menuButton.focus();
+      }
+    });
+  </script>
+</body>
+</html>

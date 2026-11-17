@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Teacher Dashboard | Phantom Transfer</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="dropdownMenu">
+                <span>
+                </span>
+                <span>
+                </span>
+                <span>
+                </span>
+            </button>
+            <div class="brand">Phantom Transfer</div>
+            <nav class="dropdown" id="dropdownMenu" aria-label="Main navigation" hidden>
+                <a href="{{ url_for('dashboard') }}" aria-current="page">Home</a>
+                <a href="{{ url_for('dashboard', folder='pending') }}#inbox">Pending Applications</a>
+                <a href="{{ url_for('dashboard', folder='reviewed') }}#inbox">Reviewed Applications</a>
+            </nav>
+        </header>
+        <main>
+            <section class="heading" aria-labelledby="pageTitle">
+                <h1 class="eyebrow" id="pageTitle">Teacher dashboard</h1>
+                <p class="page-description">Manage transfer requests and keep up with student applications.</p>
+            </section>
+            <div class="dashboard-layout">
+                <section aria-labelledby="toolsTitle">
+                    <h2 class="section-label" id="toolsTitle">Where would you like to start?</h2>
+                    <div class="dashboard-actions">
+                        <a class="action-card card" href="{{ url_for('dashboard', folder='pending') }}#inbox">
+                            <span class="icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M14 3H5v18h14V8zM14 3v5h5M8 12h8M8 16h5"/>
+                                </svg>
+                            </span>
+                            <span class="card-arrow" aria-hidden="true">&#8599;</span>
+                            <h3>Review Applications <span class="count-badge">{{ pending_count }}</span>
+                            </h3>
+                            <p>Open pending transfer requests, compare syllabi, and make a decision.</p>
+                        </a>
+                        <a class="action-card card" href="{{ url_for('dashboard', folder='reviewed') }}#inbox">
+                            <span class="icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9 3H5v18h14V3h-4M9 3v3h6V3H9zM8 13l3 3 5-6"/>
+                                </svg>
+                            </span>
+                            <span class="card-arrow" aria-hidden="true">&#8599;</span>
+                            <h3>Reviewed Applications <span class="count-badge">{{ reviewed_count }}</span>
+                            </h3>
+                            <p>Revisit accepted and declined requests and your saved reviewer comments.</p>
+                        </a>
+                    </div>
+                </section>
+                <section id="inbox" aria-labelledby="inboxTitle">
+                    <h2 class="section-label">Stay up to date</h2>
+                    <div class="application-inbox card">
+                        <div class="inbox-header">
+                            <h2 id="inboxTitle">Application Inbox</h2>
+                            <span class="count-badge" aria-label="{{ total_count }} total applications">{{ total_count }}</span>
+                        </div>
+                        <nav class="inbox-tabs" aria-label="Application folders">
+                            <a class="inbox-tab {% if folder == 'all' %}active{% endif %}" href="{{ url_for('dashboard', folder='all') }}#inbox" {% if folder == 'all' %}aria-current="page"{% endif %} >
+                                Received <span>{{ total_count }}</span>
+                            </a>
+                            <a class="inbox-tab {% if folder == 'pending' %}active{% endif %}" href="{{ url_for('dashboard', folder='pending') }}#inbox" {% if folder == 'pending' %}aria-current="page"{% endif %} >
+                                Pending <span>{{ pending_count }}</span>
+                            </a>
+                            <a class="inbox-tab {% if folder == 'reviewed' %}active{% endif %}" href="{{ url_for('dashboard', folder='reviewed') }}#inbox" {% if folder == 'reviewed' %}aria-current="page"{% endif %} >
+                                Reviewed <span>{{ reviewed_count }}</span>
+                            </a>
+                        </nav>
+                        <div class="application-list">
+                            {% for application in applications %}
+                            <a class="application-row" href="{{ url_for('review_application', application_id=application.id) }}">
+                                <div class="application-row-top">
+                                    <h3>{{ application.student_name }}</h3>
+                                    <span class="status-badge status-{{ application.status }}">{{ application.status|capitalize }}</span>
+                                </div>
+                                <p class="application-course">{{ application.equivalent_course }} &middot; {{ application.transfer_institution }}</p>
+                                <div class="application-row-bottom">
+                                    <span>Received {{ application.request_date }}</span>
+                                    <span class="open-request">Open application <span aria-hidden="true">&#8594;</span>
+                                    </span>
+                                </div>
+                            </a>
+                            {% else %}
+                            <div class="inbox-empty">
+                                <h3>{% if folder == 'all' %}No received applications yet{% else %}No {{ folder }} applications yet{% endif %}</h3>
+                                <p>{% if folder == 'reviewed' %}Applications you accept or decline will appear here.{% else %}Student transfer requests will appear here when received.{% endif %}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <p class="inbox-note">Showing locally stored applications. Student submissions are not connected yet.</p>
+                </section>
+            </div>
+            <footer>
+                <span>Phantom Transfer</span>
+                <span>Teacher Portal</span>
+            </footer>
+        </main>
+        <script src="{{ url_for('static', filename='navigation.js') }}">
+        </script>
+    </body>
+</html>

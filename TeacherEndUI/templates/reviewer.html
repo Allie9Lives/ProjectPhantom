@@ -1,91 +1,132 @@
 <!DOCTYPE html>
-
-<html>
-<head>
-    <title>Transfer Credit Review</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-
-<body>
-    {% if message %}
-        <p>{{ message }}</p>
-    {% endif %}
-
-<div class="top-section">
-
-    <div class="match-score">
-
-        <div class="signal-bars">
-            <span class="bar bar1 {% if active_bars >= 1 %}{{ bar_color }}{% endif %}"></span>
-            <span class="bar bar2 {% if active_bars >= 2 %}{{ bar_color }}{% endif %}"></span>
-            <span class="bar bar3 {% if active_bars >= 3 %}{{ bar_color }}{% endif %}"></span>
-            <span class="bar bar4 {% if active_bars >= 4 %}{{ bar_color }}{% endif %}"></span>
-        </div>
-
-        <div>
-            {{ match_score }}% Match
-        </div>
-
-    </div>
-
-    <div class="student-info">
-        <p><strong>Student Name:</strong> {{ student_name }}</p>
-        <p><strong>Student Email:</strong> {{ student_email }}</p>
-        <p><strong>Student ID:</strong> {{ student_id }}</p>
-        <br>
-        <p><strong>Transfer Institution:</strong> {{ transfer_institution }}</p>
-        <p><strong>UT Course Equivalent:</strong> {{ equivalent_course }}</p>
-        <p><strong>Request Date:</strong> {{ request_date }}</p>
-    </div>
-
-</div>
-
-
-    <div class="syllabus-container">
-
-        <div class="syllabus-box">
-            <h2>Transfer Syllabus</h2>
-        <iframe src="{{ url_for('static', filename='MAT_272_Syllabus.pdf') }}"></iframe>
-        </div>
-
-        <div class="syllabus-box">
-            <h2>University of Tampa Syllabus</h2>
-        <iframe src="{{ url_for('static', filename='MAT_272_Syllabus.pdf') }}"></iframe>
-        </div>
-    </div>
-
-    <form method="POST">
-    <div class="comments-section">
-
-    <h2>Reviewer Comments</h2>
-
-    <textarea
-        name="comments"
-        placeholder="Enter comments about this transfer request...">
-    </textarea>
-
-</div>
-<div class="button-container">
-
-    <button
-        type="submit"
-        name="decision"
-        value="declined"
-        class="decline-button">
-        <span>Decline</span>
-    </button>
-
-    <button
-        type="submit"
-        name="decision"
-        value="accepted"
-        class="accept-button">
-        <span>Accept</span>
-    </button>
-
-</div>
-
-</form>
-</body>
-
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Teacher Review | Phantom Transfer</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    </head>
+    <body>
+        <header class="topbar">
+            <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="dropdownMenu">
+                <span>
+                </span>
+                <span>
+                </span>
+                <span>
+                </span>
+            </button>
+            <div class="brand">Phantom Transfer</div>
+            <nav class="dropdown" id="dropdownMenu" aria-label="Main navigation" hidden>
+                <a href="{{ url_for('dashboard') }}">Home</a>
+                <a href="#syllabi">Compare Syllabi</a>
+                <a href="#reviewForm">Reviewer Comments</a>
+            </nav>
+        </header>
+        <main>
+            <a class="back-link" href="{{ url_for('dashboard') }}">&larr; Back to dashboard</a>
+            <section class="heading" aria-labelledby="pageTitle">
+                <h1 class="eyebrow" id="pageTitle">Transfer credit review</h1>
+                <p class="page-description">Review course materials and make a transfer credit decision.</p>
+            </section>
+            {% if message %}
+            <div class="notice" role="status">{{ message }}</div>
+            {% endif %}
+            <div class="top-section">
+                <section class="summary-section" aria-labelledby="matchTitle">
+                    <h2 class="section-label" id="matchTitle">Course comparison</h2>
+                    <div class="match-score card">
+                        <span class="icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 3H5v18h14V3h-4M9 3v3h6V3H9zM8 12l2 2 5-5M8 18h8"/>
+                            </svg>
+                        </span>
+                        <div class="score-row">
+                            <div class="signal-bars" aria-hidden="true">
+                                <span class="bar bar1 {% if active_bars >= 1 %}{{ bar_color }}{% endif %}">
+                                </span>
+                                <span class="bar bar2 {% if active_bars >= 2 %}{{ bar_color }}{% endif %}">
+                                </span>
+                                <span class="bar bar3 {% if active_bars >= 3 %}{{ bar_color }}{% endif %}">
+                                </span>
+                                <span class="bar bar4 {% if active_bars >= 4 %}{{ bar_color }}{% endif %}">
+                                </span>
+                            </div>
+                            <div class="score-value">{{ match_score }}% Match</div>
+                        </div>
+                        <h3 class="score-title">Syllabus match</h3>
+                        <p>Compare the course materials below to evaluate this transfer request.</p>
+                    </div>
+                </section>
+                <section class="summary-section" aria-labelledby="requestTitle">
+                    <h2 class="section-label" id="requestTitle">Transfer request</h2>
+                    <div class="student-info card">
+                        <h2>Student &amp; Course Details</h2>
+                        <dl class="student-details">
+                            <div>
+                                <dt>Student Name</dt>
+                                <dd>{{ student_name }}</dd>
+                            </div>
+                            <div>
+                                <dt>Student ID</dt>
+                                <dd>{{ student_id }}</dd>
+                            </div>
+                            <div>
+                                <dt>Student Email</dt>
+                                <dd>{{ student_email }}</dd>
+                            </div>
+                            <div>
+                                <dt>Request Date</dt>
+                                <dd>{{ request_date }}</dd>
+                            </div>
+                            <div>
+                                <dt>Transfer Institution</dt>
+                                <dd>{{ transfer_institution }}</dd>
+                            </div>
+                            <div>
+                                <dt>UT Course Equivalent</dt>
+                                <dd>{{ equivalent_course }}</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </section>
+            </div>
+            <section id="syllabi" aria-labelledby="syllabiTitle">
+                <h2 class="section-label" id="syllabiTitle">Review syllabi</h2>
+                <div class="syllabus-container">
+                    <div class="syllabus-box card">
+                        <div class="card-header">
+                            <h2>Transfer Syllabus</h2>
+                        </div>
+                        <iframe title="Transfer course syllabus" src="{{ url_for('static', filename='MAT_272_Syllabus.pdf') }}">
+                        </iframe>
+                    </div>
+                    <div class="syllabus-box card">
+                        <div class="card-header">
+                            <h2>University of Tampa Syllabus</h2>
+                        </div>
+                        <iframe title="University of Tampa course syllabus" src="{{ url_for('static', filename='MAT_272_Syllabus.pdf') }}">
+                        </iframe>
+                    </div>
+                </div>
+            </section>
+            <form method="POST" id="reviewForm">
+                <div class="comments-section card">
+                    <label for="comments">Reviewer Comments</label>
+                    <p id="commentsHelp">Add any notes about the course equivalency and your decision.</p>
+                    <textarea id="comments" name="comments" aria-describedby="commentsHelp" placeholder="Enter comments about this transfer request...">{{ comments }}</textarea>
+                </div>
+                <div class="button-container">
+                    <button type="submit" name="decision" value="declined" class="decision-button decline-button">Decline</button>
+                    <button type="submit" name="decision" value="accepted" class="decision-button accept-button">Accept</button>
+                </div>
+            </form>
+            <footer>
+                <span>Phantom Transfer</span>
+                <span>Transfer Credit Review</span>
+            </footer>
+        </main>
+        <script src="{{ url_for('static', filename='navigation.js') }}">
+        </script>
+    </body>
 </html>

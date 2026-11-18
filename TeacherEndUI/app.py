@@ -225,7 +225,7 @@ def review_application(application_id):
         active_bars=active_bars,
         bar_color=bar_color
     )
-
+#.
 
 @app.after_request
 def allow_student_upload(response):

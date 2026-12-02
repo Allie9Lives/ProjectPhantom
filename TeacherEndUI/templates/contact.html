@@ -1,0 +1,38 @@
+{% extends "messages_base.html" %}
+{% block title %}Contact a Teacher{% endblock %}
+{% block content %}
+<a class="back" href="/student-dashboard">← Back to dashboard</a>
+<h1>Contact a Teacher</h1>
+<p class="muted">Send a note about your course or transfer review. Replies appear in Inbox &amp; Forms.</p>
+<p class="notice">Your message history is kept for this browser. Use the same browser and address to see replies. This sends an in-app note, not an email.</p>
+{% if error %}
+<p class="error" role="alert">{{ error }}</p>
+{% endif %}
+<form class="panel" method="post">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<input type="hidden" name="nonce" value="{{ nonce }}">
+<div class="columns">
+<div>
+<label for="student_name">Your name</label>
+<input id="student_name" name="student_name" autocomplete="name" maxlength="100" required value="{{ values.get('student_name','') }}">
+</div>
+<div>
+<label for="student_email">Your email</label>
+<input id="student_email" type="email" name="student_email" autocomplete="email" maxlength="254" required value="{{ values.get('student_email','') }}">
+</div>
+</div>
+<label for="teacher">Teacher</label>
+<select id="teacher" name="teacher" required>
+<option value="">Choose a teacher</option>
+{% for teacher in teachers %}
+<option value="{{ teacher.username }}" {% if values.get('teacher') == teacher.username %}selected{% endif %}>{{ teacher.name }}</option>
+{% endfor %}
+</select>
+<label for="subject">Subject</label>
+<input id="subject" name="subject" maxlength="160" placeholder="e.g. Question about my MAT 260 review" required value="{{ values.get('subject','') }}">
+<label for="note">Your note</label>
+<textarea id="note" name="note" rows="7" maxlength="5000" required aria-describedby="noteHelp">{{ values.get('note','') }}</textarea>
+<p class="muted" id="noteHelp">Maximum 5,000 characters.</p>
+<button type="submit">Send Note</button>
+</form>
+{% endblock %}

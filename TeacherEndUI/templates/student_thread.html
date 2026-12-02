@@ -1,0 +1,31 @@
+{% extends "messages_base.html" %}
+{% block title %}Conversation{% endblock %}
+{% block content %}
+<a class="back" href="/student-dashboard">← Inbox &amp; Forms</a>
+<h1>{{ note.subject }}</h1>
+<article class="panel">
+<h2>{{ 'Message from ' if note.sender == 'teacher' else 'Your note to ' }}{{ note.recipient_name }}</h2>
+<p class="message-body">{{ note.body }}</p>
+</article>
+{% for reply in replies %}
+<article class="panel">
+<h2>{{ 'Your reply' if reply.sender == 'student' else note.recipient_name }}</h2>
+<p class="muted">{{ reply.created|message_date }}</p>
+<p class="message-body">{{ reply.body }}</p>
+</article>
+{% endfor %}
+{% if request.args.get('sent') %}
+<p role="status">Your reply was sent.</p>
+{% endif %}
+{% if error %}
+<p role="alert">{{ error }}</p>
+{% endif %}
+<form class="panel" method="post">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="hidden" name="nonce" value="{{ nonce }}">
+    <label for="reply">Reply to teacher</label>
+    <textarea id="reply" name="reply" maxlength="5000" rows="5" required>{{ request.form.get('reply', '') }}</textarea>
+    <button type="submit">Send Reply</button>
+</form>
+{% endblock %}
+

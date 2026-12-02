@@ -408,6 +408,77 @@
         transform: none;
       }
     }
+    .contactTeacherBtn {
+      background: var(--red);
+      color: white;
+      padding: 9px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 13px;
+      text-align: center;
+    }
+    .inbox-header { flex-wrap: wrap; }
+    .message-list { display: block; width: 100%; padding: 0 24px; }
+    .student-note { padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .student-note h3 { font-size: 16px; margin: 0 0 8px; }
+    .student-note p { font-size: 14px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .student-note small { color: var(--muted); }
+    #messageStatus { padding: 0 24px; color: var(--muted); font-size: 13px; }
+    .compose-popup {
+      position: fixed;
+      inset: auto 24px 0 auto;
+      margin: 0;
+      width: min(520px, calc(100vw - 32px));
+      max-height: 90vh;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 14px 14px 0 0;
+      background: var(--panel);
+      color: var(--text);
+      box-shadow: 0 12px 45px #0003;
+      font: inherit;
+    }
+
+    .compose-popup::backdrop {
+      background: #0003;
+    }
+
+    .compose-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      background: var(--red);
+      color: white;
+    }
+
+    .compose-header h2 { margin: 0; font-size: 18px; }
+    .compose-close { background: transparent; border: 0; color: white; font-size: 26px; cursor: pointer; }
+    .compose-form { padding: 20px; }
+    .compose-form label { display: block; margin: 12px 0 6px; font-size: 14px; }
+    .compose-form input, .compose-form select, .compose-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      font: inherit;
+      color: var(--text);
+      background: var(--panel);
+    }
+    .compose-form textarea { min-height: 150px; resize: vertical; }
+    .compose-form input[type="hidden"] { display: none; }
+    .compose-send { border: 0; cursor: pointer; }
+    .compose-send:disabled { opacity: 0.55; cursor: wait; }
+    .compose-status { color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .request-item { padding: 20px 24px; border-bottom: 1px solid var(--line); }
+    .request-item h3 { font-size: 17px; margin: 0 0 10px; }
+    .request-item p { font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+    .request-badge { display: inline-block; font-size: 12px; padding: 6px 10px; border-radius: 20px; font-weight: 600; }
+    .request-pending { background: #fff6d5; color: #805d00; }
+    .request-accepted { background: #e7f5ec; color: #17643b; }
+    .request-declined { background: #fdecef; color: #a42332; }
+    .request-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .request-actions a, .request-actions button { background: var(--red); color: white; padding: 10px 14px; border: 0; border-radius: 8px; font: inherit; font-size: 14px; text-decoration: none; cursor: pointer; }
   </style>
 </head>
 
@@ -438,6 +509,7 @@
       <a href="http://127.0.0.1:3000">Explore and Submit Courses</a>
       <a href="syllabus-review.html">Syllabus Review</a>
       <a href="support.html">Support</a>
+      <a href="http://127.0.0.1:5000/contact">Contact a Teacher</a>
     </nav>
   </header>
 
@@ -488,12 +560,16 @@
 
         <div class="inbox">
           <div class="inbox-header">
-            <h2 id="inboxTitle">Inbox &amp; Forms</h2>
+            <h2 id="inboxTitle">Inbox</h2>
+            <a class="contactTeacherBtn" href="http://127.0.0.1:5000/contact">Contact a Teacher</a>
           </div>
 
+          <p id="messageStatus" role="status"></p>
           <div class="inbox-tabs" role="group" aria-label="Message folders">
-            <button type="button" class="inbox-tab active" id="receivedBtn"
-              aria-pressed="true" aria-controls="receivedMessages">
+            <button type="button" class="inbox-tab active" id="requestsBtn"
+              aria-pressed="true" aria-controls="requestsMessages">Requests</button>
+            <button type="button" class="inbox-tab" id="receivedBtn"
+              aria-pressed="false" aria-controls="receivedMessages">
               Received
             </button>
             <button type="button" class="inbox-tab" id="sentBtn"
@@ -502,7 +578,10 @@
             </button>
           </div>
 
-          <div class="message-panel" id="receivedMessages">
+          <div class="message-panel" id="requestsMessages">
+            <div class="empty"><h3>Your transfer requests</h3><p>Submitted requests and review updates will appear here.</p></div>
+          </div>
+          <div class="message-panel" id="receivedMessages" hidden>
             <div class="empty">
               <h3>No received messages yet</h3>
               <p>Teacher responses, required forms, and actions will appear here.</p>
@@ -533,17 +612,15 @@
     const sentMessages = document.getElementById('sentMessages');
 
     function showMessages(folder) {
-      const showReceived = folder === 'received';
-
-      receivedMessages.hidden = !showReceived;
-      sentMessages.hidden = showReceived;
-
-      receivedBtn.classList.toggle('active', showReceived);
-      sentBtn.classList.toggle('active', !showReceived);
-
-      receivedBtn.setAttribute('aria-pressed', String(showReceived));
-      sentBtn.setAttribute('aria-pressed', String(!showReceived));
+      for (const name of ['requests', 'received', 'sent']) {
+        const active = name === folder;
+        document.getElementById(name + 'Messages').hidden = !active;
+        document.getElementById(name + 'Btn').classList.toggle('active', active);
+        document.getElementById(name + 'Btn').setAttribute('aria-pressed', String(active));
+      }
     }
+
+    document.getElementById('requestsBtn').addEventListener('click', () => showMessages('requests'));
 
     receivedBtn.addEventListener('click', () => {
       showMessages('received');
@@ -584,5 +661,123 @@
       }
     });
   </script>
+  <dialog class="compose-popup" id="contactPopup" aria-labelledby="composeTitle">
+    <div class="compose-header">
+      <h2 id="composeTitle">New message</h2>
+      <button class="compose-close" id="closeContact" type="button" aria-label="Close message">×</button>
+    </div>
+    <form class="compose-form" id="contactForm">
+      <input type="hidden" name="csrf" id="contactCsrf">
+      <input type="hidden" name="nonce" id="contactNonce">
+      <label for="contactTeacher">To</label>
+      <select name="teacher" id="contactTeacher" required><option value="">Choose a teacher</option></select>
+      <label for="contactName">Your name</label>
+      <input name="student_name" id="contactName" autocomplete="name" maxlength="100" required>
+      <label for="contactEmail">Your email</label>
+      <input type="email" name="student_email" id="contactEmail" autocomplete="email" maxlength="254" required>
+      <label for="contactSubject">Subject</label>
+      <input name="subject" id="contactSubject" maxlength="160" required>
+      <label for="contactNote">Message</label>
+      <textarea name="note" id="contactNote" rows="6" maxlength="5000" required></textarea>
+      <p class="compose-status" id="contactStatus" role="status" aria-live="polite"></p>
+      <button class="contactTeacherBtn compose-send" id="sendContact" type="submit" disabled>Send</button>
+    </form>
+  </dialog>
+  <script>
+    const contactPopup = document.getElementById('contactPopup');
+    const contactForm = document.getElementById('contactForm');
+    const contactStatus = document.getElementById('contactStatus');
+    const sendContact = document.getElementById('sendContact');
+    let contactLoading = false;
+    let contactSending = false;
+
+    document.querySelectorAll('a[href$="/contact"]').forEach(button => {
+      button.addEventListener('click', event => {
+        event.preventDefault();
+        if (!contactPopup.open) contactPopup.showModal();
+        loadContact();
+      });
+    });
+
+    document.getElementById('closeContact').addEventListener('click', () => {
+      contactPopup.close();
+    });
+
+    async function loadContact() {
+      if (contactLoading || contactSending) return;
+      if (document.getElementById('contactCsrf').value) return;
+      contactStatus.replaceChildren();
+      if (!['http://127.0.0.1:5000', 'http://localhost:5000'].includes(location.origin)) {
+        contactStatus.textContent = 'Open the connected dashboard to send messages: ';
+        const link = document.createElement('a');
+        link.href = 'http://127.0.0.1:5000/student-dashboard';
+        link.textContent = 'Open student dashboard';
+        contactStatus.append(link);
+        return;
+      }
+      contactLoading = true;
+      contactStatus.textContent = 'Loading teachers…';
+      try {
+        const response = await fetch('/contact', {
+          headers: { Accept: 'application/json' },
+          signal: AbortSignal.timeout(10000)
+        });
+        if (!response.ok) throw new Error('Could not load teachers. Close this popup and try again.');
+        const data = await response.json();
+        const teachers = document.getElementById('contactTeacher');
+        teachers.replaceChildren(new Option('Choose a teacher', ''));
+        for (const teacher of data.teachers) {
+          teachers.add(new Option(teacher.name, teacher.username));
+        }
+        if (data.teachers.length === 1) teachers.value = data.teachers[0].username;
+        document.getElementById('contactCsrf').value = data.csrf;
+        document.getElementById('contactNonce').value = data.nonce;
+        sendContact.disabled = data.teachers.length === 0;
+        contactStatus.textContent = data.teachers.length
+          ? 'Your teacher’s reply will appear in Inbox & Forms.'
+          : 'The teacher could not be loaded. Close this popup and try again.';
+        if (!data.teachers.length) document.getElementById('contactCsrf').value = '';
+      } catch (error) {
+        contactStatus.textContent = 'Could not connect to the teacher app. Make sure it is running on port 5000, then close and reopen this popup. Your draft is still here.';
+      } finally {
+        contactLoading = false;
+      }
+    }
+
+    contactForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (contactSending || sendContact.disabled || !contactForm.reportValidity()) return;
+      contactSending = true;
+      sendContact.disabled = true;
+      contactStatus.textContent = 'Sending…';
+      try {
+        const response = await fetch('/contact', {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(contactForm),
+          signal: AbortSignal.timeout(15000)
+        });
+        if (response.status === 403) {
+          document.getElementById('contactCsrf').value = '';
+          throw new Error('Your session expired. Close and reopen this popup, then send again.');
+        }
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Could not send your message.');
+        document.getElementById('contactNonce').value = data.nonce;
+        document.getElementById('contactSubject').value = '';
+        document.getElementById('contactNote').value = '';
+        contactStatus.textContent = 'Message sent. Replies will appear in Inbox & Forms.';
+        document.getElementById('sentBtn').click();
+        document.dispatchEvent(new Event('phantom-message-sent'));
+      } catch (error) {
+        contactStatus.textContent = error.message || 'Could not send. Your draft is still here; try again.';
+      } finally {
+        contactSending = false;
+        sendContact.disabled = !document.getElementById('contactCsrf').value;
+      }
+    });
+  </script>
+
+  <script src="http://127.0.0.1:5000/static/student-messages.js"></script>
 </body>
 </html>

@@ -18,6 +18,7 @@
             </button>
             <div class="brand">Phantom Transfer</div>
             <nav class="dropdown" id="dropdownMenu" aria-label="Main navigation" hidden>
+                <a href="/messages">Inbox</a>
                 <a href="{{ url_for('dashboard') }}" aria-current="page">Home</a>
                 <a href="{{ url_for('dashboard', folder='pending') }}#inbox">Pending Applications</a>
                 <a href="{{ url_for('dashboard', folder='reviewed') }}#inbox">Reviewed Applications</a>
@@ -32,6 +33,21 @@
                 <section aria-labelledby="toolsTitle">
                     <h2 class="section-label" id="toolsTitle">Where would you like to start?</h2>
                     <div class="dashboard-actions">
+                        <section class="card dashboard-messages">
+                            <div class="inbox-header">
+                                <h3>Inbox</h3>
+                                <a class="contact-student" href="/messages?compose=1">Contact Student</a>
+                            </div>
+                            {% for note in student_messages %}
+                            <a class="application-row" href="{{ url_for('messages.teacher_thread', note_id=note.note_id) }}">
+                                <strong>{{ note.student_name }}</strong>
+                                <p>{{ note.subject }}</p>
+                            </a>
+                            {% else %}
+                            <p class="inbox-empty">No student messages yet.</p>
+                            {% endfor %}
+                            <a class="inbox-note" href="/messages">Open inbox →</a>
+                        </section>
                         <a class="action-card card" href="{{ url_for('dashboard', folder='pending') }}#inbox">
                             <span class="icon" aria-hidden="true">
                                 <svg viewBox="0 0 24 24">
@@ -64,11 +80,11 @@
                             <span class="count-badge" aria-label="{{ total_count }} total applications">{{ total_count }}</span>
                         </div>
                         <nav class="inbox-tabs" aria-label="Application folders">
-                            <a class="inbox-tab {% if folder == 'all' %}active{% endif %}" href="{{ url_for('dashboard', folder='all') }}#inbox" {% if folder == 'all' %}aria-current="page"{% endif %} >
-                                Received <span>{{ total_count }}</span>
-                            </a>
                             <a class="inbox-tab {% if folder == 'pending' %}active{% endif %}" href="{{ url_for('dashboard', folder='pending') }}#inbox" {% if folder == 'pending' %}aria-current="page"{% endif %} >
                                 Pending <span>{{ pending_count }}</span>
+                            </a>
+                            <a class="inbox-tab {% if folder == 'all' %}active{% endif %}" href="{{ url_for('dashboard', folder='all') }}#inbox" {% if folder == 'all' %}aria-current="page"{% endif %} >
+                                Received <span>{{ total_count }}</span>
                             </a>
                             <a class="inbox-tab {% if folder == 'reviewed' %}active{% endif %}" href="{{ url_for('dashboard', folder='reviewed') }}#inbox" {% if folder == 'reviewed' %}aria-current="page"{% endif %} >
                                 Reviewed <span>{{ reviewed_count }}</span>
@@ -79,7 +95,7 @@
                             <a class="application-row" href="{{ url_for('review_application', application_id=application.id) }}">
                                 <div class="application-row-top">
                                     <h3>{{ application.student_name }}</h3>
-                                    <span class="status-badge status-{{ application.status }}">{{ application.status|capitalize }}</span>
+                                    <span class="status-badge status-{{ application.status }}">{{ 'Approved' if application.status == 'accepted' else application.status|capitalize }}</span>
                                 </div>
                                 <p class="application-course">{{ application.equivalent_course }} &middot; {{ application.transfer_institution }}</p>
                                 <div class="application-row-bottom">

@@ -1,0 +1,55 @@
+{% extends "messages_base.html" %}
+{% block title %}Inbox{% endblock %}
+{% block content %}
+<a class="back" href="/">← Teacher dashboard</a>
+<div class="mail-heading">
+    <div><h1>Inbox</h1><p class="muted">{{ teacher.name }}</p></div>
+    <button type="button" id="composeStudent">Contact Student</button>
+</div>
+{% if request.args.get('sent') %}<p role="status">Message sent to the student’s inbox.</p>{% endif %}
+<div class="panel mail-panel">
+    <nav class="mail-tabs" aria-label="Message folders">
+        <a href="/messages?folder=received" {% if folder == 'received' %}aria-current="page"{% endif %}>Received</a>
+        <a href="/messages?folder=sent" {% if folder == 'sent' %}aria-current="page"{% endif %}>Sent</a>
+    </nav>
+    {% for note in notes %}
+    <a class="mail-row" href="{{ url_for('messages.teacher_thread', note_id=note.note_id) }}">
+        <div class="mail-row-header"><strong>{{ note.student_name }}</strong><span>{{ note.created|message_date }}</span></div>
+        <h2>{{ note.subject }}</h2>
+        <p>{{ note.body|truncate(130) }}</p>
+    </a>
+    {% else %}
+    <div class="mail-empty"><h2>No {{ folder }} messages yet</h2><p>Student messages and your replies will appear here.</p></div>
+    {% endfor %}
+</div>
+<dialog id="studentCompose" class="teacher-compose" aria-labelledby="composeTitle">
+    <div class="compose-top"><h2 id="composeTitle">New message</h2><button type="button" id="closeCompose" aria-label="Close message">×</button></div>
+    <form method="post" action="/messages" class="compose-body">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <input type="hidden" name="nonce" value="{{ nonce }}">
+        {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+        {% if students %}
+        <label for="studentRecipient">To</label>
+        <select name="student" id="studentRecipient" required>
+            <option value="">Choose a student</option>
+            {% for student in students %}
+            <option value="{{ student.id }}" {% if request.form.get('student') == student.id|string %}selected{% endif %}>{{ student.student_name }} — {{ student.student_email }}</option>
+            {% endfor %}
+        </select>
+        <label for="studentSubject">Subject</label>
+        <input id="studentSubject" name="subject" maxlength="160" required value="{{ request.form.get('subject', '') }}">
+        <label for="studentMessage">Message</label>
+        <textarea id="studentMessage" name="note" rows="7" maxlength="5000" required>{{ request.form.get('note', '') }}</textarea>
+        <button type="submit">Send</button>
+        {% else %}
+        <p>No students to contact yet. Students appear here after they send their first message from Contact a Teacher.</p>
+        {% endif %}
+    </form>
+</dialog>
+<script>
+    const compose = document.getElementById('studentCompose');
+    document.getElementById('composeStudent').onclick = () => compose.showModal();
+    document.getElementById('closeCompose').onclick = () => compose.close();
+    {% if error or request.args.get('compose') %}compose.showModal();{% endif %}
+</script>
+{% endblock %}

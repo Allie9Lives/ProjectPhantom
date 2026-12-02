@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index.py?path=/api/:path*" },
+    { "source": "/auth/:path*", "destination": "/api/index.py?path=/auth/:path*" },
+    { "source": "/review/:path*", "destination": "/api/index.py?path=/review/:path*" },
+    { "source": "/favicon", "destination": "/api/index.py?path=/favicon" },
+    { "source": "/health", "destination": "/api/index.py?path=/health" }
+  ]
+}

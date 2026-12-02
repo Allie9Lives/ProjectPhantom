@@ -159,7 +159,7 @@ main {
     grid-template-columns: 1fr 1.5fr;
     gap: 28px;
     margin-bottom: 32px;
-    align-items: stretch;
+    align-items: start;
 }
 
 .summary-section {
@@ -179,7 +179,7 @@ main {
     padding: 30px;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: flex-start;
 }
 
@@ -655,9 +655,16 @@ a:focus-visible, button:focus-visible, textarea:focus-visible {
     gap: 12px;
 }
 
+.application-row-top {
+    align-items: flex-start;
+}
+
 .application-row-top h3 {
-    font-size: 15px;
+    flex: 1;
+    min-width: 0;
     margin: 0;
+    font-size: 17px;
+    line-height: 1.35;
     overflow-wrap: anywhere;
 }
 
@@ -775,3 +782,42 @@ a:focus-visible, button:focus-visible, textarea:focus-visible {
     }
 
 }
+
+/* Course comparison and uploaded syllabi */
+.match-list { width: 100%; }
+.match-summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.match-summary:last-child { border-bottom: 0; }
+.match-summary p { margin: 6px 0 0; font-size: 14px; }
+.match-percent { display: inline-flex; align-items: center; justify-content: center; min-width: 100px; min-height: 72px; padding: 14px; border-radius: 14px; font-size: 28px; font-weight: 700; white-space: nowrap; }
+.match-green { color: #17643b; background: #e7f5ec; border: 1px solid #b5ddc4; }
+.match-yellow { color: #805d00; background: #fff6d5; border: 1px solid #ebd67d; }
+.match-red { color: #a42332; background: #fdecef; border: 1px solid #efbcc5; }
+.approval-label, .review-label { display: inline-block; border-radius: 20px; padding: 8px 12px; font-size: 13px; font-weight: 600; background: #edf1f5; color: #46596b; }
+.approval-label { color: #17643b; background: #e7f5ec; }
+.course-files { padding: 0 20px 20px; }
+.course-file { border-top: 1px solid var(--line); }
+.course-file > summary { cursor: pointer; padding: 18px 0; font-weight: 600; }
+.course-file-content { padding-bottom: 16px; }
+.course-match { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+.course-match p, .file-note { color: var(--muted); font-size: 14px; line-height: 1.6; }
+.file-actions { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 14px; margin: 16px 0; }
+.file-actions span { flex-basis: 100%; overflow-wrap: anywhere; color: var(--muted); }
+.file-actions a { color: var(--red); font-weight: 600; }
+.syllabus-box iframe.uploaded-syllabus { width: 100%; height: 480px; border: 1px solid var(--line); border-radius: 8px; background: white; }
+.match-details { margin-top: 18px; font-size: 14px; line-height: 1.7; }
+.match-details summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 500px) {
+    .match-summary { flex-wrap: wrap; }
+    .match-percent { min-width: 85px; font-size: 24px; }
+    .course-files { padding: 0 14px 14px; }
+}
+.dashboard-messages { overflow: hidden; padding-bottom: 20px; }
+.dashboard-messages h3 { margin: 0; }
+.contact-student { display: inline-block; background: var(--red); color: white; border-radius: 8px; padding: 10px 14px; font-size: 13px; text-decoration: none; }
+.dashboard-messages > .inbox-note { display: block; padding: 0 24px; }
+
+.teacher-signature { padding: 24px; margin-bottom: 20px; }
+.teacher-signature h2 { margin: 0 0 10px; font-size: 19px; }
+.teacher-signature p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+#teacherSignatureCanvas { display: block; width: 100%; max-width: 700px; height: 140px; border: 1px solid var(--line); border-radius: 8px; background: white; touch-action: none; margin: 16px 0; }
+#clearTeacherSignature { padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; background: white; cursor: pointer; }

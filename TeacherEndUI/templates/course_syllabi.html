@@ -1,0 +1,40 @@
+<div class="course-files">
+    {% for course in courses %}
+    <details class="course-file" {% if loop.first %}open{% endif %}>
+        <summary>{{ course.course_number }} → {{ course.target_course }}</summary>
+        <div class="course-file-content">
+            {% if course.historically_approved %}
+            <span class="approval-label">Historically approved</span>
+            {% elif course.result.manual_review %}
+            <p class="file-note">{{ course.result.reason }}</p>
+            {% else %}
+            <div class="course-match">
+                <span class="match-percent match-{{ course.result.match_score|match_color }}">{{ course.result.match_score }}%</span>
+                <div><strong>Syllabus match</strong><p>{{ course.result.competencies_met }} of {{ course.result.total_competencies }} competencies</p></div>
+            </div>
+            {% endif %}
+            {% if course.filename %}
+            <div class="file-actions">
+                <span>{{ course.filename }}</span>
+                <a href="{{ url_for('course_syllabus', application_id=application_id, course_id=course.id) }}">Download syllabus</a>
+                <a href="{{ url_for('course_syllabus', application_id=application_id, course_id=course.id, preview=1) }}" target="_blank" rel="noopener">Open preview ↗</a>
+            </div>
+            {% if course.filename.lower().endswith('.docx') %}<p class="file-note">Text preview. Download the Word file to see its original formatting.</p>{% endif %}
+            <iframe class="uploaded-syllabus" title="Uploaded syllabus for {{ course.course_number }}" src="{{ url_for('course_syllabus', application_id=application_id, course_id=course.id, preview=1) }}"></iframe>
+            {% else %}
+            <p class="file-note">No syllabus attached. A syllabus is optional for historically approved courses.</p>
+            {% endif %}
+            {% if not course.historically_approved and not course.result.manual_review %}
+            <details class="match-details">
+                <summary>View comparison details</summary>
+                <p class="file-note">This score measures keyword evidence. The teacher makes the final credit decision.</p>
+                {% for match in course.result.matched_details %}
+                <p><strong>{{ match.concept }}</strong>: {{ match.evidence_found|join(', ') }}</p>
+                {% endfor %}
+                <p><strong>Missing competencies:</strong> {{ course.result.missing_competencies|join(', ') or 'None' }}</p>
+            </details>
+            {% endif %}
+        </div>
+    </details>
+    {% endfor %}
+</div>

@@ -1,0 +1,30 @@
+{% extends "messages_base.html" %}{% block title %}Student Note{% endblock %}{% block content %}
+<a class="back" href="/messages">← Inbox</a>
+<h1>{{ note.subject }}</h1>
+<article class="panel">
+<h2>{{ 'To ' if note.sender == 'teacher' else 'From ' }}{{ note.student_name }}</h2>
+<p class="muted">{{ note.student_email }} · {{ note.created|message_date }}</p>
+<p class="muted">Name and email supplied by the student; not verified by a student login.</p>
+<p class="message-body">{{ note.body }}</p>
+</article>
+{% for reply in replies %}
+<article class="panel">
+<h2>{{ 'Student reply' if reply.sender == 'student' else 'Your reply' }}</h2>
+<p class="muted">{{ reply.created|message_date }}</p>
+<p class="message-body">{{ reply.body }}</p>
+</article>
+{% endfor %}
+{% if request.args.get('sent') %}
+<p role="status">Reply saved to the student’s Received folder.</p>
+{% endif %}
+{% if error %}
+<p class="error" role="alert">{{ error }}</p>
+{% endif %}
+<form class="panel" method="post">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<input type="hidden" name="nonce" value="{{ nonce }}">
+<label for="reply">Reply to student</label>
+<textarea id="reply" name="reply" rows="5" maxlength="5000" required>{{ request.form.get('reply','') }}</textarea>
+<button type="submit">Send Reply</button>
+</form>
+{% endblock %}

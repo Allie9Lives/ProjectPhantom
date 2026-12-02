@@ -1,6 +1,9 @@
 (() => {
   const root = document.getElementById('phantom-transfer').shadowRoot;
+  const theme = document.createElement('link');
+  theme.rel = 'stylesheet'; theme.href = '/phantom-theme.css'; root.append(theme);
   const nav = document.createElement('nav');
+  nav.className = 'workspace-nav';
   nav.setAttribute('aria-label', 'Main navigation');
   nav.style.cssText = 'display:flex;gap:18px;flex-wrap:wrap;padding:12px 32px;background:white;border-bottom:1px solid #dce2e8;font-size:14px';
   for (const [label, href] of [['Home', '/'], ['Syllabus review', '/syllabus-review.html'], ['Staff review', '/staff-login.html'], ['Support', '/support.html']]) {

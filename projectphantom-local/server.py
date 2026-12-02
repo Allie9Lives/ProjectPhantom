@@ -172,6 +172,8 @@ class Handler(BaseHTTPRequestHandler):
                 data,kind=retrieve('https://www.google.com/s2/favicons?'+urlencode({'domain_url':'https://'+domain,'sz':64}),True)
             elif u.path in ('/vendor/pdf.min.mjs','/vendor/pdf.worker.min.mjs'):
                 data=(ROOT/u.path.lstrip('/')).read_bytes();kind='text/javascript; charset=utf-8'
+            elif u.path in ('/phantom-theme.css','/campus.jpg'):
+                data=(ROOT/u.path[1:]).read_bytes();kind='text/css; charset=utf-8' if u.path.endswith('.css') else 'image/jpeg'
             elif u.path in ('/','/index.html','/explorer.html','/staff-login.html','/staff-login.js','/syllabus-review.html','/support.html','/team-navigation.js','/app.js','/review-ui.js'):
                 filename=u.path[1:] if u.path!='/' else 'index.html'
                 data=(ROOT/filename).read_bytes();kind='text/javascript; charset=utf-8' if filename.endswith('.js') else 'text/html; charset=utf-8'

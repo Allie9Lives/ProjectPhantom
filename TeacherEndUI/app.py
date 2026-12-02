@@ -251,8 +251,13 @@ def review_application(application_id):
         match_score=match_score,
         active_bars=active_bars,
         bar_color=bar_color
+<<<<<<< HEAD
     ), 400 if error else 200
 
+=======
+    )
+#.
+>>>>>>> 1b1f3f56187d505d5ac0a337fb0479804b769862
 
 @app.after_request
 def allow_student_upload(response):

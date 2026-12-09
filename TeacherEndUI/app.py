@@ -10,6 +10,8 @@ from werkzeug.exceptions import RequestEntityTooLarge
 import course_uploads
 from messaging import setup as setup_messages, teacher_mailbox, browser_identity, check_csrf
 from approved_forms import signature_image, sign_request
+from student_accounts import students, create_tables as create_student_tables, current_email
+import teacher_access
 
 app = Flask(__name__)
 app.config["DATABASE"] = str(Path(app.instance_path) / "applications.sqlite3")
@@ -251,13 +253,7 @@ def review_application(application_id):
         match_score=match_score,
         active_bars=active_bars,
         bar_color=bar_color
-<<<<<<< HEAD
     ), 400 if error else 200
-
-=======
-    )
-#.
->>>>>>> 1b1f3f56187d505d5ac0a337fb0479804b769862
 
 @app.after_request
 def allow_student_upload(response):
@@ -345,7 +341,7 @@ def submit_application():
                 )
                 VALUES (?, ?, ?, ?, ?, ?, -1, 'pending')
             """, (
-                student_name, "", student_id,
+                student_name, current_email() or "", student_id,
                 school, target_course, date.today().strftime("%m/%d/%Y")
             ))
 
@@ -424,6 +420,8 @@ def course_syllabus(application_id, course_id):
 
 @app.get("/api/student-applications")
 def student_applications():
+    if not current_email():
+        return jsonify(error="Sign in with your @spartans.ut.edu email to track applications."), 401
     student = browser_identity()
     connection = database()
     try:
@@ -439,6 +437,8 @@ def student_applications():
 
 @app.get("/student-applications/<int:application_id>/download")
 def student_application_download(application_id):
+    if not current_email():
+        abort(401)
     student = browser_identity()
     connection = database()
     try:
@@ -466,6 +466,10 @@ def match_color(score):
 
 
 setup_messages(app)
+teacher_access.setup(app)
+app.register_blueprint(students)
+with app.app_context():
+    create_student_tables()
 
 
 @app.template_filter("message_date")

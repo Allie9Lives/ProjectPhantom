@@ -33,8 +33,8 @@ To run Project Phantom on your local machine, follow these steps:
 
 Clone the Repository:
 
-git clone https://github.com/your-team/ProjectPhantom.git
-cd ProjectPhantom-main/projectphantom-local
+git clone https://github.com/Allie9Lives/ProjectPhantom.git
+cd ProjectPhantom/projectphantom-local
 
 
 Install Dependencies:
@@ -55,7 +55,20 @@ Alternatively, on macOS/Linux, you can execute:
 
 
 Access the Web Interface:
-Open your browser and navigate to http://localhost:5000 (or the configured local port) to access the student portal and reviewer dashboard.
+Open your browser and navigate to http://127.0.0.1:3000 (set PORT to change it) for the student portal and staff review.
+
+The teacher dashboard and messaging (TeacherEndUI) is a separate Flask app on port 5000:
+
+cd TeacherEndUI
+python app.py
+
+Then open http://127.0.0.1:5000.
+
+
+Running Tests:
+From the repository root, with the dependencies installed:
+
+python -m unittest discover -s tests
 
 Security & Accessibility Considerations
 

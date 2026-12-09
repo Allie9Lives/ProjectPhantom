@@ -33,8 +33,8 @@ To run Project Phantom on your local machine, follow these steps:
 
 Clone the Repository:
 
-git clone https://github.com/your-team/ProjectPhantom.git
-cd ProjectPhantom-main/projectphantom-local
+git clone https://github.com/Allie9Lives/ProjectPhantom.git
+cd ProjectPhantom/projectphantom-local
 
 
 Install Dependencies:
@@ -55,7 +55,31 @@ Alternatively, on macOS/Linux, you can execute:
 
 
 Access the Web Interface:
-Open your browser and navigate to http://localhost:5000 (or the configured local port) to access the student portal and reviewer dashboard.
+Open your browser and navigate to http://127.0.0.1:3000 (set PORT to change it) for the student portal and staff review.
+
+The teacher dashboard and messaging (TeacherEndUI) is a separate Flask app on port 5000:
+
+cd TeacherEndUI
+python app.py
+
+Then open http://127.0.0.1:5000.
+
+Teacher pages need a staff account: sign in at http://127.0.0.1:3000/staff-login.html first, using the same hostname (127.0.0.1 or localhost) for both apps. Students use http://127.0.0.1:5000/student-dashboard and sign in with an @spartans.ut.edu email to track their applications; they cannot open teacher pages.
+
+Student sign-in emails a 6-digit code through MailerSend. Set these before starting TeacherEndUI (never commit the key):
+
+export MAILERSEND_API_KEY="your MailerSend API token"
+export MAILERSEND_FROM="noreply@your-verified-domain"
+
+Or save them in TeacherEndUI/private/mailersend.json (gitignored) as {"api_key": "...", "from": "..."}.
+
+The sender must be on a domain verified in MailerSend. MailerSend's trial domain is limited (it may only deliver to your own account email), so verify your own domain before students rely on codes.
+
+
+Running Tests:
+From the repository root, with the dependencies installed:
+
+python -m unittest discover -s tests
 
 Security & Accessibility Considerations
 

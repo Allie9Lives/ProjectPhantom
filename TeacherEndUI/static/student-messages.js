@@ -51,7 +51,7 @@
       const title = document.createElement('h3');
       title.textContent = 'No submitted requests yet';
       const text = document.createElement('p');
-      text.textContent = 'Send a transient application from Transfer Explorer. Use the same browser to see its status here.';
+      text.textContent = 'Send a transient application from Transfer Explorer. Requests sent from this browser before you signed in are added to your account.';
       empty.append(title, text);
       panel.append(empty);
       return;
@@ -104,18 +104,83 @@
       panel.append(item);
     }
   }
+  let csrf = '';
+  const account = document.createElement('p');
+  account.className = 'student-account';
+  status.before(account);
+  async function accountAction(path, form) {
+    const body = new FormData(form || undefined);
+    body.append('csrf', csrf);
+    const response = await fetch(path, {method: 'POST', body});
+    const result = await response.json().catch(() => ({}));
+    if (result.csrf) csrf = result.csrf;
+    if (!response.ok) throw new Error(result.error || 'Could not complete that. Try again.');
+    return result;
+  }
+  function renderAccount(email) {
+    // Rebuild only on change so the 15-second refresh never steals keyboard focus.
+    if (account.dataset.email === (email || '')) return;
+    account.dataset.email = email || '';
+    account.replaceChildren();
+    account.hidden = !email;
+    if (!email) return;
+    account.append('Signed in as ' + email + ' ');
+    const out = document.createElement('button');
+    out.type = 'button';
+    out.textContent = 'Sign out';
+    out.onclick = async () => { try { await accountAction('/student/logout'); } finally { refresh(); } };
+    account.append(out);
+  }
+  function renderSignIn() {
+    const panel = document.getElementById('requestsMessages');
+    if (!panel || panel.querySelector('.student-signin')) return;
+    const form = document.createElement('form');
+    form.className = 'compose-form student-signin';
+    form.innerHTML = '<h3>Sign in to track your requests</h3>'
+      + '<p>We email a 6-digit code to your @spartans.ut.edu address. No password needed.</p>'
+      + '<label>Student email <input type="email" name="email" autocomplete="email" required maxlength="100" placeholder="name@spartans.ut.edu"></label>'
+      + '<label hidden>Code from your email <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></label>'
+      + '<div class="request-actions"><button type="submit" value="code">Email me a code</button><button type="submit" value="verify" hidden>Sign in</button></div>'
+      + '<p class="compose-status" role="status" aria-live="polite"></p>';
+    const note = form.querySelector('[role=status]');
+    const codeLabel = form.querySelector('label[hidden]');
+    const [sendButton, verifyButton] = form.querySelectorAll('button');
+    // Enter in the code box should sign in, not send another code.
+    form.elements.code.onkeydown = event => { if (event.key === 'Enter') { event.preventDefault(); verifyButton.click(); } };
+    form.onsubmit = async event => {
+      event.preventDefault();
+      const verifying = event.submitter?.value === 'verify';
+      sendButton.disabled = verifyButton.disabled = true;
+      note.textContent = verifying ? 'Checking your code…' : 'Sending your code…';
+      try {
+        if (verifying) { await accountAction('/student/verify', form); form.remove(); refresh(); return; }
+        const result = await accountAction('/student/code', form);
+        codeLabel.hidden = verifyButton.hidden = false;
+        sendButton.textContent = 'Send a new code';
+        note.textContent = 'Code sent to ' + result.email + '. It expires in 10 minutes. Check your junk folder if it does not arrive.';
+        form.elements.code.value = '';
+        form.elements.code.focus();
+      } catch (error) { note.textContent = error.message; }
+      finally { sendButton.disabled = verifyButton.disabled = false; }
+    };
+    panel.replaceChildren(form);
+  }
   async function refresh() {
     if (busy) return;
     busy = true;
     try {
-      const [response, applicationsResponse] = await Promise.all([
+      const [response, applicationsResponse, accountResponse] = await Promise.all([
         fetch('/api/student-notes', {cache:'no-store'}),
-        fetch('/api/student-applications', {cache:'no-store'})
+        fetch('/api/student-applications', {cache:'no-store'}),
+        fetch('/api/student-account', {cache:'no-store'})
       ]);
-      if (!response.ok || !applicationsResponse.ok) throw new Error();
+      if (!response.ok || !accountResponse.ok || (!applicationsResponse.ok && applicationsResponse.status !== 401)) throw new Error();
       const data = await response.json();
-      const requests = await applicationsResponse.json();
-      renderRequests(requests.applications);
+      const me = await accountResponse.json();
+      csrf = me.csrf;
+      renderAccount(me.email);
+      if (applicationsResponse.status === 401) renderSignIn();
+      else renderRequests((await applicationsResponse.json()).applications);
       render('sent', data.sent); render('received', data.received);
       status.textContent = params.get('sent') ? 'Your note was sent to the teacher’s inbox.' : 'Requests and messages refresh automatically while this page is open.';
     } catch { status.textContent = 'Could not load messages. Check that the teacher app is running and refresh.'; }

@@ -7,11 +7,24 @@ from html.parser import HTMLParser
 
 TEMP = tempfile.TemporaryDirectory()
 os.environ['PHANTOM_MESSAGE_DIR'] = str(Path(TEMP.name) / 'messages')
+os.environ['PHANTOM_ACCOUNT_DB'] = str(Path(TEMP.name) / 'staff' / 'accounts.sqlite3')
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'TeacherEndUI'))
 from app import app
 app.config['TESTING'] = True
 app.config['DATABASE'] = str(Path(TEMP.name) / 'applications.sqlite3')
 BASE = 'http://127.0.0.1:5000'
+import accounts
+STAFF_TOKENS={}
+def staff(role='faculty'):
+    """A test client signed in through the shared staff account system."""
+    # Reuse one session per role: accounts.login allows only 10 sign-ins per 5 minutes.
+    if role not in STAFF_TOKENS:
+        name='test-'+role
+        accounts.create_user(name,'staff password 123',role,'Test '+role)
+        with accounts.connect() as c:c.execute('UPDATE users SET must_change=0 WHERE username=?',(name,))
+        STAFF_TOKENS[role]=accounts.login(name,'staff password 123')
+    client=app.test_client();client.set_cookie('phantom_session',STAFF_TOKENS[role],domain='127.0.0.1')
+    return client
 class Form(HTMLParser):
     def __init__(self, raw):
         super().__init__(); self.values={};self.feed(raw)
@@ -20,7 +33,7 @@ class Form(HTMLParser):
         if tag=='input' and d.get('type')=='hidden':self.values[d['name']]=d['value']
 class MessagingTest(unittest.TestCase):
     def test_end_to_end_and_access(self):
-        student=app.test_client();other_student=app.test_client();teacher=app.test_client()
+        student=app.test_client();other_student=app.test_client();teacher=staff()
         form=student.get('/contact',base_url=BASE)
         self.assertEqual(form.status_code,200)
         data=Form(form.get_data(as_text=True)).values
@@ -65,7 +78,7 @@ class MessagingTest(unittest.TestCase):
     def test_pages(self):
         client=app.test_client()
         self.assertEqual(client.get('/student-dashboard',base_url=BASE).status_code,200)
-        self.assertEqual(client.get('/',base_url=BASE).status_code,200)
+        self.assertEqual(staff().get('/',base_url=BASE).status_code,200)
         response=client.get('/static/student-messages.js',base_url=BASE)
         self.assertEqual(response.status_code,200)
         response.close()
@@ -89,19 +102,19 @@ class SubmissionTest(unittest.TestCase):
     def test_upload_and_retry(self):
         result=self.submit(self.data());self.assertEqual(result.status_code,201,result.json)
         ident=result.json['application_id']
-        page=app.test_client().get('/applications/'+str(ident),base_url=BASE)
+        page=staff().get('/applications/'+str(ident),base_url=BASE)
         self.assertIn('Syllabus match',page.get_data(as_text=True))
         with app.app_context():
             from app import database
             c=database();rows=course_uploads.read_courses(c,ident);c.close()
-        download=app.test_client().get(f'/applications/{ident}/courses/{rows[0]["id"]}/syllabus',base_url=BASE)
+        download=staff().get(f'/applications/{ident}/courses/{rows[0]["id"]}/syllabus',base_url=BASE)
         self.assertIn(b'limits derivatives',download.data)
         retry=self.submit(self.data());self.assertEqual(retry.status_code,200);self.assertTrue(retry.json['duplicate'])
         changed=self.submit(self.data(b'limits only'));self.assertEqual(changed.status_code,201)
     def test_historical_and_validation(self):
         with patch('course_uploads.historical_match',return_value=True):
             result=self.submit(self.data(None,'TABLE'));self.assertEqual(result.status_code,201,result.json)
-        page=app.test_client().get('/applications/'+str(result.json['application_id']),base_url=BASE)
+        page=staff().get('/applications/'+str(result.json['application_id']),base_url=BASE)
         self.assertIn('Historically approved',page.get_data(as_text=True))
         with patch('course_uploads.historical_match',return_value=False):
             result=self.submit(self.data(None,'TABLE'));self.assertEqual(result.status_code,400)
@@ -109,7 +122,7 @@ class SubmissionTest(unittest.TestCase):
         self.assertEqual(self.submit(self.data(b'')).status_code,400)
         data=self.data();data['courses']=json.dumps([dict(number='ENG 101',utNumber='AWR 101')])
         result=self.submit(data);self.assertEqual(result.status_code,201,result.json)
-        page=app.test_client().get('/applications/'+str(result.json['application_id']),base_url=BASE)
+        page=staff().get('/applications/'+str(result.json['application_id']),base_url=BASE)
         self.assertIn('No comparison rubric',page.get_data(as_text=True))
     def test_mapping_evidence(self):
         course=dict(number='MAC 2311',utNumber='MAT 260',mappingId='10',sourceId='20')
@@ -141,7 +154,7 @@ class TeacherUpdatesTest(unittest.TestCase):
             connection=database();courses=course_uploads.read_courses(connection,ident);connection.close()
         self.assertEqual(courses[0]['filename'],'syllabus.txt')
         path=f'/applications/{ident}/courses/{courses[0]["id"]}/syllabus'
-        client=app.test_client()
+        client=staff()
         response=client.get(path+'?preview=1',base_url=BASE)
         self.assertEqual(response.status_code,200)
         self.assertEqual(response.mimetype,'text/plain')
@@ -168,7 +181,7 @@ class TeacherUpdatesTest(unittest.TestCase):
                 from app import database
                 connection=database();courses=course_uploads.read_courses(connection,ident);connection.close()
             path=f'/applications/{ident}/courses/{courses[0]["id"]}/syllabus?preview=1'
-            preview=app.test_client().get(path,base_url=BASE)
+            preview=staff().get(path,base_url=BASE)
             self.assertEqual(preview.status_code,200)
             self.assertEqual(preview.mimetype,mimetype)
             if filename.endswith('.pdf'):
@@ -178,7 +191,7 @@ class TeacherUpdatesTest(unittest.TestCase):
                 self.assertIn(b'Course syllabus: integration',preview.data)
 
     def test_teacher_starts_conversation(self):
-        student=app.test_client();teacher=app.test_client();other=app.test_client()
+        student=app.test_client();teacher=staff();other=app.test_client()
         data=student.get('/contact',base_url=BASE,headers={'Accept':'application/json'}).json
         payload=dict(csrf=data['csrf'],nonce=data['nonce'],student_name='Compose Student',student_email='compose@example.edu',teacher='leslie-b-jones',subject='Initial hello',note='Hello')
         student.post('/contact',base_url=BASE,headers={'Accept':'application/json'},data=payload)
@@ -205,6 +218,21 @@ class TeacherUpdatesTest(unittest.TestCase):
         self.assertIn(form['subject'],sent)
         self.assertEqual(teacher.get('/messages?folder=invalid',base_url=BASE).status_code,400)
 
+def request_code(client, email):
+    """Ask for a sign-in code; returns (response, code) with email sending faked."""
+    csrf=client.get('/api/student-account',base_url=BASE).json['csrf']
+    with patch('mailer.send_code') as send:
+        response=client.post('/student/code',base_url=BASE,data={'csrf':csrf,'email':email})
+    return response,(send.call_args[0][1] if send.called else None)
+
+def verify_code(client, email, code):
+    csrf=client.get('/api/student-account',base_url=BASE).json['csrf']
+    return client.post('/student/verify',base_url=BASE,data={'csrf':csrf,'email':email,'code':code})
+
+def student_auth(client, email):
+    response,code=request_code(client,email)
+    return verify_code(client,email,code) if code else response
+
 class RequestStatusTest(unittest.TestCase):
     def test_submission_approval_download(self):
         import base64, re
@@ -223,14 +251,17 @@ class RequestStatusTest(unittest.TestCase):
         draw.text((20,40),'TEST SIGNATURE ONLY',fill='black',stroke_width=1)
         signature=io.BytesIO();image.save(signature,format='PNG')
         signature_value='data:image/png;base64,'+base64.b64encode(signature.getvalue()).decode()
-        student=app.test_client();other=app.test_client();teacher=app.test_client()
+        student=app.test_client();other=app.test_client();teacher=staff()
         case=SubmissionTest();data=case.data();data['transient_form']=(io.BytesIO(pdf),'form.pdf')
         submitted=student.post('/applications',base_url=BASE,headers={'Origin':'http://127.0.0.1:3000'},data=data)
         self.assertEqual(submitted.status_code,201,submitted.json)
         self.assertEqual(submitted.headers['Access-Control-Allow-Credentials'],'true')
         ident=submitted.json['application_id']
+        self.assertEqual(student.get('/api/student-applications',base_url=BASE).status_code,401)
+        self.assertEqual(student_auth(student,'status.test@spartans.ut.edu').status_code,200)
         requests=student.get('/api/student-applications',base_url=BASE).json['applications']
         self.assertEqual(requests[0]['status'],'pending')
+        self.assertEqual(student_auth(other,'other.test@spartans.ut.edu').status_code,200)
         self.assertEqual(other.get('/api/student-applications',base_url=BASE).json['applications'],[])
         path=f'/student-applications/{ident}/download'
         self.assertEqual(student.get(path,base_url=BASE).status_code,409)
@@ -274,3 +305,91 @@ class RequestStatusTest(unittest.TestCase):
         with self.assertRaises(ValueError):signature_image('data:image/png;base64,'+base64.b64encode(image.getvalue()).decode())
 
 if __name__=='__main__': unittest.main()
+
+
+class StudentAccountTest(unittest.TestCase):
+    def test_domain_code_login_and_claim(self):
+        browser=app.test_client()
+        for bad in ('someone@gmail.com','x@spartans.ut.edu.evil.com','x@ut.edu'):
+            response,code=request_code(browser,bad)
+            self.assertEqual(response.status_code,400,bad);self.assertIsNone(code)
+        self.assertEqual(browser.get('/api/student-applications',base_url=BASE).status_code,401)
+        self.assertEqual(browser.get('/student-applications/1/download',base_url=BASE).status_code,401)
+        self.assertEqual(browser.post('/student/code',base_url=BASE,data={'csrf':'bad','email':'a@spartans.ut.edu'}).status_code,403)
+        response,code=request_code(browser,'Claim.Test@Spartans.UT.edu')
+        self.assertEqual(response.status_code,200);self.assertRegex(code,r'^\d{6}$')
+        self.assertEqual(verify_code(browser,'claim.test@spartans.ut.edu','000000' if code!='000000' else '111111').status_code,400)
+        made=verify_code(browser,'claim.test@spartans.ut.edu',code)
+        self.assertEqual(made.status_code,200);self.assertEqual(made.json['email'],'claim.test@spartans.ut.edu')
+        self.assertEqual(verify_code(browser,'claim.test@spartans.ut.edu',code).status_code,400)  # codes are single-use
+        self.assertEqual(browser.get('/api/student-account',base_url=BASE).json['email'],'claim.test@spartans.ut.edu')
+        self.assertEqual(browser.get('/api/student-applications',base_url=BASE).json['applications'],[])
+        csrf=browser.get('/api/student-account',base_url=BASE).json['csrf']
+        self.assertEqual(browser.post('/student/logout',base_url=BASE,data={'csrf':csrf}).status_code,200)
+        self.assertEqual(browser.get('/api/student-applications',base_url=BASE).status_code,401)
+        # An anonymous submission on a new browser moves to the account at sign-in.
+        laptop=app.test_client()
+        sent=laptop.post('/applications',base_url=BASE,headers={'Origin':'http://127.0.0.1:3000'},data=SubmissionTest().data())
+        self.assertEqual(sent.status_code,201,sent.json)
+        self.assertEqual(student_auth(laptop,'claim.test@spartans.ut.edu').status_code,200)
+        ids=[a['id'] for a in laptop.get('/api/student-applications',base_url=BASE).json['applications']]
+        self.assertEqual(ids,[sent.json['application_id']])
+        # Third code for this address in the window; the account now shows on the first browser too.
+        self.assertEqual(student_auth(browser,'claim.test@spartans.ut.edu').status_code,200)
+        self.assertEqual([a['id'] for a in browser.get('/api/student-applications',base_url=BASE).json['applications']],ids)
+        # Signing in as someone else here must not hand them the first student's requests.
+        self.assertEqual(student_auth(browser,'second.test@spartans.ut.edu').status_code,200)
+        self.assertEqual(browser.get('/api/student-applications',base_url=BASE).json['applications'],[])
+
+    def test_limits_and_send_failure(self):
+        browser=app.test_client()
+        response,code=request_code(browser,'tries.test@spartans.ut.edu')
+        wrong='000000' if code!='000000' else '111111'
+        for _ in range(5):
+            self.assertEqual(verify_code(browser,'tries.test@spartans.ut.edu',wrong).status_code,400)
+        self.assertEqual(verify_code(browser,'tries.test@spartans.ut.edu',code).status_code,400)  # locked after 5 tries
+        for _ in range(2):request_code(browser,'tries.test@spartans.ut.edu')
+        response,code=request_code(browser,'tries.test@spartans.ut.edu')
+        self.assertEqual(response.status_code,429);self.assertIsNone(code)
+        csrf=browser.get('/api/student-account',base_url=BASE).json['csrf']
+        with patch('mailer.send_code',side_effect=RuntimeError('Could not send the code. Try again in a minute.')):
+            failed=browser.post('/student/code',base_url=BASE,data={'csrf':csrf,'email':'down.test@spartans.ut.edu'})
+        self.assertEqual(failed.status_code,503)
+
+    def test_mailersend_request(self):
+        import mailer
+        with patch.dict(os.environ,{'MAILERSEND_API_KEY':'test-key','MAILERSEND_FROM':'noreply@example.test'}), patch('mailer.urlopen') as urlopen:
+            urlopen.return_value.__enter__.return_value.status=202
+            mailer.send_code('a@spartans.ut.edu','123456')
+        sent=urlopen.call_args[0][0]
+        self.assertEqual(sent.full_url,'https://api.mailersend.com/v1/email')
+        self.assertEqual(sent.get_header('Authorization'),'Bearer test-key')
+        body=json.loads(sent.data)
+        self.assertEqual(body['to'],[{'email':'a@spartans.ut.edu'}]);self.assertIn('123456',body['text'])
+        with patch.dict(os.environ,{'MAILERSEND_API_KEY':''}), patch('mailer.CONFIG',Path(TEMP.name)/'missing.json'):
+            with self.assertRaises(RuntimeError):mailer.send_code('a@spartans.ut.edu','123456')
+
+
+class TeacherSeparationTest(unittest.TestCase):
+    def test_students_cannot_open_teacher_pages(self):
+        student=app.test_client()
+        self.assertEqual(student_auth(student,'separate.test@spartans.ut.edu').status_code,200)
+        for path in ('/','/review','/applications/1','/applications/1/syllabus','/applications/1/courses/1/syllabus','/messages','/messages/1'):
+            for client in (student,app.test_client()):
+                response=client.get(path,base_url=BASE)
+                self.assertEqual(response.status_code,302,path)
+                self.assertEqual(response.headers['Location'],'http://127.0.0.1:3000/staff-login.html')
+        self.assertEqual(student.post('/applications/1',base_url=BASE,data={'decision':'accepted'}).status_code,403)
+        self.assertEqual(student.post('/messages',base_url=BASE,data={}).status_code,403)
+        self.assertEqual(student.get('/student-dashboard',base_url=BASE).status_code,200)
+        self.assertEqual(student.get('/api/student-applications',base_url=BASE).status_code,200)
+        contact=student.get('/contact',base_url=BASE).get_data(as_text=True)
+        self.assertNotIn('href="/messages"',contact)
+
+    def test_staff_roles(self):
+        self.assertEqual(staff('registrar').get('/',base_url=BASE).status_code,200)
+        self.assertIn('href="/messages"',staff().get('/messages',base_url=BASE).get_data(as_text=True))
+        temp=app.test_client()
+        accounts.create_user('temp-faculty','staff password 123','faculty','Temp')
+        temp.set_cookie('phantom_session',accounts.login('temp-faculty','staff password 123'),domain='127.0.0.1')
+        self.assertEqual(temp.get('/',base_url=BASE).status_code,302)  # must change password first

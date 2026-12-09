@@ -9,11 +9,18 @@
 </head>
 <body>
 <header>
+{% if staff %}
+<a href="/">Phantom Transfer</a>
+<nav>
+<a href="/">Teacher dashboard</a>
+<a href="/messages">Inbox</a>
+</nav>
+{% else %}
 <a href="/student-dashboard">Phantom Transfer</a>
 <nav>
 <a href="/student-dashboard">Student dashboard</a>
-<a href="/messages">Inbox</a>
 </nav>
+{% endif %}
 </header>
 <main>
 {% block content %}{% endblock %}

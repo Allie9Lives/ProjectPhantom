@@ -1,8 +1,228 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Support · Phantom Transfer</title>
-<style>body{margin:0;background:#f5f6f8;color:#243442;font:17px/1.6 system-ui}header{padding:24px;background:#b82035;color:white}main{max-width:780px;margin:40px auto;padding:28px;background:white;border:1px solid #dce2e8;border-radius:16px}a{color:#a02435}nav{display:flex;gap:24px}h1{font-size:28px}</style>
-<link rel="stylesheet" href="/phantom-theme.css"></head><body class="support-page"><header>Phantom Transfer · Communications</header><main><nav><a href="/">Home</a><a href="/explorer.html">Transfer Explorer</a></nav><h1>Need help with your application?</h1>
-<p>Discuss course choices and degree requirements with your faculty advisor. The Registrar handles transient credit requests and final transfer credit decisions.</p>
-<p><a href="mailto:registrar@ut.edu">Contact the UTampa Registrar</a> · <a href="mailto:spartanstudies@ut.edu">General education questions</a></p>
-<p>Download your completed form, review it, and attach it using your school’s approved email or submission process. This site does not send the application automatically.</p>
-<p>Syllabus comparison reports identify keywords only. They do not grant credit or replace a faculty review.</p></main><script src="/a11y-widget.js"></script></body></html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Support · Phantom Transfer</title>
+    <link rel="stylesheet" href="/phantom-theme.css">
+    <style>
+        body.support-page {
+            margin: 0;
+            background: var(--bg, var(--paper, #f5f6f8));
+            color: var(--text, var(--ink, #243442));
+            font: 17px/1.6 system-ui, -apple-system, sans-serif;
+        }
+
+        body.support-page > header {
+            padding: 24px max(24px, calc((100vw - 840px) / 2));
+            background: var(--red, #b82035);
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 750;
+        }
+
+        body.support-page > main {
+            max-width: 840px;
+            margin: 36px auto 56px;
+            padding: 32px;
+            background: var(--panel, #ffffff);
+            color: var(--text, var(--ink, #243442));
+            border: 1px solid var(--line, #dce2e8);
+            border-radius: 16px;
+        }
+
+        body.support-page nav.support-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--line, #dce2e8);
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        body.support-page a {
+            color: var(--red, #b82035);
+            text-underline-offset: 3px;
+        }
+
+        body.support-page h1 {
+            font-size: 28px;
+            line-height: 1.25;
+            margin: 0 0 12px;
+        }
+
+        body.support-page h2 {
+            font-size: 20px;
+            line-height: 1.3;
+            margin: 28px 0 12px;
+            letter-spacing: -0.3px;
+        }
+
+        .support-note {
+            padding: 14px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--line, #dce2e8);
+            background: var(--bg, var(--paper, #f5f6f8));
+            font-size: 15px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+        }
+
+        .contact-card {
+            padding: 18px;
+            border: 1px solid var(--line, #dce2e8);
+            border-radius: 12px;
+            background: var(--bg, var(--paper, #f5f6f8));
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        .contact-card h3 {
+            margin: 0 0 4px;
+            font-size: 17px;
+        }
+
+        .contact-role {
+            margin: 0 0 10px;
+            color: var(--muted, #637789);
+            font-size: 13px;
+        }
+
+        .contact-card p {
+            margin: 4px 0;
+        }
+
+        html.a11y-dark body.support-page > main,
+        html.a11y-dark body.support-page .support-note,
+        html.a11y-dark body.support-page .contact-card {
+            background: #1b222c;
+            color: #eef2f6;
+            border-color: #2d3744;
+        }
+
+        html.a11y-dark body.support-page .contact-role {
+            color: #a6b4c2;
+        }
+
+        html.a11y-dark body.support-page a {
+            color: #ff8a9b;
+        }
+
+        html.a11y-contrast body.support-page > main,
+        html.a11y-contrast body.support-page .contact-card {
+            border-width: 2px;
+            border-color: #000000;
+        }
+    </style>
+</head>
+<body class="support-page">
+<header>Phantom Transfer · Communications</header>
+<main>
+    <nav class="support-nav" aria-label="Support navigation">
+        <a href="/">Home</a>
+        <a href="/explorer.html">Transfer Explorer</a>
+        <a href="/syllabus-review.html">Syllabus Review</a>
+    </nav>
+
+    <h1>Need help with your application?</h1>
+    <p>Discuss course choices and degree requirements with your faculty advisor. The Registrar handles transient credit requests and final transfer credit decisions.</p>
+    <p class="support-note">Download your completed form, review it, and attach it using your school’s approved email or submission process. This site does not send the application automatically.</p>
+    <p class="support-note">Syllabus comparison reports identify keywords only. They do not grant credit or replace a faculty review.</p>
+
+    <h2>Mathematics Department Contact</h2>
+    <div class="contact-grid">
+        <article class="contact-card">
+            <h3>Leslie Jones</h3>
+            <p class="contact-role">Chair, Mathematics; Professor, Mathematics</p>
+            <p>Tel: <a href="tel:+18132573578">(813) 257-3578</a></p>
+            <p>Mailbox: Box 140F</p>
+            <p>Location: Jenkins Technology Building, Room TECH 673D</p>
+            <p>Email: <a href="mailto:lbjones@ut.edu">lbjones@ut.edu</a></p>
+        </article>
+    </div>
+
+    <h2>Registrar &amp; Transfer Evaluation Contacts</h2>
+    <div class="contact-grid">
+        <article class="contact-card">
+            <h3>Michelle Pelaez</h3>
+            <p class="contact-role">University Registrar, Registrar's Office</p>
+            <p>Tel: <a href="tel:+18132573319">(813) 257-3319</a></p>
+            <p>Mailbox: Box N</p>
+            <p>Location: Plant Hall, Room PH-94</p>
+            <p>Email: <a href="mailto:mpelaez@ut.edu">mpelaez@ut.edu</a></p>
+        </article>
+
+        <article class="contact-card">
+            <h3>Kimberly Parrado</h3>
+            <p class="contact-role">Senior Associate Registrar</p>
+            <p>Tel: <a href="tel:+18132573595">(813) 257-3595</a></p>
+            <p>Mailbox: Box N</p>
+            <p>Location: Plant Hall, Room PH-91</p>
+            <p>Email: <a href="mailto:kparrado@ut.edu">kparrado@ut.edu</a></p>
+        </article>
+
+        <article class="contact-card">
+            <h3>Rennie Cole</h3>
+            <p class="contact-role">Associate Registrar for Transfer Evaluation</p>
+            <p>Tel: <a href="tel:+18132573533">(813) 257-3533</a></p>
+            <p>Mailbox: Box N</p>
+            <p>Location: Plant Hall, Room PH-93</p>
+            <p>Email: <a href="mailto:rcole@ut.edu">rcole@ut.edu</a></p>
+        </article>
+
+        <article class="contact-card">
+            <h3>Jennifer Sirmans</h3>
+            <p class="contact-role">Assistant Registrar, Degree Audit and Curriculum</p>
+            <p>Tel: <a href="tel:+18132573691">(813) 257-3691</a></p>
+            <p>Mailbox: Box N</p>
+            <p>Location: Plant Hall, Room PH-93</p>
+            <p>Email: <a href="mailto:jsirmans@ut.edu">jsirmans@ut.edu</a></p>
+        </article>
+
+        <article class="contact-card">
+            <h3>Kamil Francois</h3>
+            <p class="contact-role">Assistant Registrar, Academic Records</p>
+            <p>Tel: <a href="tel:+18132574028">(813) 257-4028</a></p>
+            <p>Mailbox: Box N</p>
+            <p>Location: Plant Hall, Room PH-205</p>
+            <p>Email: <a href="mailto:kfrancois@ut.edu">kfrancois@ut.edu</a></p>
+        </article>
+
+        <article class="contact-card">
+            <h3>Susanna Jones</h3>
+            <p class="contact-role">Assistant Registrar, VA Benefits and Academic Records</p>
+            <p>Tel: <a href="tel:+18132573975">(813) 257-3975</a></p>
+            <p>Mailbox: Box N</p>
+            <p>Location: Plant Hall, Room PH-205</p>
+            <p>Email: <a href="mailto:sjones@ut.edu">sjones@ut.edu</a></p>
+        </article>
+
+        <article class="contact-card">
+            <h3>Gabriela Jennings</h3>
+            <p class="contact-role">Assistant Registrar</p>
+            <p>Tel: <a href="tel:+18132573974">(813) 257-3974</a></p>
+            <p>Mailbox: Box N</p>
+            <p>Location: Plant Hall, Room PH-93</p>
+            <p>Email: <a href="mailto:gjennings@ut.edu">gjennings@ut.edu</a></p>
+        </article>
+
+        <article class="contact-card">
+            <h3>Mechelle Lazar</h3>
+            <p class="contact-role">Assistant Registrar</p>
+            <p>Tel: <a href="tel:+18132573010">(813) 257-3010</a></p>
+            <p>Mailbox: Box N</p>
+            <p>Location: Plant Hall, Room PH-90</p>
+            <p>Email: <a href="mailto:mlazar@ut.edu">mlazar@ut.edu</a></p>
+        </article>
+    </div>
+</main>
+<script src="/a11y-widget.js"></script>
+</body>
+</html>

@@ -6,13 +6,22 @@ Configure with environment variables, never in source:
 or a gitignored private/mailersend.json: {"api_key": "...", "from": "..."}.
 """
 import json
+import logging
 import os
+import ssl
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 API = 'https://api.mailersend.com/v1/email'
 CONFIG = Path(__file__).resolve().parent / 'private' / 'mailersend.json'
+log = logging.getLogger(__name__)
+try:
+    # python.org's macOS Python ships without CA certificates; certifi supplies them.
+    import certifi
+    TLS = ssl.create_default_context(cafile=certifi.where())
+except ImportError:
+    TLS = ssl.create_default_context()
 
 
 def send_code(email, code):
@@ -38,8 +47,13 @@ def send_code(email, code):
         'X-Requested-With': 'XMLHttpRequest',
     })
     try:
-        with urlopen(request, timeout=15) as response:
+        with urlopen(request, timeout=15, context=TLS) as response:
             if response.status not in (200, 202):
                 raise RuntimeError('The email service did not accept the message.')
-    except (HTTPError, URLError, TimeoutError) as error:
+    except HTTPError as error:
+        # The server console shows why MailerSend refused, e.g. trial-domain recipient limits.
+        log.warning('MailerSend refused the email (HTTP %s): %s', error.code, error.read(500).decode(errors='replace'))
+        raise RuntimeError('Could not send the code. Try again in a minute.') from error
+    except (URLError, TimeoutError) as error:
+        log.warning('Could not reach MailerSend: %s', error)
         raise RuntimeError('Could not send the code. Try again in a minute.') from error

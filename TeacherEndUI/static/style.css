@@ -811,13 +811,13 @@ a:focus-visible, button:focus-visible, textarea:focus-visible {
     .match-percent { min-width: 85px; font-size: 24px; }
     .course-files { padding: 0 14px 14px; }
 }
-.dashboard-messages { overflow: hidden; padding-bottom: 20px; }
-.dashboard-messages h3 { margin: 0; }
-.contact-student { display: inline-block; background: var(--red); color: white; border-radius: 8px; padding: 10px 14px; font-size: 13px; text-decoration: none; }
-.dashboard-messages > .inbox-note { display: block; padding: 0 24px; }
-
 .teacher-signature { padding: 24px; margin-bottom: 20px; }
 .teacher-signature h2 { margin: 0 0 10px; font-size: 19px; }
 .teacher-signature p { color: var(--muted); font-size: 14px; line-height: 1.6; }
 #teacherSignatureCanvas { display: block; width: 100%; max-width: 700px; height: 140px; border: 1px solid var(--line); border-radius: 8px; background: white; touch-action: none; margin: 16px 0; }
 #clearTeacherSignature { padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; background: white; cursor: pointer; }
+
+.inbox-link { margin: 0; }
+.syllabus-comparison-panel { padding: 18px; min-width: 0; }
+.syllabus-comparison-panel h3 { margin: 0; }
+.submitted-application { margin: 24px 0; }

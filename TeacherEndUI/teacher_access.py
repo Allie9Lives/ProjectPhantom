@@ -15,6 +15,7 @@ import accounts  # noqa: E402
 STAFF_ROLES = ('faculty', 'registrar', 'admin')
 STUDENT_ENDPOINTS = {
     'static', 'submit_application', 'student_applications', 'student_application_download',
+    'student_reference_courses',
     'messages.contact', 'messages.student_thread', 'messages.dashboard', 'messages.syllabus',
     'messages.student_notes', 'students.account', 'students.send_code', 'students.verify', 'students.logout',
 }

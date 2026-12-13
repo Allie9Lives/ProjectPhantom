@@ -136,16 +136,23 @@ button,.button{
 .mail-heading { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 24px; }
 .mail-heading h1 { margin-bottom: 5px; }
 .mail-heading p { margin-top: 0; }
-.mail-panel { padding: 0; overflow: hidden; }
+.mail-panel { padding: 0; }
 .mail-tabs { display: flex; gap: 24px; padding: 18px 24px; border-bottom: 1px solid #dce2e8; }
 .mail-tabs a { text-decoration: none; padding: 8px 0; }
 .mail-tabs a[aria-current] { color: #b82035; font-weight: bold; border-bottom: 3px solid #b82035; }
-.mail-row { display: block; text-decoration: none; padding: 20px 24px; border-bottom: 1px solid #dce2e8; }
-.mail-row:hover { background: #f9f2f3; }
-.mail-row-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-.mail-row-header span { color: #637789; font-size: 12px; }
-.mail-row h2 { font-size: 16px; margin: 8px 0 4px; }
-.mail-row p { color: #637789; font-size: 14px; margin: 0; overflow-wrap: anywhere; }
+.mail-entry { display: flex; align-items: center; border-bottom: 1px solid #dce2e8; }
+.mail-entry:last-child { border-bottom: 0; }
+.mail-entry:hover, .mail-entry:focus-within { background: #f9f2f3; }
+.mail-row { display: grid; grid-template-columns: minmax(110px, 1fr) minmax(0, 2.4fr) auto; align-items: baseline; gap: 16px; flex: 1; min-width: 0; padding: 14px 18px; font-size: 14px; text-decoration: none; }
+.mail-row > strong, .mail-summary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mail-summary span, .mail-date { color: #566979; }
+.mail-summary span { margin-left: 4px; }
+.mail-date { font-size: 12px; }
+.mail-action { margin: 0 12px 0 0; border: 1px solid #dce2e8; background: white; color: #243442; padding: 6px 10px; font-size: 13px; white-space: nowrap; }
+@media (max-width: 680px) {
+  .mail-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .mail-tabs { gap: 18px; }
+}
 .mail-empty { padding: 40px 24px; text-align: center; }
 .teacher-compose { position: fixed; inset: auto 24px 0 auto; margin: 0; width: min(520px, calc(100vw - 32px)); max-height: 90vh; padding: 0; border: 1px solid #dce2e8; border-radius: 14px 14px 0 0; color: #243442; background: white; font: inherit; box-shadow: 0 12px 45px #0003; }
 .teacher-compose::backdrop { background: #0003; }

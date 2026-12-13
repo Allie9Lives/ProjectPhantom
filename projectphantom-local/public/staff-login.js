@@ -11,7 +11,15 @@
   async function refresh() {
     user = (await request('/auth/me')).user;
     if (!user) return;
-    if (!user.must_change) { location.replace('/explorer.html#review'); return; }
+    if (!user.must_change) {
+      if (window.phantomDepartmentOrigin) {
+        location.replace(window.phantomDepartmentOrigin + '/');
+      } else {
+        $('login').hidden = true;
+        $('status').textContent = 'Open the local Phantom site to review submitted applications.';
+      }
+      return;
+    }
     $('login').hidden = true; $('setup').hidden = false;
     $('title').textContent = 'Set your password';
     $('intro').textContent = 'Choose your own password before opening staff applications.';

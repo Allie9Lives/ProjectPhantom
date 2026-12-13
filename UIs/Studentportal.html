@@ -422,7 +422,8 @@
     .student-note { padding: 20px 0; border-bottom: 1px solid var(--line); }
     .student-note h3 { font-size: 16px; margin: 0 0 8px; }
     .student-note p { font-size: 14px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
-    .student-note small { color: var(--muted); }
+    .student-note small { display: block; color: var(--muted); }
+    .conversation-link { display: inline-block; margin-top: 8px; color: var(--red); font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
     #messageStatus { padding: 0 24px; color: var(--muted); font-size: 13px; }
     .compose-popup {
       position: fixed;
@@ -513,6 +514,7 @@
     >
       <a href="Studentportal.html" aria-current="page">Home</a>
       <a href="http://127.0.0.1:3000">Explore and Submit Courses</a>
+      <a href="http://127.0.0.1:3000/explorer.html#application">Transient Credit</a>
       <a href="syllabus-review.html">Syllabus Review</a>
       <a href="support.html">Support</a>
       <a href="http://127.0.0.1:5000/contact">Contact a Teacher</a>
@@ -677,10 +679,6 @@
       <input type="hidden" name="nonce" id="contactNonce">
       <label for="contactTeacher">To</label>
       <select name="teacher" id="contactTeacher" required><option value="">Choose a teacher</option></select>
-      <label for="contactName">Your name</label>
-      <input name="student_name" id="contactName" autocomplete="name" maxlength="100" required>
-      <label for="contactEmail">Your email</label>
-      <input type="email" name="student_email" id="contactEmail" autocomplete="email" maxlength="254" required>
       <label for="contactSubject">Subject</label>
       <input name="subject" id="contactSubject" maxlength="160" required>
       <label for="contactNote">Message</label>

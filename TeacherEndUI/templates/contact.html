@@ -1,26 +1,16 @@
 {% extends "messages_base.html" %}
 {% block title %}Contact a Teacher{% endblock %}
 {% block content %}
-<a class="back" href="/student-dashboard">← Back to dashboard</a>
+<a class="back" href="{{ student_dashboard_url }}">← Back to dashboard</a>
 <h1>Contact a Teacher</h1>
-<p class="muted">Send a note about your course or transfer review. Replies appear in Inbox &amp; Forms.</p>
-<p class="notice">Your message history is kept for this browser. Use the same browser and address to see replies. This sends an in-app note, not an email.</p>
+<p class="muted">Send a note about your course or transfer review. Replies appear in your Student dashboard inbox.</p>
+<p class="notice">Use the same browser to see replies before signing in.</p>
 {% if error %}
 <p class="error" role="alert">{{ error }}</p>
 {% endif %}
 <form class="panel" method="post">
 <input type="hidden" name="csrf" value="{{ csrf }}">
 <input type="hidden" name="nonce" value="{{ nonce }}">
-<div class="columns">
-<div>
-<label for="student_name">Your name</label>
-<input id="student_name" name="student_name" autocomplete="name" maxlength="100" required value="{{ values.get('student_name','') }}">
-</div>
-<div>
-<label for="student_email">Your email</label>
-<input id="student_email" type="email" name="student_email" autocomplete="email" maxlength="254" required value="{{ values.get('student_email','') }}">
-</div>
-</div>
 <label for="teacher">Teacher</label>
 <select id="teacher" name="teacher" required>
 <option value="">Choose a teacher</option>

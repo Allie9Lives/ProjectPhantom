@@ -19,21 +19,25 @@
   const select = 'Equivalency/EquivalencyId,Equivalency/SourceCourses/*,Equivalency/TargetCourses/*,Equivalency/SourceCourses/UnfilteredCourse/*,Equivalency/TargetCourses/UnfilteredCourse/StartDate,Equivalency/TargetCourses/UnfilteredCourse/EndDate';
   let schools=[], records=[], filtered=[], selected=null, generation=0, page=0;
   const pending=new Set();
-  const transientBasket=new Set();
-  let removeApplicationCourse = () => {};
+  let addApplicationCourse, removeApplicationCourse, courseNoticeTimer;
+  let preparingTransient = false;
   const host=document.createElement('div'); host.id='phantom-transfer';
   host.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#f5f6f8';
   const root=host.attachShadow({mode:'open'});
   root.innerHTML=`<style>
   :host{color:#192a38;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:light}*{box-sizing:border-box}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button,input,select{border:1px solid #cdd6df;border-radius:9px;padding:10px 13px;background:white;color:#192a38}button:hover:enabled{background:#fff0f0}input:focus,button:focus-visible,select:focus{outline:3px solid #e9a2a8;outline-offset:2px}button.primary{background:#b52335;color:white;border-color:#b52335}button.primary:hover:enabled{background:#981d2c;color:white}header{background:var(--destination-color,#b52335);color:white;padding:24px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}header p{color:#fff;margin:3px 0}h1{font-size:25px;letter-spacing:-.6px;margin:0}h2{font-size:20px;margin:0 0 5px}.brand{color:#fff;font-size:11px;font-weight:700;letter-spacing:2px;margin-bottom:5px}.scroll{height:100%;overflow:auto;background:#f5f6f8}main{max-width:1440px;margin:auto;padding:25px 32px}.destination{display:flex;align-items:center;gap:15px;margin-bottom:23px}.destination strong{display:block}.destination-badge{display:flex;align-items:center;gap:12px;color:var(--school-color,#b52335)}.destination-badge .muted{color:inherit}.destination-icon{display:grid;place-items:center;width:48px;height:48px;flex:none;border:1px solid currentColor;border-radius:12px;background:white}.destination-icon svg{width:29px;height:29px}.destination-icon img{width:32px;height:32px;object-fit:contain}.route-heading{flex:1;min-width:0}.route-heading h2{margin:0;overflow-wrap:anywhere}.school-identity{display:flex;flex-direction:column;gap:5px;min-width:0}.school-identity strong{display:block;overflow-wrap:anywhere}.route-label{display:block;font-size:11px;font-weight:600;letter-spacing:.6px;line-height:1.4}.route-arrow{width:48px;text-align:center;color:#71828d;font-size:24px;line-height:1;margin:10px 0}.route-heading #subtitle{margin-top:18px}.route-toolbar{align-items:flex-start}.route-toolbar .route-heading{flex-basis:280px}.detail-destination{margin-top:0}.debug-footer{border-top:1px solid #dce1e5;margin-top:24px;padding-top:16px}.debug-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}.debug-footer summary{width:fit-content;padding:8px 0}.debug-footer label{font-size:13px;color:#657784}.sort-control{margin-top:14px}.sort-control select{width:100%}.muted{color:#657784;font-size:13px}details{margin-left:auto}summary{cursor:pointer;font-size:13px}.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:24px}.panel{background:white;border:1px solid #e0e5e9;border-radius:14px;padding:21px;box-shadow:0 3px 10px #18334204}label{display:block;font-size:12px;font-weight:650;margin-bottom:6px}form{display:flex;gap:8px}form input{min-width:0;width:100%}.school-list{max-height:550px;overflow:auto;margin-top:14px}.school{display:block;width:100%;text-align:left;margin:0 0 8px;padding:13px;border-color:#e0e5e9}.school strong,.school span{display:block}.school[aria-pressed=true]{border-color:#b52335;background:#fff1f2}.school strong{font-size:14px}.school .school-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}.school-heading strong{min-width:0}.school .signal{display:inline-flex;align-items:flex-end;gap:3px;flex:0 0 auto;height:24px}.signal i{display:block;width:6px;border-radius:2px;background:#dce1e5}.signal i:nth-child(1){height:8px}.signal i:nth-child(2){height:16px}.signal i:nth-child(3){height:24px}.signal.low{--signal:#c5323f}.signal.medium{--signal:#bd8b12}.signal.high{--signal:#218052}.signal i.filled{background:var(--signal)}.filter-help{font-size:12px;color:#657784;margin:6px 0 0}.check input{accent-color:#b52335}.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 14px}.filters input{width:100%}.toolbar,.pagination{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}th{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#657784;background:#f7f9fa;padding:12px}td{vertical-align:top;padding:17px 12px;border-bottom:1px solid #e5e9ed}th.arrow,td.arrow{width:38px;color:#b52335;text-align:center;padding-left:0;padding-right:0}.course+.course{border-top:1px dashed #d6dfe4;margin-top:12px;padding-top:12px}.code{font-weight:750;font-size:15px}.title{font-size:13px;margin:3px 0}.meta{font-size:11px;color:#657784}.badge{font-size:10px;border-radius:4px;padding:2px 5px;background:#fce8eb;color:#9c2030}.empty{padding:70px 20px;text-align:center;color:#657784}.empty strong{font-size:19px;display:block;color:#354d5b;margin-bottom:8px}.pagination{margin-top:18px;font-size:13px}.status{padding:12px 0;min-height:45px;font-size:13px;color:#526978}.status.error{color:#9e362c}.note{font-size:11px;color:#71828d;margin-top:18px}.settings{width:320px;max-width:100%;margin-top:14px;background:white;padding:18px;border:1px solid #d0dae1;border-radius:10px;box-shadow:0 12px 35px #371b2322}.settings input{width:100%;margin-bottom:10px}.check{display:flex;gap:8px;align-items:center}.check input{width:auto}#cancel{padding:5px 10px;font-size:12px} [hidden]{display:none!important}@media(max-width:850px){header{padding:18px}main{padding:18px}.layout{grid-template-columns:1fr}.school-list{max-height:220px}.filters{grid-template-columns:1fr}.destination{align-items:flex-start}h1{font-size:21px}header p{font-size:12px}details{margin-left:0}.settings{right:18px}.panel{padding:16px}}
 .app-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;border-bottom:1px solid #dce1e5;padding-bottom:12px}.app-tabs [aria-selected=true]{background:#b52335;color:white;border-color:#b52335}#transient-panel{max-width:1000px;margin-inline:auto;font-size:16px;line-height:1.6}.transient-intro{max-width:100%;margin-bottom:24px}#transient-form{display:grid;gap:20px;width:100%}#transient-panel .muted{font-size:14px}#transient-form label{font-size:14px}#transient-panel h2{font-size:22px}#transient-panel summary{font-size:15px}#transient-panel .policy-text{font-size:15px}#transient-panel .status{font-size:14px}#transient-status a,#transient-status a:visited{color:#b52335;font-weight:600;text-underline-offset:3px}#transient-status a:hover{color:#8f1b2a}#transient-status a:focus-visible{outline:2px solid #b52335;outline-offset:3px;border-radius:2px}#transient-form input:not([type=checkbox]),#transient-form select{display:block;width:100%;margin-top:7px}#transient-form h2{margin-bottom:14px}.transient-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.transient-grid .wide{grid-column:1/-1}.transient-course{border:1px solid #dce1e5;border-radius:12px;margin:20px 0;padding:18px}.transient-course legend{font-weight:700;padding:0 8px}.transient-course button{margin-top:14px}.transient-policies{margin:0 0 20px}.transient-policies summary{font-weight:650;padding:12px 0}.policy-text{white-space:pre-wrap;line-height:1.65;font-size:14px;margin:12px 0}.transient-policies+.check{align-items:flex-start;font-size:14px;margin-bottom:24px}#student-signature{display:block;width:100%;max-width:700px;height:140px;touch-action:none;border:1px solid #cdd6df;background:white;border-radius:9px;margin:12px 0}@media(max-width:600px){.transient-grid{grid-template-columns:1fr}.app-tabs button{flex:1}}
-.table-wrap table{min-width:700px}.pick-column{width:140px}.course-pick{display:flex;align-items:flex-start;gap:8px;font-size:12px}.course-pick input{accent-color:#b52335}.shopping-panel{position:sticky;top:12px;z-index:5;background:#fff;border:1px solid #cdd6df;border-left:4px solid #b52335;border-radius:12px;padding:12px 16px;margin:18px 0;box-shadow:0 6px 20px #192a381a}.shopping-panel ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:12px 0 0;max-height:150px;overflow:auto}.shopping-panel li{display:flex;align-items:center;gap:8px;background:#f4f6f8;border-radius:8px;padding:6px 10px;font-size:13px}.shopping-panel li button{padding:3px 7px}.shopping-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}  </style><div class="scroll"><header><div><div class="brand">PROJECTPHANTOM</div><h1>Transfer Explorer</h1><p>Build: local alpha 0.14 · Live data</p></div></header><main><nav class="app-tabs" role="tablist" aria-label="ProjectPhantom tools"><button id="tab-explorer" type="button" role="tab" aria-selected="true" aria-controls="explorer-panel">Transfer Explorer</button><button id="tab-transient" type="button" role="tab" aria-selected="false" aria-controls="transient-panel" tabindex="-1">Transient Credit Application</button></nav><div id="explorer-panel" role="tabpanel" aria-labelledby="tab-explorer">
+.table-wrap table{min-width:700px}.pick-column{width:140px}.course-pick{display:flex;align-items:flex-start;gap:8px;font-size:12px}.course-pick input{accent-color:#b52335}.course-notice{position:fixed;inset:auto 24px 24px auto;z-index:10;width:min(390px,calc(100vw - 48px));background:#fff;color:#192a38;border:1px solid #cdd6df;border-left:4px solid #b52335;border-radius:10px;padding:14px 16px;box-shadow:0 8px 24px #192a382a}
+.course-notice p{margin:0 0 10px}.course-notice-actions{display:flex;flex-wrap:wrap;gap:8px}.course-notice button{padding:6px 10px;font-size:14px}.course-notice[hidden]{display:none}</style><div class="scroll"><header><div><div class="brand">PROJECTPHANTOM</div><h1>Transfer Explorer</h1><p>Build: local alpha 0.14 · Live data</p></div></header><main><nav class="app-tabs" role="tablist" aria-label="ProjectPhantom tools"><button id="tab-explorer" type="button" role="tab" aria-selected="true" aria-controls="explorer-panel">Transfer Explorer</button><button id="tab-transient" type="button" role="tab" aria-selected="false" aria-controls="transient-panel" tabindex="-1">Transient Credit Application</button></nav><div id="explorer-panel" role="tabpanel" aria-labelledby="tab-explorer">
   <div class="destination"><div id="destination-badge" class="destination-badge"><span id="destination-icon" class="destination-icon" aria-hidden="true"></span><div><span class="muted">TRANSFERRING TO</span><strong id="destination">University of Tampa</strong></div></div></div>
   <div class="layout"><aside class="panel"><h2>Find your school</h2><p class="muted">Search the institution you’re transferring from.</p><label for="school-query">School name</label><form id="search-form"><input id="school-query" placeholder="e.g. Florida" autocomplete="off"><button class="primary" type="submit">Search</button></form><div class="sort-control"><label for="school-sort">Sort schools</label><select id="school-sort"><option value="support" selected>Highest supported</option><option value="alphabetical">Alphabetical</option></select></div><div id="school-status" class="status" role="status" aria-live="polite">Loading schools…</div><div id="schools" class="school-list" tabindex="0" aria-label="Schools"></div><button id="more-schools" hidden>Load more schools</button><p class="muted">Equivalencies: red 0–49 · yellow 50–199 · green 200+. Counts do not guarantee transfer approval.</p></aside>
   <section class="panel"><div class="toolbar route-toolbar"><div class="route-heading"><div id="source-badge" class="destination-badge"><span id="source-icon" class="destination-icon" aria-hidden="true" hidden></span><div class="school-identity"><span id="source-label" class="route-label" hidden>TRANSFERRING FROM</span><h2 id="heading">Course equivalents</h2></div></div><div id="route-arrow" class="route-arrow" aria-hidden="true" hidden>↓</div><div id="detail-destination-badge" class="destination-badge detail-destination" hidden><span id="detail-destination-icon" class="destination-icon" aria-hidden="true"></span><div class="school-identity"><span class="route-label">TRANSFERRING TO</span><strong id="detail-destination-name">University of Tampa</strong></div></div><div id="subtitle" class="muted">Choose a school to explore its transfer mappings.</div></div><button id="export" disabled>Export CSV</button></div>
   <div class="filters"><div><label for="source-filter">Your course</label><input id="source-filter" placeholder="Code or title, e.g. ACG 2021" disabled></div><div><label for="target-filter">Equivalent course</label><input id="target-filter" placeholder="Code or title, e.g. ACC 202" disabled></div></div>
   <div class="toolbar"><label class="check"><input id="hide-ended" type="checkbox" checked disabled aria-describedby="date-help">Hide courses with expired dates</label><button id="cancel" hidden>Cancel loading</button></div><p id="date-help" class="filter-help">Hides matches if either course has an end date before today. Courses without an end date stay visible.</p><div id="result-status" class="status" role="status" aria-live="polite"></div>
-  <div id="shopping-panel" class="shopping-panel" hidden><div class="shopping-toolbar"><strong>Your selected courses</strong><span id="shopping-status" class="muted" role="status"></span><button id="use-courses" class="primary" disabled>Use selected courses</button></div><ul id="selected-courses"></ul></div><div id="empty" class="empty"><strong>See where your credits could take you</strong>Start by finding your school on the left.</div><div id="table" class="table-wrap" hidden><table><thead><tr><th>Your course</th><th class="arrow" aria-label="maps to">→</th><th>Equivalent course</th><th class="pick-column">Select for application</th></tr></thead><tbody id="rows"></tbody></table></div><div id="pagination" class="pagination" hidden><button id="previous">← Previous</button><span id="page-label"></span><button id="next">Next →</button></div><p class="note">Data from CollegeTransfer.Net. Course dates are shown as supplied; missing dates do not confirm current eligibility. Final credit decisions belong to the receiving institution.</p></section></div></div><section id="transient-panel" role="tabpanel" aria-labelledby="tab-transient" hidden><div class="transient-intro"><h2>Transient Credit Application</h2><p>Planning to take classes elsewhere while enrolled at UTampa? Complete your request here, then download the official form for signatures and review.</p><p class="muted">University of Tampa form · Revised August 2026. This form is for UTampa students, regardless of the destination selected in Transfer Explorer.</p><button type="button" id="blank-transient">Download blank form &amp; policies</button></div><form id="transient-form"><section class="panel"><h2>1. About you and your plans</h2><div class="transient-grid"><label>Your full name<input id="tr-name" required maxlength="100" autocomplete="name"></label><label>UTampa student ID<input id="tr-id" required maxlength="20" autocomplete="off"></label><label class="wide">School you plan to attend, or exam<input id="tr-institution" required maxlength="150" placeholder="e.g. Hillsborough Community College"></label><div class="wide"><button type="button" id="use-source">Use school selected in Transfer Explorer</button></div><label>When will you attend?<select id="tr-term" required><option value="">Choose a term</option><option>Fall</option><option value="Winter (term)">Winter</option><option>Spring</option><option>Summer</option></select></label><label>Year<input id="tr-year" type="number" min="2026" max="2100" required placeholder="2026"></label><label class="wide">Is this your last coursework before graduation?<select id="tr-last" required><option value="">Choose an answer</option><option value="Yes">Yes</option><option value="No">No</option></select></label></div></section><section class="panel"><h2>2. Courses you plan to take</h2><p class="muted">Use the credit hours at the school you’ll attend. Verify each UTampa equivalent in the table. If there is no match, leave it for department review and include a course description when sending the form. General education distribution requests go to spartanstudies@ut.edu.</p><div id="transient-courses"></div><div class="toolbar"><button type="button" id="add-course">+ Add another course</button><span id="course-count" class="muted"></span></div></section><section class="panel"><h2>3. Review and sign</h2><details class="transient-policies"><summary>Read the policies from page 2 of the form</summary><div class="policy-text">TRANSIENT CREDIT REQUEST 
+  <div id="empty" class="empty"><strong>See where your credits could take you</strong>Start by finding your school on the left.</div><div id="table" class="table-wrap" hidden><table><thead><tr><th>Sending school course</th><th class="arrow" aria-label="maps to">→</th><th>UTampa equivalent</th><th class="pick-column">Select for application</th></tr></thead><tbody id="rows"></tbody></table></div><div id="pagination" class="pagination" hidden><button id="previous">← Previous</button><span id="page-label"></span><button id="next">Next →</button></div><p class="note">Data from CollegeTransfer.Net. Course dates are shown as supplied; missing dates do not confirm current eligibility. Final credit decisions belong to the receiving institution.</p></section></div></div><section id="transient-panel" role="tabpanel" aria-labelledby="tab-transient" hidden><div class="transient-intro"><h2>Transient Credit Application</h2><p>Planning to take classes elsewhere while enrolled at UTampa? Complete your request and send it to the department for review.</p><p class="muted">University of Tampa form · Revised August 2026. This form is for UTampa students, regardless of the destination selected in Transfer Explorer.</p></div><form id="transient-form"><section class="panel"><h2>1. About you and your plans</h2><div class="transient-grid"><label>Your full name<input id="tr-name" required maxlength="100" autocomplete="name"></label><label>UTampa student ID<input id="tr-id" required maxlength="20" autocomplete="off"></label><label class="wide">School you plan to attend, or exam<input id="tr-institution" required maxlength="150" placeholder="e.g. Hillsborough Community College"></label><label>When will you attend?<select id="tr-term" required><option value="">Choose a term</option><option>Fall</option><option value="Winter (term)">Winter</option><option>Spring</option><option>Summer</option></select></label><label>Year<input id="tr-year" type="number" min="2026" max="2100" required placeholder="2026"></label><label class="wide">Is this your last coursework before graduation?<select id="tr-last" required><option value="">Choose an answer</option><option value="Yes">Yes</option><option value="No">No</option></select></label></div></section><section class="panel"><h2>2. Courses you plan to take</h2><p class="muted">Add existing matches from Transfer Explorer. For courses entered by hand, choose the UTampa course and upload your syllabus. General education distribution requests go to spartanstudies@ut.edu.</p><div id="transient-courses"></div>
+        <p id="course-empty" class="muted" hidden>Add a course here or select a match from Transfer Explorer.</p>
+        <div class="toolbar"><button type="button" id="add-course">+ Add another course</button><span id="course-count" class="muted"></span></div>
+</section><section class="panel"><h2>3. Review and sign</h2><details class="transient-policies"><summary>Read the policies from page 2 of the form</summary><div class="policy-text">TRANSIENT CREDIT REQUEST
 *Veterans: If planning to use Veterans educational benefits, please contact the certifying official at the transient 
 institution.  If any documentation is required from The University of Tampa, submit your request to the Veterans 
 Benefits Specialist at: vco@ut.edu 
@@ -71,13 +75,17 @@ coursework, will be the final authority on the number of transfer credits awarde
 using this form. 
 The University of Tampa Policy on Transient Credit Requests can be found in the catalog at: 
 https://ut.smartcatalogiq.com/en/current/catalog/undergraduate-catalog/academic-policies-and-
-procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/</div></details><label class="check"><input type="checkbox" required>I have read and understand the form’s transient credit policies, and I have checked that my course information and any TABLE matches are accurate.</label><label for="signature-mode">Your signature</label><select id="signature-mode"><option value="later">Submit without signature / sign later</option><option value="draw">Draw my signature now</option></select><div id="draw-signature" hidden><p class="muted">Draw your own signature with your mouse, trackpad, or finger. Typed names are not accepted by this form. Today’s date will be added.</p><canvas id="student-signature" width="900" height="180" aria-label="Draw your student signature"></canvas><button type="button" id="clear-signature">Clear signature</button></div><p class="muted">Your faculty advisor and the Registrar must complete their own signature sections. Downloading this form does not approve your request.</p></section><section class="panel"><h2>4. Submit or download your form</h2>
-        <p>Submit the completed form directly to the teacher inbox, or download a copy for your records or handwritten signature.</p>
-        <p class="muted">You can submit your request without a signature. Your faculty advisor and the Registrar still complete their own signature sections.</p>
-        <button id="download-transient" type="submit">Download my PDF</button>
-        <button id="send-transient" class="primary" type="submit">Submit to Teacher</button>
+procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/</div></details><label class="check"><input type="checkbox" required>I have read and understand the form’s transient credit policies, and I have checked that my course information and any TABLE matches are accurate.</label><label for="signature-mode">Your signature</label><select id="signature-mode"><option value="draw">Draw my signature now</option><option value="later">Sign the approved PDF later</option></select><div id="draw-signature"><p class="muted">Draw your own signature with your mouse, trackpad, or finger. Typed names are not accepted by this form. Today’s date will be added.</p><canvas id="student-signature" width="900" height="180" aria-label="Draw your student signature"></canvas><button type="button" id="clear-signature">Clear signature</button></div><p class="muted">Your department reviewer signs the form if your request is approved.</p></section><section class="panel"><h2>4. Send for department review</h2>
+        <p>Check <a href="/student-dashboard.html#credit-updates">Credit updates</a> for the decision and next steps.</p>
+        <button id="send-transient" class="primary" type="submit">Send to department for review</button>
         <div id="transient-status" class="status" role="status" aria-live="polite"></div>
-      </section></form></section><footer class="debug-footer"><details id="debug-mode"><summary>Debug mode</summary><div class="debug-actions"><button id="change-destination" aria-expanded="false" aria-controls="destination-settings">Change destination</button><button id="close">Original widget</button></div><div id="destination-settings" class="settings" hidden><label for="target">Receiving institution ID</label><input id="target" type="number" min="1" value="1006"><button id="apply">Apply destination</button><p class="muted">UTampa is 1006. Other destinations require their institution ID.</p></div></details></footer></main></div>`;
+      </section></form></section><aside class="course-notice" id="course-notice" aria-label="Course selection" hidden>
+        <p id="course-notice-text" role="status" aria-live="polite"></p>
+        <div class="course-notice-actions">
+          <button id="review-added-courses" class="primary" type="button">Review application</button>
+          <button id="dismiss-course-notice" type="button">Dismiss</button>
+        </div>
+      </aside><footer class="debug-footer"><details id="debug-mode"><summary>Debug mode</summary><div class="debug-actions"><button id="change-destination" aria-expanded="false" aria-controls="destination-settings">Change destination</button><button id="close">Original widget</button></div><div id="destination-settings" class="settings" hidden><label for="target">Receiving institution ID</label><input id="target" type="number" min="1" value="1006"><button id="apply">Apply destination</button><p class="muted">UTampa is 1006. Other destinations require their institution ID.</p></div></details></footer></main></div>`;
   document.documentElement.append(host);
   const $=id=>root.getElementById(id);
   const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -116,42 +124,81 @@ procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/<
     }throw new Error('Too many results. Narrow your search.');
   }
   const target=()=>receiver;
-  function resetResults(){transientBasket.clear();updateShopping();resetSourceBrand();$('source-label').hidden=true;$('route-arrow').hidden=true;$('detail-destination-badge').hidden=true;records=[];filtered=[];selected=null;page=0;for(const id of ['source-filter','target-filter']){$(id).value='';$(id).disabled=true;}$('hide-ended').disabled=true;$('heading').textContent='Course equivalents';$('subtitle').textContent='Choose a school to explore its transfer mappings.';render();}
-  function course(c){const dates=c.UnfilteredCourse||{};const start=dateLabel(dates.StartDate),end=dateLabel(dates.EndDate);return `<div class="course"><div class="code">${esc(code(c)||'Unspecified course')}</div><div class="title">${esc(c.Title||'Title not supplied')}</div><div class="meta">${c.Credits!=null?esc(c.Credits)+' credits · ':''}${c.MinimumGrade?'Minimum grade '+esc(c.MinimumGrade)+' · ':''}${start||end?esc([start?'From '+start:'',end?'Until '+end:''].filter(Boolean).join(' · ')):'Dates not supplied'}</div>${c.WildcardDescription||c.WildcardRule?'<div class="meta">Rule: '+esc(c.WildcardDescription||c.WildcardRule)+'</div>':''}</div>`;}
-  function shoppingEligibility(e){
+  function resetResults(){resetSourceBrand();$('source-label').hidden=true;$('route-arrow').hidden=true;$('detail-destination-badge').hidden=true;records=[];filtered=[];selected=null;page=0;for(const id of ['source-filter','target-filter']){$(id).value='';$(id).disabled=true;}$('hide-ended').disabled=true;$('heading').textContent='Course equivalents';$('subtitle').textContent='Choose a school to explore its transfer mappings.';render();}
+  function listedCreditTotal(courses) {
+    const amounts = courses.map(course => Number(course.Credits));
+    if (!amounts.length || amounts.some(amount => !Number.isFinite(amount) || amount <= 0)) return '';
+    return String(Number(amounts.reduce((total, amount) => total + amount, 0).toFixed(2)));
+  }
+
+  function course(c){
+    const dates=c.UnfilteredCourse||{};
+    const start=dateLabel(dates.StartDate),end=dateLabel(dates.EndDate);
+    const credits=Number(c.Credits)>0?esc(c.Credits)+' credits · ':'';
+    return `<div class="course"><div class="code">${esc(code(c)||'Unspecified course')}</div><div class="title">${esc(c.Title||'Title not supplied')}</div><div class="meta">${credits}${c.MinimumGrade?'Minimum grade '+esc(c.MinimumGrade)+' · ':''}${start||end?esc([start?'From '+start:'',end?'Until '+end:''].filter(Boolean).join(' · ')):'Dates not supplied'}</div>${c.WildcardDescription||c.WildcardRule?'<div class="meta">Rule: '+esc(c.WildcardDescription||c.WildcardRule)+'</div>':''}</div>`;
+  }
+  function mappingIssue(e){
     if(receiver!==1006)return 'UTampa applications only';
-    if(!e.SourceCourses?.length||!e.TargetCourses?.length)return 'Incomplete course mapping';
+    if (!e.SourceCourses?.length || !e.TargetCourses?.length ||
+        [...e.SourceCourses, ...e.TargetCourses].some(course => !code(course).trim())) return 'Incomplete course mapping';
     const today=new Date();today.setHours(0,0,0,0);
     if([...e.SourceCourses,...e.TargetCourses].some(c=>{const d=date(c.UnfilteredCourse?.EndDate);return d&&d<today;}))return 'Expired course mapping';
     return '';
   }
   function coursePicker(e){
-    const reason=shoppingEligibility(e);
+    const reason=mappingIssue(e);
     const added=Array.from(root.querySelectorAll('.transient-course')).some(row=>row.dataset.mappingId===String(e.EquivalencyId)&&row.dataset.sourceId===String(selected?.InstitutionId));
-    return `<label class="course-pick"><input type="checkbox" data-transient-id="${esc(e.EquivalencyId)}" ${added||transientBasket.has(String(e.EquivalencyId))?'checked':''} ${reason&&!added?'disabled':''} aria-label="Select ${esc((e.SourceCourses||[]).map(code).join(' + '))} for Transient Application"><span>${added?'Added to application':reason||'Add to application'}</span></label>`;
+    return `<label class="course-pick"><input type="checkbox" data-transient-id="${esc(e.EquivalencyId)}" ${added?'checked':''} ${reason&&!added?'disabled':''} aria-label="Select ${esc((e.SourceCourses||[]).map(code).join(' + '))} for Transient Application"><span>${added?'Added to application':reason||'Add to application'}</span></label>`;
   }
-  function updateShopping(message){$('use-courses').disabled=!transientBasket.size;$('shopping-panel').hidden=!transientBasket.size;$('shopping-status').textContent=message||`${transientBasket.size} of 6 mappings selected · UTampa application`;$('selected-courses').replaceChildren();for(const id of transientBasket){const mapping=records.find(e=>String(e.EquivalencyId)===id);if(!mapping)continue;const item=document.createElement('li'),label=document.createElement('span'),remove=document.createElement('button');label.textContent=(mapping.SourceCourses||[]).map(c=>code(c)+(c.Title?' — '+c.Title:'')).join(' + ')+' → '+(mapping.TargetCourses||[]).map(code).join(' + ');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Remove '+(mapping.SourceCourses||[]).map(code).join(' + '));remove.onclick=()=>{transientBasket.delete(id);updateShopping();render();};item.append(label,remove);$('selected-courses').append(item);}}
-  $('rows').onchange=event=>{
-    const input=event.target,id=input.getAttribute('data-transient-id');
-    if(id===null)return;
-    if(!input.checked){
-      transientBasket.delete(id);
-      removeApplicationCourse(id);
-      updateShopping();
-      render();
+  function hideCourseNotice() {
+    clearTimeout(courseNoticeTimer);
+    $('course-notice').hidden = true;
+  }
+
+  function showCourseNotice(message, added = false) {
+    clearTimeout(courseNoticeTimer);
+    $('course-notice').hidden = false;
+    $('course-notice-text').textContent = message;
+    $('review-added-courses').hidden = !added;
+    if (added) courseNoticeTimer = setTimeout(hideCourseNotice, 18000);
+  }
+
+  $('rows').onchange = event => {
+    const input = event.target;
+    const id = input.getAttribute('data-transient-id');
+    if (id === null) return;
+    if (preparingTransient) {
+      input.checked = !input.checked;
+      showCourseNotice('Wait for the current request to finish sending.');
       return;
     }
-    const mapping=records.find(e=>String(e.EquivalencyId)===id);
-    if(!mapping||shoppingEligibility(mapping)){input.checked=false;return;}
-    if(transientBasket.size>=6){input.checked=false;updateShopping('You can select up to 6 mappings.');return;}
-    transientBasket.add(id);
-    updateShopping();
-    $('use-courses').click();
+    const label = input.nextElementSibling;
+    if (!input.checked) {
+      removeApplicationCourse(id);
+      label.textContent = 'Add to application';
+      hideCourseNotice();
+      return;
+    }
+    const mapping = records.find(entry => String(entry.EquivalencyId) === id);
+    const error = mapping ? mappingIssue(mapping) || addApplicationCourse(mapping) : 'Choose a valid course mapping.';
+    if (error) {
+      input.checked = false;
+      showCourseNotice(error);
+      return;
+    }
+    label.textContent = 'Added to application';
+    showCourseNotice('Course added to your Transient Credit Application. Scroll to the top to review it.', true);
   };
-  function mappingToApplication(e){
-    const sources=e.SourceCourses,targets=e.TargetCourses;
-    const credits=sources.map(c=>c.Credits ?? c.UnfilteredCourse?.Credits);const known=credits.every(v=>v!==null&&v!==undefined&&String(v).trim()!==''&&Number.isFinite(Number(v))&&Number(v)>0);
-    return {number:sources.map(code).join(' + '),title:sources.map(c=>c.Title||'').join(' + '),credits:known?String(credits.reduce((sum,v)=>sum+Number(v),0)):'',approval:'TABLE',utNumber:targets.map(code).join(' + '),utTitle:targets.map(c=>c.Title||'').join(' + '),group:sources.length>1||targets.length>1};
+  function mappingToApplication(e) {
+    const sources = e.SourceCourses;
+    const targets = e.TargetCourses;
+    return {
+      number: sources.map(code).join(' + '),
+      title: sources.map(course => course.Title || '').join(' + '),
+      credits: listedCreditTotal(sources) || listedCreditTotal(targets),
+      utNumber: targets.map(code).join(' + '),
+      utTitle: targets.map(course => course.Title || '').join(' + ')
+    };
   }
   function render(){const a=$('source-filter').value.toLowerCase().trim(),b=$('target-filter').value.toLowerCase().trim();const today=new Date();today.setHours(0,0,0,0);
     filtered=records.filter(e=>text(e.SourceCourses||[]).includes(a)&&text(e.TargetCourses||[]).includes(b)&&(!$('hide-ended').checked||![...(e.SourceCourses||[]),...(e.TargetCourses||[])].some(c=>{const d=date(c.UnfilteredCourse?.EndDate);return d&&d<today;})));
@@ -305,96 +352,173 @@ procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/<
   $('apply').onclick=()=>{const id=Number(receiverInput.value);if(!Number.isSafeInteger(id)||id<=0){receiverInput.reportValidity();status('result-status','Enter a positive institution ID.',true);return;}receiver=id;cancel();resetResults();schools=[];$('schools').replaceChildren();updateDestinationBrand(id);$('destination-settings').hidden=true;$('change-destination').setAttribute('aria-expanded','false');$('debug-mode').open=false;status('result-status','');search();};
   $('export').onclick=()=>{const cell=v=>'"'+String(v??'').replace(/^[=+@\-\t\r]/,"'$&").replace(/"/g,'""')+'"';const data=[['Equivalency ID','Sending school','Receiving institution ID','Source course group','Target course group']];for(const e of filtered)data.push([e.EquivalencyId,selected.Name,receiver,(e.SourceCourses||[]).map(c=>code(c)+' — '+(c.Title||'')).join(' + '),(e.TargetCourses||[]).map(c=>code(c)+' — '+(c.Title||'')).join(' + ')]);const url=URL.createObjectURL(new Blob(['\ufeff'+data.map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=`equivalencies-${selected.InstitutionId}-${receiver}.csv`;root.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
   $('close').onclick=()=>window.open('https://widgets.collegetransfer.net/EquivWidget?institution='+receiver,'_blank','noopener,noreferrer');
-  // Student entries stay in memory until the student sends the form.
+  // The application is sent to the department with a generated PDF and supporting syllabuses.
   function setupTransient() {
     const tabs=[$('tab-explorer'),$('tab-transient')];
     function switchTab(index){tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});$('explorer-panel').hidden=index!==0;$('transient-panel').hidden=index!==1;}
     tabs.forEach((tab,i)=>{tab.onclick=()=>switchTab(i);tab.onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?1:1-i;switchTab(next);tabs[next].focus();}};});
-    const form=$('transient-form');let count=0;
+    const form = $('transient-form');
+    const addButton = $('add-course');
+    const sendButton = $('send-transient');
+    const departmentOrigin = window.phantomDepartmentOrigin;
+    let referenceCourses = [];
+    let referencePlaceholder = 'Loading UTampa courses…';
+    let count = 0;
+
+    function setCourseOptions(select) {
+      select.replaceChildren(new Option(referencePlaceholder, ''),
+        ...referenceCourses.map(course => new Option(course, course)));
+    }
+
+    async function loadReferenceCourses() {
+      try {
+        if (!departmentOrigin) throw new Error();
+        const response = await fetch(departmentOrigin + '/api/student-reference-courses');
+        if (!response.ok) throw new Error();
+        ({ courses: referenceCourses } = await response.json());
+        referencePlaceholder = referenceCourses.length ? 'Choose a UTampa course' : 'No UTampa references available';
+      } catch {
+        referencePlaceholder = 'UTampa course list unavailable';
+      }
+      for (const select of root.querySelectorAll('select[data-field="utNumber"]')) setCourseOptions(select);
+    }
     function addCourse(initial){
       if(count>=6)return;
       const row=document.createElement('fieldset');row.className='transient-course';
-      row.innerHTML=`<legend>Course</legend><div class="transient-grid"><label>Course number<input data-field="number" required maxlength="20" placeholder="ENC 1101"></label><label>Course title<input data-field="title" required maxlength="100" placeholder="English Composition I"></label><label>Credit hours at that school<input data-field="credits" type="number" min="0.01" max="99" step="0.01" required></label><label class="wide">Equivalency status<select data-field="approval"><option value="review">Needs department review</option><option value="TABLE">I verified this match in the equivalency table</option></select></label><div class="transient-grid wide" data-equivalent><label>UTampa course number<input data-field="utNumber" maxlength="20" placeholder="AWR 101"></label><label>UTampa course title<input data-field="utTitle" maxlength="100" placeholder="Writing and Inquiry"></label></div><label class="wide" data-syllabus>Course syllabus<input type="file" data-field="syllabus" accept=".pdf,.docx,.txt"><span class="muted">PDF, DOCX, or TXT · Maximum 10 MB. Required when sending a course for department review.</span></label><p class="muted wide" data-history hidden>Historical approval will be checked when you submit. A verified mapping does not need a syllabus.</p></div><button type="button" data-remove>Remove course</button>`;
-      const approval=row.querySelector('[data-field="approval"]');approval.onchange=()=>{const verified=approval.value==='TABLE';row.querySelector('[data-history]').hidden=!verified;};
-      row.querySelector('[data-remove]').onclick=()=>{row.remove();count--;renumber();render();};$('transient-courses').append(row);count++;renumber();
-      if(initial){for(const key of ['number','title','credits','approval','utNumber','utTitle'])row.querySelector('[data-field="'+key+'"]').value=initial[key];approval.onchange();if(!initial.credits){const note=document.createElement('p');note.className='muted';note.textContent='Source-school credits were not supplied. Enter the credit hours shown in your school’s course catalog.';row.querySelector('[data-field="credits"]').placeholder='Enter source credits';row.append(note);}if(initial.group){const note=document.createElement('p');note.className='muted';note.textContent='Course group: all courses joined by + must stay together. Credit hours are the total for the source group; verify each course with your advisor.';row.prepend(note);}}
+      row.innerHTML=`<legend>Course</legend><div class="transient-grid"><label>Course number<input data-field="number" required maxlength="20" placeholder="ENC 1101"></label><label>Course title<input data-field="title" required maxlength="100" placeholder="English Composition I"></label><label>Credit hours<input data-field="credits" type="number" min="0.01" max="99" step="0.01" required></label><div class="transient-grid wide"><label>UTampa course number${initial ? '<input data-field="utNumber" readonly>' : '<select data-field="utNumber" required></select>'}</label><label>UTampa course title<input data-field="utTitle" maxlength="100"></label></div><label class="wide" data-syllabus-upload>Course syllabus<input type="file" data-field="syllabus" accept=".pdf,.docx,.txt" required><span class="muted">PDF, DOCX, or TXT · Up to 10 MB.</span></label><label class="wide" data-review-chair>Needs department review
+        <select data-field="department" required>
+          <option value="math">Math Department · Leslie B Jones, Chair</option>
+        </select>
+      </label></div><button type="button" data-remove>Remove course</button>`;
+      row.querySelector('[data-remove]').onclick = () => {
+        const sibling = row.nextElementSibling || row.previousElementSibling;
+        removeCourse(row);
+        render();
+        (sibling?.querySelector('[data-remove]') || addButton).focus({ preventScroll: true });
+      };
+      $('transient-courses').append(row);
+      count++;
+      if (initial) {
+        for (const key of ['number', 'title', 'credits', 'utNumber', 'utTitle']) {
+          const field = row.querySelector('[data-field="' + key + '"]');
+          field.value = initial[key];
+          field.readOnly = key !== 'credits' && Boolean(initial[key]);
+        }
+        row.querySelector('[data-syllabus-upload]').remove();
+        row.querySelector('[data-review-chair]').remove();
+      } else {
+        setCourseOptions(row.querySelector('[data-field="utNumber"]'));
+      }
+      renumber();
       return row;
     }
-    function renumber(){root.querySelectorAll('.transient-course').forEach((row,i)=>{row.querySelector('legend').textContent='Course '+(i+1);row.querySelector('[data-remove]').disabled=count===1;});$('add-course').disabled=count>=6;$('course-count').textContent=count+' of 6 courses';}
+    function renumber() {
+      const rows = [...root.querySelectorAll('.transient-course')];
+      rows.forEach((row, index) => { row.querySelector('legend').textContent = 'Course ' + (index + 1); });
+      addButton.disabled = count >= 6;
+      addButton.textContent = count ? '+ Add another course' : '+ Add a course';
+      sendButton.disabled = count === 0 || preparingTransient;
+      $('course-count').textContent = count + ' of 6 courses';
+      $('course-empty').hidden = count > 0;
+    }
+    function removeCourse(row) {
+      row.remove();
+      count--;
+      renumber();
+    }
     removeApplicationCourse = id => {
+      const row = [...root.querySelectorAll('.transient-course')].find(course =>
+        course.dataset.mappingId === id && course.dataset.sourceId === String(selected?.InstitutionId)
+      );
+      if (row) removeCourse(row);
+    };
+    addButton.onclick = () => addCourse();
+    addCourse();
+    loadReferenceCourses();
+    addApplicationCourse = mapping => {
+      if (!selected) return 'Select a school in Transfer Explorer first.';
       const rows = Array.from(root.querySelectorAll('.transient-course'));
+      const filled = rows.filter(row =>
+        ['number', 'title', 'credits', 'utNumber', 'utTitle']
+          .some(key => row.querySelector('[data-field="' + key + '"]').value.trim()) ||
+        row.querySelector('[data-field="syllabus"]')?.files.length
+      );
+      const institution = $('tr-institution').value.trim();
+      if (filled.some(row => row.dataset.mappingId === String(mapping.EquivalencyId) &&
+          row.dataset.sourceId === String(selected.InstitutionId))) return '';
+      if (filled.length && !institution) return 'Enter the school for the courses already in your application.';
+      if (institution && institution.toLowerCase() !== selected.Name.toLowerCase()) {
+        return 'Your application names another school. Use a separate application for courses from this school.';
+      }
+      if (filled.some(row => row.dataset.sourceId && row.dataset.sourceId !== String(selected.InstitutionId))) {
+        return 'Remove the courses from the other school before adding this match.';
+      }
+      if (filled.length >= 6) return 'Your application already has six courses. Remove a course to add another.';
       for (const row of rows) {
-        if (row.dataset.mappingId === id && row.dataset.sourceId === String(selected?.InstitutionId)) {
+        if (!filled.includes(row)) {
           row.remove();
           count--;
         }
       }
-      if (count === 0) addCourse();
-      renumber();
-      $('transient-status').textContent = 'Course removed from your application.';
+      $('tr-institution').value = selected.Name;
+      const row = addCourse(mappingToApplication(mapping));
+      row.dataset.mappingId = String(mapping.EquivalencyId);
+      row.dataset.sourceId = String(selected.InstitutionId);
+      row.dataset.sourceName = selected.Name;
+      return '';
     };
-    $('add-course').onclick=()=>addCourse();addCourse();
-    $('use-courses').onclick=()=>{
-      if(receiver!==1006||!selected)return;
-      const existing=Array.from(root.querySelectorAll('.transient-course'));
-      const hasData=row=>['number','title','credits','utNumber','utTitle'].some(key=>row.querySelector('[data-field="'+key+'"]').value.trim());
-      const filled=existing.filter(hasData),institution=$('tr-institution').value.trim();
-      if(filled.length&&!institution){updateShopping('Enter the school for your existing application courses before adding more; your entries were kept.');return;}
-      if(institution&&institution.toLowerCase()!==selected.Name.toLowerCase()){updateShopping('Your application names another school. Update or clear its school field first; your entries were kept.');return;}
-      if(filled.some(row=>row.dataset.sourceId&&row.dataset.sourceId!==String(selected.InstitutionId))){updateShopping('Your application contains courses from another school. Remove those before adding these.');return;}
-      const chosen=records.filter(e=>transientBasket.has(String(e.EquivalencyId))&&!shoppingEligibility(e));
-      const fresh=chosen.filter(e=>!filled.some(row=>row.dataset.mappingId===String(e.EquivalencyId)&&row.dataset.sourceId===String(selected.InstitutionId)));
-      if(filled.length+fresh.length>6){updateShopping('Your application would exceed 6 rows. Remove courses or select fewer mappings.');return;}
-      if(!fresh.length){updateShopping('Those mappings are already in your application.');return;}
-      existing.filter(row=>!hasData(row)).forEach(row=>{row.remove();count--;});
-      $('tr-institution').value=selected.Name;
-      fresh.forEach(e=>{const row=addCourse(mappingToApplication(e));row.dataset.mappingId=String(e.EquivalencyId);row.dataset.sourceId=String(selected.InstitutionId);});
-      transientBasket.clear();updateShopping();render();
-      $('transient-status').textContent='Course added with its school, course details, and UTampa equivalent. Review the copied credits; if the source school did not supply them, enter them from its catalog.';
+    $('review-added-courses').onclick = () => {
+      hideCourseNotice();
+      tabs[1].click();
+      tabs[1].scrollIntoView({ block: 'start' });
+      tabs[1].focus({ preventScroll: true });
     };
-    $('use-source').onclick=()=>{if(selected){$('tr-institution').value=selected.Name;$('transient-status').textContent='School copied. Enter the courses you plan to take.';}else $('transient-status').textContent='Select a school in Transfer Explorer first, or type its name above.';};
-    function savePdf(bytes,name){const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=name;root.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
-    $('blank-transient').onclick=()=>savePdf(transientTemplate(),'UTampa-transient-blank.pdf');
+    $('dismiss-course-notice').onclick = hideCourseNotice;
     const canvas=$('student-signature');let drawing=false,ink=false,lastPoint=null;
     function point(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
-    canvas.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;lastPoint=point(e);};
+    canvas.onpointerdown=e=>{if(e.button!==0||preparingTransient)return;e.preventDefault();canvas.setPointerCapture(e.pointerId);drawing=true;lastPoint=point(e);};
     canvas.onpointermove=e=>{if(!drawing)return;const p=point(e),c=canvas.getContext('2d');c.strokeStyle='#172b45';c.lineWidth=3.5;c.lineCap='round';c.beginPath();c.moveTo(lastPoint.x,lastPoint.y);c.lineTo(p.x,p.y);c.stroke();lastPoint=p;ink=true;};
     canvas.onpointerup=canvas.onpointercancel=()=>{drawing=false;lastPoint=null;};
-    $('clear-signature').onclick=()=>{canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);ink=false;};
+    function clearSignature() {
+      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+      ink = drawing = false;
+      lastPoint = null;
+    }
+    $('clear-signature').onclick = clearSignature;
     $('signature-mode').onchange=()=>{$('draw-signature').hidden=$('signature-mode').value!=='draw';};
     function signaturePng(){
       const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;let x0=canvas.width,y0=canvas.height,x1=0,y1=0;
       for(let y=0;y<canvas.height;y++)for(let x=0;x<canvas.width;x++)if(pixels[(y*canvas.width+x)*4+3]){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}
       const trimmed=document.createElement('canvas');trimmed.width=x1-x0+5;trimmed.height=y1-y0+5;trimmed.getContext('2d').drawImage(canvas,x0,y0,x1-x0+1,y1-y0+1,2,2,x1-x0+1,y1-y0+1);return trimmed.toDataURL('image/png');
     }
-    let preparingTransient = false;
-
     form.onsubmit = async event => {
       event.preventDefault();
 
-      if (preparingTransient || !form.reportValidity()) {
+      if (preparingTransient || !count || !form.reportValidity()) {
         return;
       }
 
-      const downloadButton = $('download-transient');
-      const sendButton = $('send-transient');
       const status = $('transient-status');
-      const sendToTeacher = event.submitter === sendButton;
       const draw = $('signature-mode').value === 'draw' && ink;
 
       preparingTransient = true;
-      downloadButton.disabled = true;
-      sendButton.disabled = true;
-      status.textContent = 'Preparing your PDF…';
+      const draftControls = [...form.querySelectorAll('input, select, button')].filter(control => !control.disabled);
+      draftControls.forEach(control => { control.disabled = true; });
+      status.textContent = 'Preparing your request…';
 
       try {
-        const courses = Array.from(root.querySelectorAll('.transient-course')).map(row => {
+        const institution = $('tr-institution').value.trim();
+        const rows = Array.from(root.querySelectorAll('.transient-course'));
+        if (rows.some(row => row.dataset.sourceName && row.dataset.sourceName.toLowerCase() !== institution.toLowerCase())) {
+          throw new Error('The school on your form differs from the school for a matched course. Restore the school name or remove that course.');
+        }
+        const courses = rows.map(row => {
           const value = key => row.querySelector('[data-field="' + key + '"]').value.trim();
           return {
             number: value('number'),
             title: value('title'),
             credits: value('credits'),
-            approval: value('approval'),
+            approval: row.dataset.mappingId ? 'TABLE' : 'review',
             utNumber: value('utNumber'),
             utTitle: value('utTitle'),
             mappingId: row.dataset.mappingId || '',
@@ -405,7 +529,7 @@ procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/<
         const data = {
           name: $('tr-name').value.trim(),
           id: $('tr-id').value.trim(),
-          institution: $('tr-institution').value.trim(),
+          institution,
           term: $('tr-term').value,
           year: $('tr-year').value,
           last: $('tr-last').value,
@@ -413,93 +537,62 @@ procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/<
           signature: draw ? signaturePng() : null,
           date: draw ? new Date().toLocaleDateString('en-US') : ''
         };
-        const bytes = await buildTransientPdf(data);
-        const filename = 'UTampa-transient-credit-request.pdf';
-
-        if (!sendToTeacher) {
-          savePdf(bytes, filename);
-          status.textContent = 'PDF downloaded. Review both pages' +
-            (draw ? '' : ', add your handwritten signature and date') +
-            ', then obtain your faculty advisor’s signature. Send the form to registrar@ut.edu for review. Attach course descriptions for courses needing department review.';
-          return;
-        }
-
+        const reviewOrigin = window.phantomDepartmentOrigin;
+        if (!reviewOrigin) throw new Error('Department review is available on the local Phantom site.');
         const application = new FormData();
-        application.set('courses', JSON.stringify(courses));
-        const courseRows = Array.from(root.querySelectorAll('.transient-course'));
-        for (let index = 0; index < courses.length; index++) {
-          const course = courses[index];
-          const file = courseRows[index].querySelector('[data-field="syllabus"]').files[0];
-          if (!course.utNumber) {
-            throw new Error('Course ' + (index + 1) + ': enter the corresponding UTampa course number.');
+        const chair = root.querySelector('.transient-course [data-field="department"]');
+        application.set('department', chair?.value || 'math');
+        rows.forEach((row, index) => {
+          const file = row.querySelector('[data-field="syllabus"]')?.files[0];
+          if (!file) return;
+          if (!/\.(pdf|docx|txt)$/i.test(file.name) || !file.size || file.size > 10 * 1024 * 1024) {
+            throw new Error('Course ' + (index + 1) + ': choose a nonempty PDF, DOCX, or TXT syllabus up to 10 MB.');
           }
-          if (!file && !(course.approval === 'TABLE' && course.mappingId && course.sourceId)) {
-            throw new Error('Course ' + (index + 1) + ': attach a syllabus or add a verified match from Transfer Explorer.');
-          }
-          if (file) {
-            if (!/\.(pdf|docx|txt)$/i.test(file.name) || file.size === 0 || file.size > 10 * 1024 * 1024) {
-              throw new Error('Choose a nonempty PDF, DOCX, or TXT syllabus no larger than 10 MB.');
-            }
-            application.set('syllabus_' + index, file);
-          }
-        }
+          application.set('syllabus_' + index, file);
+        });
+        const fields = [data.name, data.id, data.institution, data.term, data.year, data.last, courses, data.signature];
+        const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(fields)));
+        const submissionKey = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+        application.set('submission_key', submissionKey);
         application.set('student_name', data.name);
         application.set('student_id', data.id);
         application.set('school', data.institution);
-        application.set('targetCourse', courses.map(course => {
-          if (course.approval === 'TABLE' && course.utNumber) {
-            return course.number + ' → ' + course.utNumber;
-          }
+        application.set('targetCourse', courses.map(course => course.number + ' → ' + course.utNumber).join(', '));
+        application.set('courses', JSON.stringify(courses));
+        const bytes = await buildTransientPdf(data);
+        application.set('transient_form', new Blob([bytes], { type: 'application/pdf' }), 'UTampa-transient-credit-request.pdf');
 
-          return course.number;
-        }).join(', '));
-        // Use the completed fields so a new PDF timestamp or a redrawn signature
-        // does not turn an unchanged application into a new request.
-        const formFields = [data.name, data.id, data.institution, data.term, data.year, data.last, courses];
-        const hash = await crypto.subtle.digest(
-          'SHA-256', new TextEncoder().encode(JSON.stringify(formFields))
-        );
-        const submissionKey = Array.from(new Uint8Array(hash), byte =>
-          byte.toString(16).padStart(2, '0')
-        ).join('');
-        application.set('submission_key', submissionKey);
-        application.set('transient_form', new Blob([bytes], { type: 'application/pdf' }), filename);
-
-        status.textContent = 'Sending your transient form…';
-
+        status.textContent = 'Sending your request to the department…';
         let response;
-
         try {
-          response = await fetch('http://' + (location.hostname === 'localhost' ? 'localhost' : '127.0.0.1') + ':5000/applications', {
+          response = await fetch(reviewOrigin + '/applications', {
             method: 'POST',
             credentials: 'include',
             body: application
           });
         } catch {
-          throw new Error('Could not reach the teacher inbox. Check that Flask is running on port 5000.');
+          throw new Error('Could not reach the department review service. Your entries are still here.');
         }
-
         const result = await response.json();
-
-        if (!response.ok) {
-          throw new Error(result.error || 'The teacher server could not save your form.');
-        }
-
-        if (result.duplicate) {
-          status.textContent = 'Application was already sent.';
-        } else {
-          status.textContent = 'Application was sent.';
-        }
-        const inboxLink = document.createElement('a');
-        inboxLink.href = 'http://' + (location.hostname === 'localhost' ? 'localhost' : '127.0.0.1') + ':5000/student-dashboard';
-        inboxLink.textContent = ' View your request in Inbox';
-        status.append(inboxLink);
+        if (!response.ok) throw new Error(result.error || 'The department could not receive your request.');
+        form.reset();
+        clearSignature();
+        $('draw-signature').hidden = false;
+        $('transient-courses').replaceChildren();
+        count = 0;
+        hideCourseNotice();
+        render();
+        status.textContent = result.duplicate ? 'This request is already with the department. ' : 'Request sent to the department. ';
+        const updates = document.createElement('a');
+        updates.href = '/student-dashboard.html#credit-updates';
+        updates.textContent = 'Check for updates';
+        status.append(updates);
       } catch (error) {
         status.textContent = error.message || 'Could not prepare your form. Your entries are still here.';
       } finally {
         preparingTransient = false;
-        downloadButton.disabled = false;
-        sendButton.disabled = false;
+        draftControls.forEach(control => { control.disabled = false; });
+        renumber();
       }
     };
   }

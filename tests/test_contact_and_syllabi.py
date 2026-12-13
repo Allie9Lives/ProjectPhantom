@@ -34,16 +34,25 @@ class Form(HTMLParser):
 class MessagingTest(unittest.TestCase):
     def test_end_to_end_and_access(self):
         student=app.test_client();other_student=app.test_client();teacher=staff()
-        form=student.get('/contact',base_url=BASE)
-        self.assertEqual(form.status_code,200)
-        data=Form(form.get_data(as_text=True)).values
-        data.update(student_name='Student',student_email='student@example.edu',teacher='leslie-b-jones',subject='Course question',note='<script>alert(1)</script> Can you review my course?')
+        headers = {'Origin': 'http://127.0.0.1:3000', 'Accept': 'application/json'}
+        form = student.get('/contact', base_url=BASE, headers=headers)
+        self.assertEqual(form.status_code, 200)
+        self.assertEqual(form.headers['Access-Control-Allow-Origin'], headers['Origin'])
+        self.assertEqual(form.headers['Access-Control-Allow-Credentials'], 'true')
+        data = {key: form.json[key] for key in ('csrf', 'nonce')}
+        data.update(teacher='leslie-b-jones',subject='Course question',note='<script>alert(1)</script> Can you review my course?')
         invalid=student.post('/contact',base_url=BASE,data={**data,'csrf':'bad'})
         self.assertEqual(invalid.status_code,403)
         self.assertEqual(student.post('/contact',base_url=BASE,data={**data,'teacher':'missing'}).status_code,400)
-        self.assertEqual(student.post('/contact',base_url=BASE,data=data).status_code,303)
-        self.assertEqual(student.post('/contact',base_url=BASE,data=data).status_code,303)
-        sent=student.get('/api/student-notes',base_url=BASE).json['sent'];self.assertEqual(len(sent),1)
+        denied = student.post('/contact', base_url=BASE, data=data, headers={**headers, 'Origin': 'http://evil.example'})
+        self.assertEqual(denied.status_code, 403)
+        self.assertNotIn('Access-Control-Allow-Origin', denied.headers)
+        self.assertTrue(student.post('/contact', base_url=BASE, data=data, headers=headers).json['sent'])
+        self.assertTrue(student.post('/contact', base_url=BASE, data=data, headers=headers).json['sent'])
+        notes_response = student.get('/api/student-notes', base_url=BASE, headers=headers)
+        self.assertEqual(notes_response.headers['Access-Control-Allow-Origin'], headers['Origin'])
+        sent = notes_response.json['sent']
+        self.assertEqual(len(sent), 1)
         self.assertEqual(other_student.get('/api/student-notes',base_url=BASE).json['sent'],[])
         ident=sent[0]['id']
         self.assertEqual(teacher.get('/messages',base_url=BASE).status_code,200)
@@ -57,14 +66,61 @@ class MessagingTest(unittest.TestCase):
         notes=student.get('/api/student-notes',base_url=BASE).json
         self.assertTrue(notes['sent'][0]['read_at']);self.assertEqual(len(notes['received']),1)
         self.assertEqual(other_student.get('/api/student-notes',base_url=BASE).json['received'],[])
-        thread=student.get('/contact/'+str(ident),base_url=BASE)
-        followup=Form(thread.get_data(as_text=True)).values;followup['reply']='Here is my follow-up.'
-        self.assertEqual(student.post('/contact/'+str(ident),base_url=BASE,data=followup).status_code,303)
-        self.assertEqual(other_student.get('/contact/'+str(ident),base_url=BASE).status_code,404)
-        self.assertIn('Here is my follow-up.',teacher.get('/messages/'+str(ident),base_url=BASE).get_data(as_text=True))
+        path = '/contact/' + str(ident)
+        legacy_thread = student.get(path, base_url=BASE).get_data(as_text=True)
+        self.assertIn('href="http://127.0.0.1:3000/student-dashboard.html"', legacy_thread)
+        self.assertNotIn('href="/student-dashboard"', legacy_thread)
+        thread = student.get(path, base_url=BASE, headers=headers)
+        self.assertEqual(thread.status_code, 200)
+        self.assertEqual(thread.headers['Access-Control-Allow-Origin'], headers['Origin'])
+        self.assertEqual([message['sender'] for message in thread.json['messages']], ['student', 'teacher'])
+        self.assertEqual(other_student.get(path, base_url=BASE, headers=headers).status_code, 404)
+        followup = dict(csrf=thread.json['csrf'], nonce=thread.json['nonce'], reply='Here is my follow-up.')
+        self.assertEqual(student.post(path, base_url=BASE, data=followup,
+                                      headers={**headers, 'Origin': 'http://evil.example'}).status_code, 403)
+        reply = student.post(path, base_url=BASE, data=followup, headers=headers)
+        self.assertTrue(reply.json['sent'])
+        self.assertEqual(reply.json['messages'][-1]['body'], followup['reply'])
+        self.assertIn(followup['reply'], teacher.get('/messages/'+str(ident),base_url=BASE).get_data(as_text=True))
         # Another process can read the committed message from the on-disk store.
         import sqlite3
         with sqlite3.connect(app.config['MESSAGE_DB']) as c:self.assertEqual(c.execute('SELECT count(*) FROM replies').fetchone()[0],2)
+    def test_teacher_trash_preserves_student_conversation(self):
+        student = app.test_client()
+        teacher = staff()
+        subject = 'Conversation to clean up'
+        form = student.get('/contact', base_url=BASE, headers={'Accept': 'application/json'}).json
+        data = dict(csrf=form['csrf'], nonce=form['nonce'], student_name='Student',
+                    student_email='student@example.edu', teacher='leslie-b-jones',
+                    subject=subject, note='Can I transfer this course?')
+        self.assertEqual(student.post('/contact', base_url=BASE, data=data).status_code, 303)
+        note_id = student.get('/api/student-notes', base_url=BASE).json['sent'][0]['id']
+        inbox = teacher.get('/messages', base_url=BASE).get_data(as_text=True)
+        csrf = Form(inbox).values['csrf']
+        path = f'/messages/{note_id}/trash'
+        move = dict(csrf=csrf, folder='received', action='move')
+        self.assertEqual(student.post(path, base_url=BASE, data=move).status_code, 403)
+        self.assertEqual(teacher.post(path, base_url=BASE, data={**move, 'csrf': 'bad'}).status_code, 403)
+        self.assertEqual(teacher.post(path, base_url=BASE, data=move).status_code, 303)
+        self.assertNotIn(subject, teacher.get('/messages', base_url=BASE).get_data(as_text=True))
+        self.assertNotIn(subject, teacher.get('/', base_url=BASE).get_data(as_text=True))
+        self.assertIn(subject, teacher.get('/messages?folder=trash', base_url=BASE).get_data(as_text=True))
+        student_path = f'/contact/{note_id}'
+        thread = student.get(student_path, base_url=BASE)
+        self.assertIn(subject, thread.get_data(as_text=True))
+        restore = dict(csrf=csrf, folder='trash', action='restore')
+        self.assertEqual(teacher.post(path, base_url=BASE, data=restore).status_code, 303)
+        self.assertIn(subject, teacher.get('/messages', base_url=BASE).get_data(as_text=True))
+        self.assertEqual(teacher.post(path, base_url=BASE, data=move).status_code, 303)
+        reply = Form(thread.get_data(as_text=True)).values
+        reply['reply'] = 'I found the syllabus.'
+        response = student.post(student_path, base_url=BASE, data=reply)
+        self.assertEqual(response.status_code, 303)
+        inbox = teacher.get('/messages', base_url=BASE).get_data(as_text=True)
+        self.assertIn('I found the syllabus.', inbox)
+        self.assertNotIn('Can I transfer this course?', inbox)
+        self.assertNotIn(subject, teacher.get('/messages?folder=trash', base_url=BASE).get_data(as_text=True))
+
     def test_teacher_dropdown(self):
         client = app.test_client()
         response = client.get('/contact', base_url=BASE, headers={'Accept': 'application/json'})
@@ -100,7 +156,10 @@ class SubmissionTest(unittest.TestCase):
         if not hasattr(self, 'client'): self.client = app.test_client()
         return self.client.post('/applications',base_url=BASE,headers={'Origin':'http://127.0.0.1:3000'},data=data)
     def test_upload_and_retry(self):
-        result=self.submit(self.data());self.assertEqual(result.status_code,201,result.json)
+        unavailable = self.submit({**self.data(), 'department': 'biology'})
+        self.assertEqual(unavailable.status_code, 400)
+        self.assertIn('Math Department', unavailable.json['error'])
+        result=self.submit({**self.data(), 'department': 'math'});self.assertEqual(result.status_code,201,result.json)
         ident=result.json['application_id']
         page=staff().get('/applications/'+str(ident),base_url=BASE)
         self.assertIn('Syllabus match',page.get_data(as_text=True))
@@ -162,8 +221,22 @@ class TeacherUpdatesTest(unittest.TestCase):
         self.assertEqual(response.headers['X-Content-Type-Options'],'nosniff')
         self.assertIn('attachment',client.get(path,base_url=BASE).headers['Content-Disposition'])
         page=client.get('/applications/'+str(ident),base_url=BASE).get_data(as_text=True)
-        self.assertIn('Uploaded Course Syllabi',page)
-        self.assertIn('preview=1',page)
+        self.assertIn('Student-uploaded syllabus', page)
+        self.assertIn('/reference-syllabi/MAT-260', page)
+        self.assertLess(page.index('id="syllabi"'), page.index('id="submittedPdfTitle"'))
+        reference = staff().get('/reference-syllabi/MAT-260', base_url=BASE)
+        self.assertEqual(reference.status_code, 200)
+        self.assertEqual(reference.mimetype, 'application/pdf')
+        reference.close()
+        self.assertEqual(app.test_client().get('/reference-syllabi/MAT-260', base_url=BASE).status_code, 302)
+        origin = 'http://127.0.0.1:3000'
+        catalog = app.test_client().get('/api/student-reference-courses', base_url=BASE,
+                                       headers={'Origin': origin})
+        self.assertEqual(catalog.status_code, 200)
+        self.assertEqual(catalog.headers['Access-Control-Allow-Origin'], origin)
+        self.assertEqual(catalog.json['courses'], ['MAT 155', 'MAT 160', 'MAT 170', 'MAT 201',
+                                                  'MAT 225', 'MAT 260', 'MAT 261'])
+        self.assertIn('preview=pdf', page)
         self.assertIn('Historically approved',page)
 
     def test_pdf_and_docx_previews(self):
@@ -189,6 +262,12 @@ class TeacherUpdatesTest(unittest.TestCase):
                 self.assertTrue(preview.headers['Content-Disposition'].startswith('inline'))
             else:
                 self.assertIn(b'Course syllabus: integration',preview.data)
+                from pypdf import PdfReader
+                pdf_preview = staff().get(path.replace('preview=1', 'preview=pdf'), base_url=BASE)
+                self.assertEqual(pdf_preview.status_code, 200)
+                self.assertEqual(pdf_preview.mimetype, 'application/pdf')
+                preview_text = PdfReader(io.BytesIO(pdf_preview.data)).pages[0].extract_text()
+                self.assertIn('Course syllabus: integration and limits', preview_text)
 
     def test_teacher_starts_conversation(self):
         student=app.test_client();teacher=staff();other=app.test_client()
@@ -257,12 +336,20 @@ class RequestStatusTest(unittest.TestCase):
         self.assertEqual(submitted.status_code,201,submitted.json)
         self.assertEqual(submitted.headers['Access-Control-Allow-Credentials'],'true')
         ident=submitted.json['application_id']
-        self.assertEqual(student.get('/api/student-applications',base_url=BASE).status_code,401)
-        self.assertEqual(student_auth(student,'status.test@spartans.ut.edu').status_code,200)
-        requests=student.get('/api/student-applications',base_url=BASE).json['applications']
-        self.assertEqual(requests[0]['status'],'pending')
-        self.assertEqual(student_auth(other,'other.test@spartans.ut.edu').status_code,200)
-        self.assertEqual(other.get('/api/student-applications',base_url=BASE).json['applications'],[])
+        headers = {'Origin': 'http://127.0.0.1:3000'}
+        pending = student.get('/api/student-applications', base_url=BASE, headers=headers)
+        self.assertEqual(pending.status_code, 200)
+        self.assertEqual(pending.headers['Access-Control-Allow-Origin'], headers['Origin'])
+        self.assertEqual(pending.json['applications'][0]['status'], 'pending')
+        queue = teacher.get('/', base_url=BASE).get_data(as_text=True)
+        self.assertIn(f'/applications/{ident}"', queue)
+        self.assertNotIn('John Doe', queue)
+        self.assertIsNone(student.get('/api/student-account', base_url=BASE).json['email'])
+        unrelated = other.get('/api/student-applications', base_url=BASE, headers=headers)
+        self.assertEqual(unrelated.json['applications'], [])
+        self.assertNotIn('Set-Cookie', unrelated.headers)
+        other.get('/api/student-notes', base_url=BASE, headers=headers)  # An independent browser session.
+        self.assertEqual(other.get('/api/student-applications', base_url=BASE).json['applications'], [])
         path=f'/student-applications/{ident}/download'
         self.assertEqual(student.get(path,base_url=BASE).status_code,409)
         self.assertEqual(other.get(path,base_url=BASE).status_code,404)
@@ -275,6 +362,8 @@ class RequestStatusTest(unittest.TestCase):
         self.assertEqual(approved.status_code,302,approved.get_data(as_text=True)[:500])
         requests=student.get('/api/student-applications',base_url=BASE).json['applications']
         self.assertEqual(requests[0]['status'],'accepted');self.assertTrue(requests[0]['download_ready'])
+        approved_revision = requests[0]['reviewed_at']
+        self.assertTrue(approved_revision)
         response=student.get(path,base_url=BASE);self.assertEqual(response.status_code,200)
         reader=PdfReader(io.BytesIO(response.data));original=PdfReader(io.BytesIO(pdf))
         fields_after=reader.get_fields()
@@ -287,15 +376,33 @@ class RequestStatusTest(unittest.TestCase):
                 self.assertEqual(field.get('/V'),fields_after[name].get('/V'))
         self.assertTrue(reader.pages[0]['/Resources'].get('/XObject'))
         self.assertIn('attachment',response.headers['Content-Disposition'])
+        preview_path = path + '?preview=1'
+        preview = student.get(preview_path, base_url=BASE)
+        self.assertEqual(preview.status_code, 200)
+        self.assertIn('inline', preview.headers['Content-Disposition'])
+        self.assertEqual(preview.data, response.data)
+        self.assertEqual(other.get(preview_path, base_url=BASE).status_code, 404)
         self.assertEqual(other.get(path,base_url=BASE).status_code,404)
         if os.environ.get('PHANTOM_PDF_TEST_OUTPUT'):
             Path(os.environ['PHANTOM_PDF_TEST_OUTPUT']).write_bytes(response.data)
         dashboard=teacher.get('/',base_url=BASE).get_data(as_text=True)
         self.assertIn('Pending <span>',dashboard)
         self.assertNotIn('/applications/'+str(ident)+'"',dashboard)
+        self.assertIn('Application Inbox', dashboard)
+        self.assertIn('Open messages', dashboard)
+        self.assertIn('Reviewed Applications', dashboard)
+        self.assertIn('href="/messages"', dashboard)
+        self.assertNotIn('Contact Student', dashboard)
+        reviewed = teacher.get('/?folder=reviewed', base_url=BASE).get_data(as_text=True)
+        self.assertIn(f'/applications/{ident}"', reviewed)
         declined=teacher.post('/applications/'+str(ident),base_url=BASE,data={**fields,'decision':'declined','comments':'Recheck course details.'})
         self.assertEqual(declined.status_code,302)
         self.assertEqual(student.get(path,base_url=BASE).status_code,409)
+        decision = student.get('/api/student-applications', base_url=BASE, headers=headers).json['applications'][0]
+        self.assertEqual(decision['status'], 'declined')
+        self.assertEqual(decision['comments'], 'Recheck course details.')
+        self.assertFalse(decision['download_ready'])
+        self.assertNotEqual(decision['reviewed_at'], approved_revision)
 
     def test_empty_signature_rejected(self):
         from approved_forms import signature_image
@@ -313,8 +420,8 @@ class StudentAccountTest(unittest.TestCase):
         for bad in ('someone@gmail.com','x@spartans.ut.edu.evil.com','x@ut.edu'):
             response,code=request_code(browser,bad)
             self.assertEqual(response.status_code,400,bad);self.assertIsNone(code)
-        self.assertEqual(browser.get('/api/student-applications',base_url=BASE).status_code,401)
-        self.assertEqual(browser.get('/student-applications/1/download',base_url=BASE).status_code,401)
+        self.assertEqual(browser.get('/api/student-applications',base_url=BASE).json['applications'],[])
+        self.assertEqual(browser.get('/student-applications/1/download',base_url=BASE).status_code,404)
         self.assertEqual(browser.post('/student/code',base_url=BASE,data={'csrf':'bad','email':'a@spartans.ut.edu'}).status_code,403)
         response,code=request_code(browser,'Claim.Test@Spartans.UT.edu')
         self.assertEqual(response.status_code,200);self.assertRegex(code,r'^\d{6}$')
@@ -326,11 +433,13 @@ class StudentAccountTest(unittest.TestCase):
         self.assertEqual(browser.get('/api/student-applications',base_url=BASE).json['applications'],[])
         csrf=browser.get('/api/student-account',base_url=BASE).json['csrf']
         self.assertEqual(browser.post('/student/logout',base_url=BASE,data={'csrf':csrf}).status_code,200)
-        self.assertEqual(browser.get('/api/student-applications',base_url=BASE).status_code,401)
+        self.assertEqual(browser.get('/api/student-applications',base_url=BASE).json['applications'],[])
         # An anonymous submission on a new browser moves to the account at sign-in.
         laptop=app.test_client()
         sent=laptop.post('/applications',base_url=BASE,headers={'Origin':'http://127.0.0.1:3000'},data=SubmissionTest().data())
         self.assertEqual(sent.status_code,201,sent.json)
+        self.assertEqual([item['id'] for item in laptop.get('/api/student-applications', base_url=BASE).json['applications']],
+                         [sent.json['application_id']])
         self.assertEqual(student_auth(laptop,'claim.test@spartans.ut.edu').status_code,200)
         ids=[a['id'] for a in laptop.get('/api/student-applications',base_url=BASE).json['applications']]
         self.assertEqual(ids,[sent.json['application_id']])

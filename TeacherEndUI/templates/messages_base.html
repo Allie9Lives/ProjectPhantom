@@ -9,16 +9,16 @@
 </head>
 <body>
 <header>
-{% if staff %}
+{% if staff and request.endpoint not in ('messages.contact', 'messages.student_thread') %}
 <a href="/">Phantom Transfer</a>
 <nav>
 <a href="/">Teacher dashboard</a>
 <a href="/messages">Inbox</a>
 </nav>
 {% else %}
-<a href="/student-dashboard">Phantom Transfer</a>
+<a href="{{ student_dashboard_url }}">Phantom Transfer</a>
 <nav>
-<a href="/student-dashboard">Student dashboard</a>
+<a href="{{ student_dashboard_url }}">Student dashboard</a>
 </nav>
 {% endif %}
 </header>

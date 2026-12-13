@@ -15,16 +15,31 @@
   const params = new URLSearchParams(location.search);
   if (params.get('folder') === 'sent') document.getElementById('sentBtn').click();
   let busy = false;
-  function render(folder, notes) {
+  function render(folder, notes, declines = []) {
     const panel = document.getElementById(folder + 'Messages');
     panel.classList.add('message-list');
     panel.replaceChildren();
-    if (!notes.length) {
+    if (!notes.length && !declines.length) {
       const empty = document.createElement('div');
       empty.className = 'empty';
       const title = document.createElement('h3');
       title.textContent = folder === 'sent' ? 'No sent messages yet' : 'No received messages yet';
       empty.append(title); panel.append(empty); return;
+    }
+    for (const application of declines) {
+      const article = document.createElement('article');
+      article.className = 'student-note';
+      const title = document.createElement('h3');
+      title.textContent = 'Transfer request declined';
+      const details = document.createElement('p');
+      details.textContent = application.transfer_institution + ' · ' + application.equivalent_course;
+      article.append(title, details);
+      if (application.comments) {
+        const comments = document.createElement('p');
+        comments.textContent = 'Teacher’s notes: ' + application.comments;
+        article.append(comments);
+      }
+      panel.append(article);
     }
     for (const note of notes) {
       const article = document.createElement('article'); article.className = 'student-note';
@@ -36,7 +51,8 @@
       if (folder === 'sent') { const state = document.createElement('small'); state.textContent = note.read_at ? 'Opened by teacher' : 'Sent to teacher inbox'; article.append(state); }
       const link = document.createElement('a');
       link.href = '/contact/' + (note.note_id || note.id);
-      link.textContent = 'Open conversation / Reply';
+      link.className = 'conversation-link';
+      link.textContent = 'Open conversation';
       article.append(link);
       panel.append(article);
     }
@@ -76,22 +92,23 @@
       }
       if (application.status === 'accepted' && application.download_ready) {
         const instructions = document.createElement('p');
-        instructions.textContent = 'Download the PDF with your teacher’s signature. Review your details, add your student signature if it is still blank, and send the form to the Office of the Registrar at registrar@ut.edu. The Registrar completes the final approval section.';
+        instructions.textContent = 'Preview the signed form, then download it and add your signature if it is missing. Attach the signed PDF to your email to the Registrar.';
         const actions = document.createElement('div');
         actions.className = 'request-actions';
         const download = document.createElement('a');
         download.href = '/student-applications/' + application.id + '/download';
         download.textContent = 'Download PDF';
-        const send = document.createElement('button');
-        send.type = 'button';
-        send.textContent = 'Send';
-        const delivery = document.createElement('p');
-        delivery.setAttribute('role', 'status');
-        send.onclick = () => {
-          delivery.textContent = 'Email sending is not connected yet. Download the PDF and email it to registrar@ut.edu yourself for now. Nothing was sent.';
-        };
-        actions.append(download, send);
-        item.append(instructions, actions, delivery);
+        const preview = document.createElement('a');
+        preview.href = download.href + '?preview=1';
+        preview.target = '_blank';
+        preview.rel = 'noopener';
+        preview.textContent = 'Preview PDF';
+        preview.setAttribute('aria-label', 'Preview PDF in a new tab');
+        const email = document.createElement('a');
+        email.href = 'mailto:registrar@ut.edu?subject=Transient%20credit%20request';
+        email.textContent = 'Email Registrar';
+        actions.append(preview, download, email);
+        item.append(instructions, actions);
       } else {
         const next = document.createElement('p');
         next.textContent = application.status === 'accepted'
@@ -179,9 +196,11 @@
       const me = await accountResponse.json();
       csrf = me.csrf;
       renderAccount(me.email);
+      const applications = applicationsResponse.ok ? (await applicationsResponse.json()).applications : [];
       if (applicationsResponse.status === 401) renderSignIn();
-      else renderRequests((await applicationsResponse.json()).applications);
-      render('sent', data.sent); render('received', data.received);
+      else renderRequests(applications);
+      render('sent', data.sent);
+      render('received', data.received, applications.filter(application => application.status === 'declined'));
       status.textContent = params.get('sent') ? 'Your note was sent to the teacher’s inbox.' : 'Requests and messages refresh automatically while this page is open.';
     } catch { status.textContent = 'Could not load messages. Check that the teacher app is running and refresh.'; }
     finally { busy = false; }

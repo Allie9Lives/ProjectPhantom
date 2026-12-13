@@ -13,17 +13,27 @@
                 <div><strong>Syllabus match</strong><p>{{ course.result.competencies_met }} of {{ course.result.total_competencies }} competencies</p></div>
             </div>
             {% endif %}
-            {% if course.filename %}
-            <div class="file-actions">
-                <span>{{ course.filename }}</span>
-                <a href="{{ url_for('course_syllabus', application_id=application_id, course_id=course.id) }}">Download syllabus</a>
-                <a href="{{ url_for('course_syllabus', application_id=application_id, course_id=course.id, preview=1) }}" target="_blank" rel="noopener">Open preview ↗</a>
+            <div class="syllabus-container">
+                <div class="syllabus-box card syllabus-comparison-panel">
+                    <h3>UTampa syllabus</h3>
+                    {% with codes = course.reference_codes %}
+                    {% include "reference_syllabi.html" %}
+                    {% endwith %}
+                </div>
+                <div class="syllabus-box card syllabus-comparison-panel">
+                    <h3>Student-uploaded syllabus</h3>
+                    {% if course.filename %}
+                    {% set preview = url_for('course_syllabus', application_id=application_id, course_id=course.id, preview='pdf') %}
+                    <div class="file-actions">
+                        <a href="{{ preview }}" target="_blank" rel="noopener">Open PDF preview ↗</a>
+                        <a href="{{ url_for('course_syllabus', application_id=application_id, course_id=course.id) }}">Download original</a>
+                    </div>
+                    <iframe loading="lazy" class="uploaded-syllabus" title="Uploaded syllabus for {{ course.course_number }}" src="{{ preview }}"></iframe>
+                    {% else %}
+                    <p class="file-note">No syllabus attached.</p>
+                    {% endif %}
+                </div>
             </div>
-            {% if course.filename.lower().endswith('.docx') %}<p class="file-note">Text preview. Download the Word file to see its original formatting.</p>{% endif %}
-            <iframe class="uploaded-syllabus" title="Uploaded syllabus for {{ course.course_number }}" src="{{ url_for('course_syllabus', application_id=application_id, course_id=course.id, preview=1) }}"></iframe>
-            {% else %}
-            <p class="file-note">No syllabus attached. A syllabus is optional for historically approved courses.</p>
-            {% endif %}
             {% if not course.historically_approved and not course.result.manual_review %}
             <details class="match-details">
                 <summary>View comparison details</summary>

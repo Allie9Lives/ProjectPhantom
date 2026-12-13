@@ -1,0 +1,7 @@
+{% for code in codes %}
+{% set reference = url_for('reference_syllabus', code=code) %}
+<div class="file-actions"><a href="{{ reference }}" target="_blank" rel="noopener">Open {{ code|replace('-', ' ') }} reference PDF ↗</a></div>
+<iframe loading="lazy" class="uploaded-syllabus" title="UTampa {{ code|replace('-', ' ') }} reference" src="{{ reference }}"></iframe>
+{% else %}
+<p class="file-note">No UTampa comparison PDF is available for this course.</p>
+{% endfor %}

@@ -172,9 +172,15 @@ class Handler(BaseHTTPRequestHandler):
                 data,kind=retrieve('https://www.google.com/s2/favicons?'+urlencode({'domain_url':'https://'+domain,'sz':64}),True)
             elif u.path in ('/vendor/pdf.min.mjs','/vendor/pdf.worker.min.mjs'):
                 data=(ROOT/u.path.lstrip('/')).read_bytes();kind='text/javascript; charset=utf-8'
-            elif u.path in ('/phantom-theme.css','/campus.jpg'):
-                data=(ROOT/u.path[1:]).read_bytes();kind='text/css; charset=utf-8' if u.path.endswith('.css') else 'image/jpeg'
-            elif u.path in ('/','/index.html','/explorer.html','/staff-login.html','/staff-login.js','/syllabus-review.html','/support.html','/team-navigation.js','/app.js','/review-ui.js','/a11y-widget.js'):
+            elif u.path in ('/phantom-theme.css', '/campus.jpg', '/dashboard-campus.png'):
+                kind = {
+                    '/phantom-theme.css': 'text/css; charset=utf-8',
+                    '/campus.jpg': 'image/jpeg',
+                    '/dashboard-campus.png': 'image/png',
+                }[u.path]
+                data = (ROOT / u.path[1:]).read_bytes()
+            elif u.path in ('/','/index.html','/explorer.html','/staff-login.html','/staff-login.js','/syllabus-review.html','/support.html','/team-navigation.js','/app.js','/review-ui.js','/a11y-widget.js',
+                            '/student-dashboard.html', '/student-dashboard.js'):
                 filename=u.path[1:] if u.path!='/' else 'index.html'
                 data=(ROOT/filename).read_bytes();kind='text/javascript; charset=utf-8' if filename.endswith('.js') else 'text/html; charset=utf-8'
             elif u.path=='/health':data=b'{"status":"ok","mode":"live"}';kind='application/json'
@@ -191,7 +197,7 @@ if __name__=='__main__':
     print(f'ProjectPhantom is running at http://127.0.0.1:{port}',flush=True)
     if os.environ.get('PHANTOM_OPEN_BROWSER')=='1':
         import webbrowser
-        webbrowser.open(f'http://127.0.0.1:{port}')
+        webbrowser.open(f'http://127.0.0.1:{port}/')
     try:server.serve_forever()
     except KeyboardInterrupt:pass
     finally:server.server_close()

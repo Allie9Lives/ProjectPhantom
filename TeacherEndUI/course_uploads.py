@@ -1,7 +1,10 @@
 """Syllabus attachments for the existing transient application form."""
 import hashlib
 import json
+import re
 import sys
+from io import BytesIO
+from xml.sax.saxutils import escape
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -14,6 +17,49 @@ from course_matching import evaluate_transfer_credit, utampa_course_catalog
 from syllabus_server import extract_text
 
 MAX_FILE = 10 * 1024 * 1024
+REFERENCE_DIR = Path(__file__).resolve().parent / 'reference_syllabi'
+
+
+def reference_pdf(code):
+    if not re.fullmatch(r'MAT-\d{3}', code):
+        return None
+    path = REFERENCE_DIR / (code + '.pdf')
+    return path if path.is_file() else None
+
+
+def list_reference_courses():
+    return [
+        item.stem.replace('-', ' ')
+        for item in sorted(REFERENCE_DIR.glob('MAT-*.pdf'))
+        if reference_pdf(item.stem)
+    ]
+
+
+def reference_codes(target):
+    codes = []
+    for entry in target.split('+'):
+        match = re.fullmatch(r'MAT[\s-]*(\d{3})', entry.strip(), re.IGNORECASE)
+        if match:
+            codes.append(f'MAT-{match.group(1)}')
+    return list(dict.fromkeys(code for code in codes if reference_pdf(code)))
+
+
+def make_preview_pdf(text, filename):
+    from reportlab.lib.pagesizes import letter
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.platypus import Paragraph, SimpleDocTemplate
+
+    output = BytesIO()
+    styles = getSampleStyleSheet()
+    body = styles['BodyText']
+    body.spaceAfter = 7
+    parts = [Paragraph('Student-uploaded syllabus', styles['Heading1']),
+             Paragraph(escape(filename), body)]
+    parts.extend(Paragraph(escape(line.strip()), body) for line in text.splitlines() if line.strip())
+    SimpleDocTemplate(output, pagesize=letter, title='Student syllabus preview').build(parts)
+    output.seek(0)
+    return output
+
 
 
 def create_tables(connection):
@@ -162,4 +208,5 @@ def read_courses(connection, application_id):
         SELECT id, course_number, target_course, historically_approved, result, filename
         FROM application_courses WHERE application_id = ? ORDER BY id
     ''', (application_id,)).fetchall()
-    return [{**dict(row), 'result': json.loads(row['result'])} for row in rows]
+    return [{**dict(row), 'result': json.loads(row['result']),
+             'reference_codes': reference_codes(row['target_course'])} for row in rows]

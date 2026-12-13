@@ -1,4 +1,7 @@
 (() => {
+  // A hosted site sends staff to the hosted department app, which keeps its own staff accounts.
+  const staffOrigin = String(window.PHANTOM_STAFF_ORIGIN || '').trim().replace(/\/+$/, '');
+  if (staffOrigin) { location.replace(staffOrigin + '/staff/login'); return; }
   const $ = id => document.getElementById(id);
   let user;
   async function request(path, data) {

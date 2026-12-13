@@ -1,9 +1,17 @@
 import hashlib
 import json
+import os
 import re
 import sqlite3
 from datetime import date, datetime, timezone
 from pathlib import Path
+
+# PHANTOM_DATA_DIR keeps every database and the session key in one folder, such as a
+# hosting provider's persistent volume. Set it before the modules below read their paths.
+DATA_DIR = os.environ.get("PHANTOM_DATA_DIR", "").strip()
+if DATA_DIR:
+    os.environ.setdefault("PHANTOM_MESSAGE_DIR", str(Path(DATA_DIR) / "private"))
+    os.environ.setdefault("PHANTOM_ACCOUNT_DB", str(Path(DATA_DIR) / "accounts.sqlite3"))
 
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.exceptions import RequestEntityTooLarge
@@ -12,9 +20,14 @@ from messaging import STUDENT_ORIGINS, setup as setup_messages, teacher_mailbox,
 from approved_forms import signature_image, sign_request
 from student_accounts import students, create_tables as create_student_tables, current_email
 import teacher_access
+from messaging import PUBLIC_HOSTS
 
 app = Flask(__name__)
-app.config["DATABASE"] = str(Path(app.instance_path) / "applications.sqlite3")
+app.config["DATABASE"] = str(Path(DATA_DIR or app.instance_path) / "applications.sqlite3")
+if PUBLIC_HOSTS:
+    # The host's proxy ends HTTPS, so trust its X-Forwarded-Proto to see https:// requests.
+    from werkzeug.middleware.proxy_fix import ProxyFix
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1)
 MAX_PDF_SIZE = 10 * 1024 * 1024
 app.config["MAX_CONTENT_LENGTH"] = 7 * MAX_PDF_SIZE + 65536
 
@@ -284,7 +297,7 @@ def allow_student_site(response):
 def submit_application():
 
     if request.headers.get("Origin") not in STUDENT_ORIGINS:
-        return jsonify(error="Open the Transient Application page through port 3000."), 403
+        return jsonify(error="Open the Transient Application page from the Phantom student site."), 403
 
     try:
         student_name = request.form.get("student_name", "").strip()

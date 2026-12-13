@@ -1,0 +1,37 @@
+{% extends "messages_base.html" %}
+{% block title %}Staff sign in{% endblock %}
+{% block content %}
+{% if user and user.must_change %}
+<h1>Set your password</h1>
+<p class="muted">Choose your own password before opening staff applications.</p>
+{% else %}
+<h1>Staff sign in</h1>
+<p class="muted">For faculty advisors, registrars, and administrators. Students do not need an account.</p>
+{% endif %}
+{% if notice %}
+<p class="notice" role="status">{{ notice }}</p>
+{% endif %}
+{% if error %}
+<p class="error" role="alert">{{ error }}</p>
+{% endif %}
+{% if user and user.must_change %}
+<form class="panel" method="post" action="{{ url_for('staff_password') }}">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label for="current">Current password</label>
+<input id="current" name="current" type="password" autocomplete="current-password" maxlength="256" required>
+<label for="new_password">New password</label>
+<input id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
+<p class="muted">Use 12 to 256 characters.</p>
+<button type="submit">Save password</button>
+</form>
+{% else %}
+<form class="panel" method="post" action="{{ url_for('staff_login') }}">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label for="username">Username</label>
+<input id="username" name="username" autocomplete="username" maxlength="40" required>
+<label for="password">Password</label>
+<input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+<button type="submit">Sign in</button>
+</form>
+{% endif %}
+{% endblock %}

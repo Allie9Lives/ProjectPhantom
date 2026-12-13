@@ -16,6 +16,11 @@ PROJECT = Path(__file__).resolve().parents[1]
 # student site can be allowed with PHANTOM_STUDENT_SITE, e.g. https://example.vercel.app
 STUDENT_SITE = os.environ.get('PHANTOM_STUDENT_SITE', '').strip().rstrip('/')
 STUDENT_ORIGINS = ('http://127.0.0.1:3000', 'http://localhost:3000') + ((STUDENT_SITE,) if STUDENT_SITE else ())
+# Hostnames this app answers on when it is hosted online, e.g. teacher.up.railway.app.
+# Railway supplies RAILWAY_PUBLIC_DOMAIN. Locally only localhost and 127.0.0.1 are allowed.
+PUBLIC_HOSTS = tuple(host.strip().lower() for host in
+                     (os.environ.get('PHANTOM_PUBLIC_HOST', '') + ',' + os.environ.get('RAILWAY_PUBLIC_DOMAIN', '')).split(',')
+                     if host.strip())
 
 messages = Blueprint('messages', __name__)
 
@@ -74,7 +79,7 @@ def setup(app):
 
     @app.before_request
     def local_requests():
-        if request.host.split(':')[0] not in ('localhost', '127.0.0.1'):
+        if request.host.split(':')[0].lower() not in ('localhost', '127.0.0.1') + PUBLIC_HOSTS:
             abort(403)
 
     @app.after_request

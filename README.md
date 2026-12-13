@@ -76,6 +76,17 @@ Or save them in TeacherEndUI/private/mailersend.json (gitignored) as {"api_key":
 The sender must be on a domain verified in MailerSend. MailerSend's trial domain is limited (it may only deliver to your own account email), so verify your own domain before students rely on codes.
 
 
+Hosting the teacher app online (Railway):
+
+The student site runs on Vercel. The teacher app needs a host that keeps its disk, because it saves applications, messages and signed PDFs in SQLite. railway.json and TeacherEndUI/Dockerfile deploy it to Railway:
+
+1. In Railway, create a project from this GitHub repo (repository root, no root directory).
+2. Add a volume to the service, mounted at /data. Every database and the session key are kept there.
+3. Set these variables on the service: PHANTOM_ADMIN_PASSWORD (first staff password, username admin), PHANTOM_STUDENT_SITE (the Vercel address, e.g. https://project-phantom-cyan.vercel.app), MAILERSEND_API_KEY and MAILERSEND_FROM.
+4. Generate a public domain under Settings > Networking.
+5. Put that domain in projectphantom-local/public/phantom-config.js (PHANTOM_STAFF_ORIGIN) and in the /department rewrite in projectphantom-local/vercel.json. Student pages call the teacher app through that rewrite, so their sign-in cookie stays on the Vercel site. Staff sign in at https://<railway domain>/staff/login.
+
+
 Running Tests:
 From the repository root, with the dependencies installed:
 

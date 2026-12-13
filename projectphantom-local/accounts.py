@@ -19,8 +19,14 @@ def init():
         if 'last_login' not in columns:
             c.execute('ALTER TABLE users ADD COLUMN last_login REAL')
             c.execute("UPDATE users SET last_login=(SELECT max(at) FROM audit WHERE audit.username=users.username AND action='login' AND (users.created_at IS NULL OR at>=users.created_at))")
+        # A hosted copy sets PHANTOM_ADMIN_PASSWORD so nobody can claim the default admin/password account first.
+        chosen=os.environ.get('PHANTOM_ADMIN_PASSWORD','')
         if not c.execute('SELECT 1 FROM users LIMIT 1').fetchone():
-            salt=secrets.token_hex(16);c.execute('INSERT INTO users(username,salt,hash,role,must_change,created_at) VALUES (?,?,?,?,1,?)',('admin',salt,password_hash('password',salt),'admin',time.time()))
+            salt=secrets.token_hex(16);c.execute('INSERT INTO users(username,salt,hash,role,must_change,created_at) VALUES (?,?,?,?,?,?)',('admin',salt,password_hash(chosen or 'password',salt),'admin',0 if chosen else 1,time.time()))
+        elif chosen:
+            row=c.execute("SELECT salt,hash FROM users WHERE username='admin' AND must_change=1").fetchone()
+            if row and hmac.compare_digest(password_hash('password',row[0]),row[1]):
+                salt=secrets.token_hex(16);c.execute("UPDATE users SET salt=?,hash=?,must_change=0 WHERE username='admin'",(salt,password_hash(chosen,salt)))
     os.chmod(DB,0o600)
 def session(headers):
     try:

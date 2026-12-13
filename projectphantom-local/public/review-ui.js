@@ -20,8 +20,8 @@ function message(t){$('account-message').textContent=t;}
 async function refresh(){try{user=(await (await request('/auth/me')).json()).user;renderAccount();if(location.hash==='#review'){if(!user||user.must_change){location.replace('/staff-login.html');return;}openReview();}}catch(e){message(e.message);}}
 function openReview() {
  if (!user || user.must_change) return;
- if (window.phantomDepartmentOrigin) {
-   location.assign(window.phantomDepartmentOrigin + '/');
+ if (window.PHANTOM_STAFF_ORIGIN || window.phantomDepartmentOrigin) {
+   location.assign((window.PHANTOM_STAFF_ORIGIN || window.phantomDepartmentOrigin) + '/');
    return;
  }
  if (!panel.childNodes.length) buildReview();

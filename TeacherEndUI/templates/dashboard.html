@@ -18,8 +18,8 @@
             </button>
             <div class="brand">Phantom Transfer</div>
             <nav class="dropdown" id="dropdownMenu" aria-label="Main navigation" hidden>
+                <a href="/messages">Inbox</a>
                 <a href="{{ url_for('dashboard') }}" aria-current="page">Home</a>
-                <a href="{{ url_for('messages.teacher_inbox') }}">Messages</a>
                 <a href="{{ url_for('dashboard', folder='pending') }}#inbox">Pending Applications</a>
                 <a href="{{ url_for('dashboard', folder='reviewed') }}#inbox">Reviewed Applications</a>
             </nav>
@@ -30,21 +30,46 @@
                 <p class="page-description">Manage transfer requests and keep up with student applications.</p>
             </section>
             <div class="dashboard-layout">
-                <section aria-labelledby="messagesTitle">
-                    <h2 class="section-label" id="messagesTitle">Messages</h2>
-                    <div class="card application-inbox">
-                        <div class="inbox-header">
-                            <h2>Inbox</h2>
-                            <a href="{{ url_for('messages.teacher_inbox') }}" class="back-link inbox-link">Open messages →</a>
-                        </div>
-                        {% for note in student_messages %}
-                        <a class="application-row" href="{{ url_for('messages.teacher_thread', note_id=note.note_id) }}">
-                            <div class="application-row-top"><h3>{{ note.subject }}</h3></div>
-                            <p class="application-course">{{ note.student_name }} · {{ note.created|message_date }}</p>
+                <section aria-labelledby="toolsTitle">
+                    <h2 class="section-label" id="toolsTitle">Where would you like to start?</h2>
+                    <div class="dashboard-actions">
+                        <section class="card dashboard-messages">
+                            <div class="inbox-header">
+                                <h3>Inbox</h3>
+                                <a class="contact-student" href="/messages?compose=1">Contact Student</a>
+                            </div>
+                            {% for note in student_messages %}
+                            <a class="application-row" href="{{ url_for('messages.teacher_thread', note_id=note.note_id) }}">
+                                <strong>{{ note.student_name }}</strong>
+                                <p>{{ note.subject }}</p>
+                            </a>
+                            {% else %}
+                            <p class="inbox-empty">No student messages yet.</p>
+                            {% endfor %}
+                            <a class="inbox-note" href="/messages">Open inbox →</a>
+                        </section>
+                        <a class="action-card card" href="{{ url_for('dashboard', folder='pending') }}#inbox">
+                            <span class="icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M14 3H5v18h14V8zM14 3v5h5M8 12h8M8 16h5"/>
+                                </svg>
+                            </span>
+                            <span class="card-arrow" aria-hidden="true">&#8599;</span>
+                            <h3>Review Applications <span class="count-badge">{{ pending_count }}</span>
+                            </h3>
+                            <p>Open pending transfer requests, compare syllabi, and make a decision.</p>
                         </a>
-                        {% else %}
-                        <div class="inbox-empty"><p>No student messages yet.</p></div>
-                        {% endfor %}
+                        <a class="action-card card" href="{{ url_for('dashboard', folder='reviewed') }}#inbox">
+                            <span class="icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9 3H5v18h14V3h-4M9 3v3h6V3H9zM8 13l3 3 5-6"/>
+                                </svg>
+                            </span>
+                            <span class="card-arrow" aria-hidden="true">&#8599;</span>
+                            <h3>Reviewed Applications <span class="count-badge">{{ reviewed_count }}</span>
+                            </h3>
+                            <p>Revisit accepted and declined requests and your saved reviewer comments.</p>
+                        </a>
                     </div>
                 </section>
                 <section id="inbox" aria-labelledby="inboxTitle">
@@ -55,11 +80,11 @@
                             <span class="count-badge" aria-label="{{ total_count }} total applications">{{ total_count }}</span>
                         </div>
                         <nav class="inbox-tabs" aria-label="Application folders">
-                            <a class="inbox-tab {% if folder == 'all' %}active{% endif %}" href="{{ url_for('dashboard', folder='all') }}#inbox" {% if folder == 'all' %}aria-current="page"{% endif %} >
-                                Received <span>{{ total_count }}</span>
-                            </a>
                             <a class="inbox-tab {% if folder == 'pending' %}active{% endif %}" href="{{ url_for('dashboard', folder='pending') }}#inbox" {% if folder == 'pending' %}aria-current="page"{% endif %} >
                                 Pending <span>{{ pending_count }}</span>
+                            </a>
+                            <a class="inbox-tab {% if folder == 'all' %}active{% endif %}" href="{{ url_for('dashboard', folder='all') }}#inbox" {% if folder == 'all' %}aria-current="page"{% endif %} >
+                                Received <span>{{ total_count }}</span>
                             </a>
                             <a class="inbox-tab {% if folder == 'reviewed' %}active{% endif %}" href="{{ url_for('dashboard', folder='reviewed') }}#inbox" {% if folder == 'reviewed' %}aria-current="page"{% endif %} >
                                 Reviewed <span>{{ reviewed_count }}</span>
@@ -87,6 +112,7 @@
                             {% endfor %}
                         </div>
                     </div>
+                    <p class="inbox-note">Refresh the inbox to see new student submissions.</p>
                 </section>
             </div>
             <footer>

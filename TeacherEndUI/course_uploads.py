@@ -160,17 +160,21 @@ def prepare_courses(form, files, school):
             if not isinstance(value, str) or not value.strip() or len(value) > 200:
                 raise ValueError(f'Course {index + 1}: enter both the current and UTampa course numbers.')
         approved = False
+        upload = files.get('syllabus_' + str(index))
+        has_upload = bool(upload and upload.filename)
         if course.get('approval') == 'TABLE':
             try:
                 approved = historical_match(course, school)
             except Exception as error:
-                raise ValueError('Could not verify the historical approval. Keep Transfer Explorer running on port 3000 and try again, or choose department review and attach a syllabus.') from error
+                # An attached syllabus lets the course go to department review instead.
+                if not has_upload:
+                    raise ValueError(f'Course {index + 1}: could not verify the table match right now. Try again, or attach the course syllabus for department review.') from error
         filename = ''
         content = b''
         result = {}
-        upload = files.get('syllabus_' + str(index))
-        if not approved and (not upload or not upload.filename):
-            raise ValueError(f'Course {index + 1}: upload a syllabus. Historical approval was not verified for this course.')
+        if not approved and not has_upload:
+            raise ValueError(f'Course {index + 1}: the table match could not be verified. Attach the course syllabus for department review.'
+                             if course.get('approval') == 'TABLE' else f'Course {index + 1}: upload a syllabus for department review.')
         if upload and upload.filename:
             filename = Path(upload.filename.replace('\\', '/')).name[:200]
             content = upload.read(MAX_FILE + 1)

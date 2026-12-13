@@ -180,7 +180,7 @@ class Handler(BaseHTTPRequestHandler):
                 }[u.path]
                 data = (ROOT / u.path[1:]).read_bytes()
             elif u.path in ('/','/index.html','/explorer.html','/staff-login.html','/staff-login.js','/syllabus-review.html','/support.html','/team-navigation.js','/app.js','/review-ui.js','/a11y-widget.js',
-                            '/student-dashboard.html', '/student-dashboard.js'):
+                            '/student-dashboard.html', '/student-dashboard.js', '/phantom-config.js'):
                 filename=u.path[1:] if u.path!='/' else 'index.html'
                 data=(ROOT/filename).read_bytes();kind='text/javascript; charset=utf-8' if filename.endswith('.js') else 'text/html; charset=utf-8'
             elif u.path=='/health':data=b'{"status":"ok","mode":"live"}';kind='application/json'

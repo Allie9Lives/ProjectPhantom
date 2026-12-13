@@ -679,6 +679,10 @@
       <input type="hidden" name="nonce" id="contactNonce">
       <label for="contactTeacher">To</label>
       <select name="teacher" id="contactTeacher" required><option value="">Choose a teacher</option></select>
+      <label for="contactName">Your name</label>
+      <input name="student_name" id="contactName" autocomplete="name" maxlength="100" required>
+      <label for="contactEmail">Your email</label>
+      <input type="email" name="student_email" id="contactEmail" autocomplete="email" maxlength="254" required>
       <label for="contactSubject">Subject</label>
       <input name="subject" id="contactSubject" maxlength="160" required>
       <label for="contactNote">Message</label>

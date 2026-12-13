@@ -12,7 +12,10 @@ from urllib.parse import urlsplit
 from flask import Blueprint, abort, current_app, jsonify, redirect, render_template, request, session, url_for
 
 PROJECT = Path(__file__).resolve().parents[1]
-STUDENT_ORIGINS = ('http://127.0.0.1:3000', 'http://localhost:3000')
+# The student site (projectphantom-local). Local copies run on port 3000. A hosted
+# student site can be allowed with PHANTOM_STUDENT_SITE, e.g. https://example.vercel.app
+STUDENT_SITE = os.environ.get('PHANTOM_STUDENT_SITE', '').strip().rstrip('/')
+STUDENT_ORIGINS = ('http://127.0.0.1:3000', 'http://localhost:3000') + ((STUDENT_SITE,) if STUDENT_SITE else ())
 
 messages = Blueprint('messages', __name__)
 
@@ -38,6 +41,9 @@ def setup(app):
     app.config.update(SECRET_KEY=secret_path.read_text(), MESSAGE_DB=str(private / 'messages.sqlite3'),
                       SESSION_COOKIE_NAME='phantom_student',
                       SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE='Lax')
+    if STUDENT_SITE.startswith('https://'):
+        # A hosted student site is a different site, so the cookie must be sent cross-site.
+        app.config.update(SESSION_COOKIE_SAMESITE='None', SESSION_COOKIE_SECURE=True)
     with app.app_context(), connect() as c:
         c.executescript('''
         CREATE TABLE IF NOT EXISTS notes (
@@ -79,6 +85,8 @@ def setup(app):
 
 
 def student_dashboard_url():
+    if STUDENT_SITE:
+        return STUDENT_SITE + '/student-dashboard.html'
     hostname = urlsplit(request.host_url).hostname
     return f'http://{hostname}:3000/student-dashboard.html'
 
@@ -141,9 +149,10 @@ def contact():
     if request.method == 'POST':
         check_csrf(STUDENT_ORIGINS)
         try:
-            name = request.form.get('student_name', '').strip()[:100] or 'Student'
-            email = session.get('student_email') or request.form.get('student_email', '').strip()
-            if email and (len(email) > 254 or not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+', email)):
+            name = required_text('student_name', 100)
+            # A signed-in student's verified address wins over a typed one.
+            email = session.get('student_email') or required_text('student_email', 254)
+            if not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+', email):
                 raise ValueError('Enter a valid email address.')
             teacher = next((t for t in teachers if t['username'] == request.form.get('teacher')), None)
             if not teacher:

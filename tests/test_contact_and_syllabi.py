@@ -41,6 +41,10 @@ class MessagingTest(unittest.TestCase):
         self.assertEqual(form.headers['Access-Control-Allow-Credentials'], 'true')
         data = {key: form.json[key] for key in ('csrf', 'nonce')}
         data.update(teacher='leslie-b-jones',subject='Course question',note='<script>alert(1)</script> Can you review my course?')
+        for missing in ('student_name', 'student_email'):
+            incomplete = {**data, 'student_name': 'Student', 'student_email': 'student@example.edu', missing: ''}
+            self.assertEqual(student.post('/contact', base_url=BASE, data=incomplete, headers=headers).status_code, 400, missing)
+        data.update(student_name='Student', student_email='student@example.edu')
         invalid=student.post('/contact',base_url=BASE,data={**data,'csrf':'bad'})
         self.assertEqual(invalid.status_code,403)
         self.assertEqual(student.post('/contact',base_url=BASE,data={**data,'teacher':'missing'}).status_code,400)
@@ -177,6 +181,12 @@ class SubmissionTest(unittest.TestCase):
         self.assertIn('Historically approved',page.get_data(as_text=True))
         with patch('course_uploads.historical_match',return_value=False):
             result=self.submit(self.data(None,'TABLE'));self.assertEqual(result.status_code,400)
+            self.assertIn('Attach the course syllabus', result.json['error'])
+            # A table match that cannot be verified goes to department review when a syllabus is attached.
+            result=self.submit(self.data(b'limits derivatives fallback','TABLE'));self.assertEqual(result.status_code,201,result.json)
+        with patch('course_uploads.historical_match',side_effect=OSError('offline')):
+            result=self.submit(self.data(None,'TABLE'));self.assertEqual(result.status_code,400)
+            result=self.submit(self.data(b'limits derivatives offline','TABLE'));self.assertEqual(result.status_code,201,result.json)
         self.assertEqual(self.submit(self.data(None)).status_code,400)
         self.assertEqual(self.submit(self.data(b'')).status_code,400)
         data=self.data();data['courses']=json.dumps([dict(number='ENG 101',utNumber='AWR 101')])
@@ -337,6 +347,10 @@ class RequestStatusTest(unittest.TestCase):
         self.assertEqual(submitted.headers['Access-Control-Allow-Credentials'],'true')
         ident=submitted.json['application_id']
         headers = {'Origin': 'http://127.0.0.1:3000'}
+        signed_out = student.get('/api/student-applications', base_url=BASE, headers=headers)
+        self.assertEqual(signed_out.status_code, 401)
+        self.assertEqual(signed_out.headers['Access-Control-Allow-Origin'], headers['Origin'])
+        self.assertEqual(student_auth(student, 'status.test@spartans.ut.edu').status_code, 200)
         pending = student.get('/api/student-applications', base_url=BASE, headers=headers)
         self.assertEqual(pending.status_code, 200)
         self.assertEqual(pending.headers['Access-Control-Allow-Origin'], headers['Origin'])
@@ -344,11 +358,9 @@ class RequestStatusTest(unittest.TestCase):
         queue = teacher.get('/', base_url=BASE).get_data(as_text=True)
         self.assertIn(f'/applications/{ident}"', queue)
         self.assertNotIn('John Doe', queue)
-        self.assertIsNone(student.get('/api/student-account', base_url=BASE).json['email'])
-        unrelated = other.get('/api/student-applications', base_url=BASE, headers=headers)
-        self.assertEqual(unrelated.json['applications'], [])
-        self.assertNotIn('Set-Cookie', unrelated.headers)
-        other.get('/api/student-notes', base_url=BASE, headers=headers)  # An independent browser session.
+        self.assertEqual(student.get('/api/student-account', base_url=BASE).json['email'], 'status.test@spartans.ut.edu')
+        self.assertEqual(other.get('/api/student-applications', base_url=BASE, headers=headers).status_code, 401)
+        self.assertEqual(student_auth(other, 'other.test@spartans.ut.edu').status_code, 200)
         self.assertEqual(other.get('/api/student-applications', base_url=BASE).json['applications'], [])
         path=f'/student-applications/{ident}/download'
         self.assertEqual(student.get(path,base_url=BASE).status_code,409)
@@ -389,10 +401,11 @@ class RequestStatusTest(unittest.TestCase):
         self.assertIn('Pending <span>',dashboard)
         self.assertNotIn('/applications/'+str(ident)+'"',dashboard)
         self.assertIn('Application Inbox', dashboard)
-        self.assertIn('Open messages', dashboard)
+        self.assertIn('Open inbox', dashboard)
+        self.assertIn('Review Applications', dashboard)
         self.assertIn('Reviewed Applications', dashboard)
         self.assertIn('href="/messages"', dashboard)
-        self.assertNotIn('Contact Student', dashboard)
+        self.assertIn('Contact Student', dashboard)
         reviewed = teacher.get('/?folder=reviewed', base_url=BASE).get_data(as_text=True)
         self.assertIn(f'/applications/{ident}"', reviewed)
         declined=teacher.post('/applications/'+str(ident),base_url=BASE,data={**fields,'decision':'declined','comments':'Recheck course details.'})
@@ -420,8 +433,8 @@ class StudentAccountTest(unittest.TestCase):
         for bad in ('someone@gmail.com','x@spartans.ut.edu.evil.com','x@ut.edu'):
             response,code=request_code(browser,bad)
             self.assertEqual(response.status_code,400,bad);self.assertIsNone(code)
-        self.assertEqual(browser.get('/api/student-applications',base_url=BASE).json['applications'],[])
-        self.assertEqual(browser.get('/student-applications/1/download',base_url=BASE).status_code,404)
+        self.assertEqual(browser.get('/api/student-applications',base_url=BASE).status_code,401)
+        self.assertEqual(browser.get('/student-applications/1/download',base_url=BASE).status_code,401)
         self.assertEqual(browser.post('/student/code',base_url=BASE,data={'csrf':'bad','email':'a@spartans.ut.edu'}).status_code,403)
         response,code=request_code(browser,'Claim.Test@Spartans.UT.edu')
         self.assertEqual(response.status_code,200);self.assertRegex(code,r'^\d{6}$')
@@ -433,13 +446,12 @@ class StudentAccountTest(unittest.TestCase):
         self.assertEqual(browser.get('/api/student-applications',base_url=BASE).json['applications'],[])
         csrf=browser.get('/api/student-account',base_url=BASE).json['csrf']
         self.assertEqual(browser.post('/student/logout',base_url=BASE,data={'csrf':csrf}).status_code,200)
-        self.assertEqual(browser.get('/api/student-applications',base_url=BASE).json['applications'],[])
+        self.assertEqual(browser.get('/api/student-applications',base_url=BASE).status_code,401)
         # An anonymous submission on a new browser moves to the account at sign-in.
         laptop=app.test_client()
         sent=laptop.post('/applications',base_url=BASE,headers={'Origin':'http://127.0.0.1:3000'},data=SubmissionTest().data())
         self.assertEqual(sent.status_code,201,sent.json)
-        self.assertEqual([item['id'] for item in laptop.get('/api/student-applications', base_url=BASE).json['applications']],
-                         [sent.json['application_id']])
+        self.assertEqual(laptop.get('/api/student-applications', base_url=BASE).status_code, 401)
         self.assertEqual(student_auth(laptop,'claim.test@spartans.ut.edu').status_code,200)
         ids=[a['id'] for a in laptop.get('/api/student-applications',base_url=BASE).json['applications']]
         self.assertEqual(ids,[sent.json['application_id']])
@@ -502,3 +514,38 @@ class TeacherSeparationTest(unittest.TestCase):
         accounts.create_user('temp-faculty','staff password 123','faculty','Temp')
         temp.set_cookie('phantom_session',accounts.login('temp-faculty','staff password 123'),domain='127.0.0.1')
         self.assertEqual(temp.get('/',base_url=BASE).status_code,302)  # must change password first
+
+
+class StudentSiteSignInTest(unittest.TestCase):
+    def test_student_site_can_sign_in_cross_origin(self):
+        browser = app.test_client()
+        origin = {'Origin': 'http://127.0.0.1:3000'}
+        account = browser.get('/api/student-account', base_url=BASE, headers=origin)
+        self.assertEqual(account.headers['Access-Control-Allow-Origin'], origin['Origin'])
+        self.assertEqual(account.headers['Access-Control-Allow-Credentials'], 'true')
+        csrf = account.json['csrf']
+        with patch('mailer.send_code') as send:
+            response = browser.post('/student/code', base_url=BASE, headers=origin,
+                                    data={'csrf': csrf, 'email': 'site.test@spartans.ut.edu'})
+        self.assertEqual(response.status_code, 200, response.json)
+        self.assertEqual(response.headers['Access-Control-Allow-Origin'], origin['Origin'])
+        code = send.call_args[0][1]
+        denied = browser.post('/student/verify', base_url=BASE, headers={'Origin': 'http://evil.example'},
+                              data={'csrf': csrf, 'email': 'site.test@spartans.ut.edu', 'code': code})
+        self.assertEqual(denied.status_code, 403)
+        verified = browser.post('/student/verify', base_url=BASE, headers=origin,
+                                data={'csrf': csrf, 'email': 'site.test@spartans.ut.edu', 'code': code})
+        self.assertEqual(verified.status_code, 200, verified.json)
+        self.assertEqual(browser.get('/api/student-applications', base_url=BASE, headers=origin).status_code, 200)
+
+    def test_sample_application_hidden_but_older_requests_shown(self):
+        import sqlite3
+        teacher = staff()
+        teacher.get('/', base_url=BASE)
+        with sqlite3.connect(app.config['DATABASE']) as c:
+            c.execute("""INSERT INTO applications (student_name, student_email, student_id, transfer_institution,
+                         equivalent_course, request_date, match_score) VALUES
+                         ('Older Request', 'older@spartans.ut.edu', '42', 'Older College', 'MAT 260', '10/01/2026', 0)""")
+        queue = teacher.get('/?folder=all', base_url=BASE).get_data(as_text=True)
+        self.assertIn('Older Request', queue)
+        self.assertNotIn('John Doe', queue)

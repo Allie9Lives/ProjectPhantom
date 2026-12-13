@@ -14,7 +14,7 @@ import time
 from flask import Blueprint, current_app, jsonify, request, session
 
 import mailer
-from messaging import browser_identity, check_csrf, connect
+from messaging import STUDENT_ORIGINS, browser_identity, check_csrf, connect
 
 students = Blueprint('students', __name__)
 EMAIL = re.compile(r'[a-z0-9._%+-]{1,64}@spartans\.ut\.edu')
@@ -76,7 +76,7 @@ def account():
 
 @students.post('/student/code')
 def send_code():
-    check_csrf()
+    check_csrf(STUDENT_ORIGINS)
     try:
         email = read_email()
     except ValueError as error:
@@ -102,7 +102,7 @@ def send_code():
 
 @students.post('/student/verify')
 def verify():
-    check_csrf()
+    check_csrf(STUDENT_ORIGINS)
     try:
         email = read_email()
     except ValueError as error:
@@ -133,7 +133,7 @@ def verify():
 
 @students.post('/student/logout')
 def logout():
-    check_csrf()
+    check_csrf(STUDENT_ORIGINS)
     session.clear()
     browser_identity()
     return jsonify(email=None, csrf=session['message_csrf'])

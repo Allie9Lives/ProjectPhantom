@@ -34,7 +34,7 @@
   <section class="panel"><div class="toolbar route-toolbar"><div class="route-heading"><div id="source-badge" class="destination-badge"><span id="source-icon" class="destination-icon" aria-hidden="true" hidden></span><div class="school-identity"><span id="source-label" class="route-label" hidden>TRANSFERRING FROM</span><h2 id="heading">Course equivalents</h2></div></div><div id="route-arrow" class="route-arrow" aria-hidden="true" hidden>↓</div><div id="detail-destination-badge" class="destination-badge detail-destination" hidden><span id="detail-destination-icon" class="destination-icon" aria-hidden="true"></span><div class="school-identity"><span class="route-label">TRANSFERRING TO</span><strong id="detail-destination-name">University of Tampa</strong></div></div><div id="subtitle" class="muted">Choose a school to explore its transfer mappings.</div></div><button id="export" disabled>Export CSV</button></div>
   <div class="filters"><div><label for="source-filter">Your course</label><input id="source-filter" placeholder="Code or title, e.g. ACG 2021" disabled></div><div><label for="target-filter">Equivalent course</label><input id="target-filter" placeholder="Code or title, e.g. ACC 202" disabled></div></div>
   <div class="toolbar"><label class="check"><input id="hide-ended" type="checkbox" checked disabled aria-describedby="date-help">Hide courses with expired dates</label><button id="cancel" hidden>Cancel loading</button></div><p id="date-help" class="filter-help">Hides matches if either course has an end date before today. Courses without an end date stay visible.</p><div id="result-status" class="status" role="status" aria-live="polite"></div>
-  <div id="empty" class="empty"><strong>See where your credits could take you</strong>Start by finding your school on the left.</div><div id="table" class="table-wrap" hidden><table><thead><tr><th>Sending school course</th><th class="arrow" aria-label="maps to">→</th><th>UTampa equivalent</th><th class="pick-column">Select for application</th></tr></thead><tbody id="rows"></tbody></table></div><div id="pagination" class="pagination" hidden><button id="previous">← Previous</button><span id="page-label"></span><button id="next">Next →</button></div><p class="note">Data from CollegeTransfer.Net. Course dates are shown as supplied; missing dates do not confirm current eligibility. Final credit decisions belong to the receiving institution.</p></section></div></div><section id="transient-panel" role="tabpanel" aria-labelledby="tab-transient" hidden><div class="transient-intro"><h2>Transient Credit Application</h2><p>Planning to take classes elsewhere while enrolled at UTampa? Complete your request and send it to the department for review.</p><p class="muted">University of Tampa form · Revised August 2026. This form is for UTampa students, regardless of the destination selected in Transfer Explorer.</p></div><form id="transient-form"><section class="panel"><h2>1. About you and your plans</h2><div class="transient-grid"><label>Your full name<input id="tr-name" required maxlength="100" autocomplete="name"></label><label>UTampa student ID<input id="tr-id" required maxlength="20" autocomplete="off"></label><label class="wide">School you plan to attend, or exam<input id="tr-institution" required maxlength="150" placeholder="e.g. Hillsborough Community College"></label><label>When will you attend?<select id="tr-term" required><option value="">Choose a term</option><option>Fall</option><option value="Winter (term)">Winter</option><option>Spring</option><option>Summer</option></select></label><label>Year<input id="tr-year" type="number" min="2026" max="2100" required placeholder="2026"></label><label class="wide">Is this your last coursework before graduation?<select id="tr-last" required><option value="">Choose an answer</option><option value="Yes">Yes</option><option value="No">No</option></select></label></div></section><section class="panel"><h2>2. Courses you plan to take</h2><p class="muted">Add existing matches from Transfer Explorer. For courses entered by hand, choose the UTampa course and upload your syllabus. General education distribution requests go to spartanstudies@ut.edu.</p><div id="transient-courses"></div>
+  <div id="empty" class="empty"><strong>See where your credits could take you</strong>Start by finding your school on the left.</div><div id="table" class="table-wrap" hidden><table><thead><tr><th>Sending school course</th><th class="arrow" aria-label="maps to">→</th><th>UTampa equivalent</th><th class="pick-column">Select for application</th></tr></thead><tbody id="rows"></tbody></table></div><div id="pagination" class="pagination" hidden><button id="previous">← Previous</button><span id="page-label"></span><button id="next">Next →</button></div><p class="note">Data from CollegeTransfer.Net. Course dates are shown as supplied; missing dates do not confirm current eligibility. Final credit decisions belong to the receiving institution.</p></section></div></div><section id="transient-panel" role="tabpanel" aria-labelledby="tab-transient" hidden><div class="transient-intro"><h2>Transient Credit Application</h2><p>Planning to take classes elsewhere while enrolled at UTampa? Complete your request and send it to the department for review.</p><p class="muted">University of Tampa form · Revised August 2026. This form is for UTampa students, regardless of the destination selected in Transfer Explorer.</p><button type="button" id="blank-transient">Download blank form &amp; policies</button></div><form id="transient-form"><section class="panel"><h2>1. About you and your plans</h2><div class="transient-grid"><label>Your full name<input id="tr-name" required maxlength="100" autocomplete="name"></label><label>UTampa student ID<input id="tr-id" required maxlength="20" autocomplete="off"></label><label class="wide">School you plan to attend, or exam<input id="tr-institution" required maxlength="150" placeholder="e.g. Hillsborough Community College"></label><label>When will you attend?<select id="tr-term" required><option value="">Choose a term</option><option>Fall</option><option value="Winter (term)">Winter</option><option>Spring</option><option>Summer</option></select></label><label>Year<input id="tr-year" type="number" min="2026" max="2100" required placeholder="2026"></label><label class="wide">Is this your last coursework before graduation?<select id="tr-last" required><option value="">Choose an answer</option><option value="Yes">Yes</option><option value="No">No</option></select></label></div></section><section class="panel"><h2>2. Courses you plan to take</h2><p class="muted">Add existing matches from Transfer Explorer. For courses entered by hand, choose the UTampa course and upload your syllabus. General education distribution requests go to spartanstudies@ut.edu.</p><div id="transient-courses"></div>
         <p id="course-empty" class="muted" hidden>Add a course here or select a match from Transfer Explorer.</p>
         <div class="toolbar"><button type="button" id="add-course">+ Add another course</button><span id="course-count" class="muted"></span></div>
 </section><section class="panel"><h2>3. Review and sign</h2><details class="transient-policies"><summary>Read the policies from page 2 of the form</summary><div class="policy-text">TRANSIENT CREDIT REQUEST
@@ -75,8 +75,10 @@ coursework, will be the final authority on the number of transfer credits awarde
 using this form. 
 The University of Tampa Policy on Transient Credit Requests can be found in the catalog at: 
 https://ut.smartcatalogiq.com/en/current/catalog/undergraduate-catalog/academic-policies-and-
-procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/</div></details><label class="check"><input type="checkbox" required>I have read and understand the form’s transient credit policies, and I have checked that my course information and any TABLE matches are accurate.</label><label for="signature-mode">Your signature</label><select id="signature-mode"><option value="draw">Draw my signature now</option><option value="later">Sign the approved PDF later</option></select><div id="draw-signature"><p class="muted">Draw your own signature with your mouse, trackpad, or finger. Typed names are not accepted by this form. Today’s date will be added.</p><canvas id="student-signature" width="900" height="180" aria-label="Draw your student signature"></canvas><button type="button" id="clear-signature">Clear signature</button></div><p class="muted">Your department reviewer signs the form if your request is approved.</p></section><section class="panel"><h2>4. Send for department review</h2>
+procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/</div></details><label class="check"><input type="checkbox" required>I have read and understand the form’s transient credit policies, and I have checked that my course information and any TABLE matches are accurate.</label><label for="signature-mode">Your signature</label><select id="signature-mode"><option value="later">Sign the approved PDF later</option><option value="draw">Draw my signature now</option></select><div id="draw-signature" hidden><p class="muted">Draw your own signature with your mouse, trackpad, or finger. Typed names are not accepted by this form. Today’s date will be added.</p><canvas id="student-signature" width="900" height="180" aria-label="Draw your student signature"></canvas><button type="button" id="clear-signature">Clear signature</button></div><p class="muted">Your department reviewer signs the form if your request is approved.</p></section><section class="panel"><h2>4. Send for department review</h2>
         <p>Check <a href="/student-dashboard.html#credit-updates">Credit updates</a> for the decision and next steps.</p>
+        <p class="muted">You can also download a copy for your records or for a handwritten signature.</p>
+        <button id="download-transient" type="submit" formnovalidate>Download my PDF</button>
         <button id="send-transient" class="primary" type="submit">Send to department for review</button>
         <div id="transient-status" class="status" role="status" aria-live="polite"></div>
       </section></form></section><aside class="course-notice" id="course-notice" aria-label="Course selection" hidden>
@@ -404,7 +406,10 @@ procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/<
           field.value = initial[key];
           field.readOnly = key !== 'credits' && Boolean(initial[key]);
         }
-        row.querySelector('[data-syllabus-upload]').remove();
+        // Table matches are checked by the department app. The syllabus is a fallback if that check fails.
+        const upload = row.querySelector('[data-syllabus-upload]');
+        upload.firstChild.textContent = 'Course syllabus (optional for a table match)';
+        upload.querySelector('input').required = false;
         row.querySelector('[data-review-chair]').remove();
       } else {
         setCourseOptions(row.querySelector('[data-field="utNumber"]'));
@@ -418,6 +423,7 @@ procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/<
       addButton.disabled = count >= 6;
       addButton.textContent = count ? '+ Add another course' : '+ Add a course';
       sendButton.disabled = count === 0 || preparingTransient;
+      $('download-transient').disabled = count === 0 || preparingTransient;
       $('course-count').textContent = count + ' of 6 courses';
       $('course-empty').hidden = count > 0;
     }
@@ -485,6 +491,8 @@ procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/<
       lastPoint = null;
     }
     $('clear-signature').onclick = clearSignature;
+    function savePdf(bytes,name){const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download=name;root.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+    $('blank-transient').onclick=()=>savePdf(transientTemplate(),'UTampa-transient-blank.pdf');
     $('signature-mode').onchange=()=>{$('draw-signature').hidden=$('signature-mode').value!=='draw';};
     function signaturePng(){
       const pixels=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;let x0=canvas.width,y0=canvas.height,x1=0,y1=0;
@@ -494,7 +502,13 @@ procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/<
     form.onsubmit = async event => {
       event.preventDefault();
 
-      if (preparingTransient || !count || !form.reportValidity()) {
+      const downloading = event.submitter === $('download-transient');
+      // A personal copy does not need syllabus files, so skip that check for downloads.
+      const syllabusInputs = downloading ? [...form.querySelectorAll('[data-field="syllabus"][required]')] : [];
+      syllabusInputs.forEach(input => { input.required = false; });
+      const valid = form.reportValidity();
+      syllabusInputs.forEach(input => { input.required = true; });
+      if (preparingTransient || !count || !valid) {
         return;
       }
 
@@ -537,8 +551,15 @@ procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/<
           signature: draw ? signaturePng() : null,
           date: draw ? new Date().toLocaleDateString('en-US') : ''
         };
+        if (downloading) {
+          savePdf(await buildTransientPdf(data), 'UTampa-transient-credit-request.pdf');
+          status.textContent = 'PDF downloaded. Review both pages' +
+            (draw ? '' : ', add your handwritten signature and date') +
+            ', then obtain your faculty advisor’s signature. Send the form to registrar@ut.edu for review. Attach course descriptions for courses needing department review.';
+          return;
+        }
         const reviewOrigin = window.phantomDepartmentOrigin;
-        if (!reviewOrigin) throw new Error('Department review is available on the local Phantom site.');
+        if (!reviewOrigin) throw new Error('Sending to the department is not connected on this site yet. Use Download my PDF, or the local version of Phantom.');
         const application = new FormData();
         const chair = root.querySelector('.transient-course [data-field="department"]');
         application.set('department', chair?.value || 'math');
@@ -577,7 +598,7 @@ procedures/transfer-credit-evaluation/transient-credit-from-other-institutions/<
         if (!response.ok) throw new Error(result.error || 'The department could not receive your request.');
         form.reset();
         clearSignature();
-        $('draw-signature').hidden = false;
+        $('draw-signature').hidden = $('signature-mode').value !== 'draw';
         $('transient-courses').replaceChildren();
         count = 0;
         hideCourseNotice();

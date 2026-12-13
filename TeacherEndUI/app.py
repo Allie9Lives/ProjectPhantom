@@ -108,12 +108,10 @@ def dashboard():
 
     try:
         application_rows = connection.execute(
-            """SELECT id, student_name, status, equivalent_course, transfer_institution, request_date
-               FROM applications
-               WHERE EXISTS (
-                   SELECT 1 FROM transient_submissions
-                   WHERE application_id = applications.id
-               )
+            # Hide only the built-in sample row. Older real requests may predate transient_submissions.
+            """SELECT * FROM applications
+               WHERE NOT (student_email = 'john@email.com' AND NOT EXISTS (
+                   SELECT 1 FROM transient_submissions WHERE application_id = applications.id))
                ORDER BY id DESC"""
         ).fetchall()
 
@@ -149,7 +147,7 @@ def dashboard():
     return render_template(
         "dashboard.html",
         applications=visible_applications,
-        student_messages=teacher_mailbox()[:5],
+        student_messages=teacher_mailbox()[:4],
         folder=folder,
         total_count=len(applications),
         pending_count=pending_count,
@@ -271,7 +269,8 @@ def allow_student_site(response):
     origin = request.headers.get("Origin")
 
     if request.endpoint in ("submit_application", "student_applications", "student_reference_courses",
-                            "messages.contact", "messages.student_notes", "messages.student_thread"):
+                            "messages.contact", "messages.student_notes", "messages.student_thread",
+                            "students.account", "students.send_code", "students.verify", "students.logout"):
         response.vary.add("Origin")
 
         if origin in STUDENT_ORIGINS:
@@ -453,6 +452,8 @@ def student_reference_courses():
 
 @app.get("/api/student-applications")
 def student_applications():
+    if not current_email():
+        return jsonify(error="Sign in with your @spartans.ut.edu email to track applications."), 401
     student = browser_identity(create=False)
     if student is None:
         return jsonify(applications=[])
@@ -470,6 +471,8 @@ def student_applications():
 
 @app.get("/student-applications/<int:application_id>/download")
 def student_application_download(application_id):
+    if not current_email():
+        abort(401)
     student = browser_identity(create=False)
     if student is None:
         abort(404)

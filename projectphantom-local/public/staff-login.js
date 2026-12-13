@@ -15,8 +15,7 @@
       if (window.phantomDepartmentOrigin) {
         location.replace(window.phantomDepartmentOrigin + '/');
       } else {
-        $('login').hidden = true;
-        $('status').textContent = 'Open the local Phantom site to review submitted applications.';
+        location.replace('/explorer.html#review');
       }
       return;
     }

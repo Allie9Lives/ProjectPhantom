@@ -65,3 +65,13 @@
 .student-conversation .student-compose-top { flex-wrap: wrap; }
 .student-conversation .student-compose-top button { order: -1; flex-basis: 100%; padding: 0; text-align: left; color: var(--red); }
 .student-conversation h2 { overflow-wrap: anywhere; }
+.student-account { display: grid; gap: 4px; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.student-account[hidden] { display: none; }
+.student-account .student-thread-link { justify-self: start; font-size: 13px; }
+.student-signin { display: grid; gap: 12px; max-width: 420px; padding: 18px 0; }
+.student-signin h3, .student-signin p { margin: 0; }
+.student-signin p { color: var(--muted); }
+.student-signin label { display: grid; gap: 4px; font-weight: 700; }
+.student-signin label[hidden] { display: none; }
+.student-signin input { width: 100%; border: 1px solid #a3a19d; padding: 9px 11px; font: inherit; font-weight: 400; }
+.student-signin button[hidden] { display: none; }

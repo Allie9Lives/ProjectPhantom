@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Student dashboard · Phantom Transfer</title>
   <link rel="stylesheet" href="/phantom-theme.css">
+  <script src="/phantom-config.js" defer></script>
   <script src="/student-dashboard.js" defer></script>
   <script src="/a11y-widget.js" defer></script>
 </head>
@@ -29,6 +30,7 @@
         <button type="button" aria-pressed="true" aria-controls="student-mail-content" data-folder="inbox">Inbox <span class="credit-update-dot" data-message-unread role="img" aria-label="Unread message" hidden></span></button>
         <button type="button" aria-pressed="false" aria-controls="student-mail-content" data-folder="sent">Sent</button>
         <button type="button" aria-pressed="false" aria-controls="student-mail-content" data-folder="updates">Credit updates <span class="credit-update-dot" data-credit-unread role="img" aria-label="Unread credit update" hidden></span></button>
+        <p class="student-account" id="student-account" hidden></p>
       </div>
       <section class="student-mail-content" id="student-mail-content" aria-labelledby="mail-heading">
         <h2 id="mail-heading">Inbox</h2>
@@ -50,6 +52,8 @@
     </div>
     <form id="message-form">
       <label>To <select name="teacher" required><option value="">Loading department contacts…</option></select></label>
+      <label>Your name <input name="student_name" autocomplete="name" maxlength="100" required></label>
+      <label>Your email <input type="email" name="student_email" autocomplete="email" maxlength="254" required></label>
       <label>Subject <input name="subject" maxlength="160" required></label>
       <label>Message <textarea name="note" rows="5" maxlength="5000" required></textarea></label>
       <p id="compose-status" role="status"></p>

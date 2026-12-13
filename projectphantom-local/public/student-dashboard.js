@@ -1,7 +1,9 @@
 (() => {
-  const reviewOrigin = ['localhost', '127.0.0.1'].includes(location.hostname)
+  // The department app (TeacherEndUI). Local copies run on port 5000. A hosted copy is set in phantom-config.js.
+  const configured = String(window.PHANTOM_DEPARTMENT_ORIGIN || '').trim().replace(/\/+$/, '');
+  const reviewOrigin = configured || (['localhost', '127.0.0.1'].includes(location.hostname)
     ? location.protocol + '//' + location.hostname + ':5000'
-    : '';
+    : '');
   window.phantomDepartmentOrigin = reviewOrigin;
   const heading = document.getElementById('mail-heading');
   const creditDots = document.querySelectorAll('[data-credit-unread]');
@@ -13,6 +15,7 @@
   let applications = [], received = [], sent = [];
   let requestState = 'loading', inboxState = 'loading', currentFolder = '';
   let notesRequest, pending = false, lastView = '', conversationVersion = 0;
+  let account = { email: null, csrf: '' };
 
   function loadSeen() {
     try {
@@ -43,6 +46,7 @@
     const isUpdates = currentFolder === 'updates';
     const items = isUpdates ? applications : currentFolder === 'sent' ? sent : received;
     const state = isUpdates ? requestState : inboxState;
+    renderAccount();
     const signature = JSON.stringify([currentFolder, state, items]);
     if (signature === lastView) return;
     lastView = signature;
@@ -57,6 +61,12 @@
       return;
     }
     list.replaceChildren();
+    if (isUpdates && state === 'signin') {
+      empty.hidden = true;
+      list.hidden = false;
+      list.replaceChildren(signInForm());
+      return;
+    }
     const headingText = { inbox: 'Your inbox is empty', sent: 'No sent messages', updates: 'No requests yet' };
     const detailText = {
       inbox: 'Replies from your department will appear here.',
@@ -68,7 +78,9 @@
     }[state] || headingText[currentFolder];
     document.getElementById('mail-description').textContent = {
       loading: '',
-      error: 'Check that the department review service is running.'
+      error: reviewOrigin
+        ? 'Check that the department review service is running.'
+        : 'This site is not connected to the department review app yet. Use the local version of Phantom to check updates.'
     }[state] ?? detailText[currentFolder];
   }
 
@@ -77,6 +89,87 @@
     content.textContent = text;
     if (className) content.className = className;
     return content;
+  }
+
+  async function accountAction(path, form) {
+    const body = new FormData(form || undefined);
+    body.set('csrf', account.csrf);
+    const response = await fetch(reviewOrigin + path, { method: 'POST', credentials: 'include', body });
+    const result = await response.json().catch(() => ({}));
+    if (result.csrf) account.csrf = result.csrf;
+    if (response.status === 403) throw new Error('This form expired. Reload the page and try again.');
+    if (!response.ok) throw new Error(result.error || 'Could not complete that. Try again.');
+    return result;
+  }
+
+  function renderAccount() {
+    const line = document.getElementById('student-account');
+    if (!line || line.dataset.email === (account.email || '')) return;
+    line.dataset.email = account.email || '';
+    line.replaceChildren();
+    line.hidden = !account.email;
+    if (!account.email) return;
+    const out = element('button', 'Sign out', 'student-thread-link');
+    out.type = 'button';
+    out.addEventListener('click', async () => {
+      try { await accountAction('/student/logout'); } catch { /* Refresh shows the real state. */ }
+      account.email = null;
+      lastView = '';
+      refresh();
+    });
+    line.append(element('span', 'Signed in as ' + account.email), out);
+  }
+
+  function signInForm() {
+    const form = element('form', '', 'student-signin');
+    form.innerHTML = '<h3>Sign in to see your credit updates</h3>'
+      + '<p>We email a 6-digit code to your @spartans.ut.edu address. No password needed.</p>'
+      + '<label>Student email <input type="email" name="email" autocomplete="email" required maxlength="100" placeholder="name@spartans.ut.edu"></label>'
+      + '<label hidden>Code from your email <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></label>'
+      + '<div class="student-update-actions"><button class="action-link red-button" type="submit" value="code">Email me a code</button>'
+      + '<button class="action-link red-button" type="submit" value="verify" hidden>Sign in</button></div>'
+      + '<p role="status" aria-live="polite"></p>';
+    const note = form.querySelector('[role=status]');
+    const codeLabel = form.querySelector('label[hidden]');
+    const [sendButton, verifyButton] = form.querySelectorAll('button');
+    form.elements.code.addEventListener('keydown', event => {
+      if (event.key === 'Enter') { event.preventDefault(); verifyButton.click(); }
+    });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      const verifying = event.submitter?.value === 'verify';
+      sendButton.disabled = verifyButton.disabled = true;
+      note.textContent = verifying ? 'Checking your code…' : 'Sending your code…';
+      try {
+        if (!account.csrf) await refreshAccount();
+        if (verifying) {
+          const result = await accountAction('/student/verify', form);
+          account.email = result.email;
+          requestState = 'loading';
+          lastView = '';
+          await refresh();
+          return;
+        }
+        const result = await accountAction('/student/code', form);
+        codeLabel.hidden = verifyButton.hidden = false;
+        sendButton.textContent = 'Send a new code';
+        note.textContent = 'Code sent to ' + result.email + '. It expires in 10 minutes. Check your junk folder if it does not arrive.';
+        form.elements.code.value = '';
+        form.elements.code.focus();
+      } catch (error) {
+        note.textContent = error.message;
+      } finally {
+        sendButton.disabled = verifyButton.disabled = false;
+      }
+    });
+    return form;
+  }
+
+  async function refreshAccount() {
+    try {
+      const response = await fetch(reviewOrigin + '/api/student-account', { credentials: 'include' });
+      if (response.ok) account = await response.json();
+    } catch { /* The folders show the connection error. */ }
   }
 
   function requestCard(item) {
@@ -211,9 +304,14 @@
     if (pending || !reviewOrigin) return;
     pending = true;
     try {
-      await Promise.all([refreshNotes(), (async () => {
+      await Promise.all([refreshNotes(), refreshAccount(), (async () => {
         try {
           const response = await fetch(reviewOrigin + '/api/student-applications', { credentials: 'include' });
+          if (response.status === 401) {
+            requestState = 'signin';
+            applications = [];
+            return;
+          }
           if (!response.ok) throw new Error();
           ({ applications } = await response.json());
           requestState = 'ready';
@@ -251,6 +349,9 @@
     const feedback = document.getElementById('compose-status');
     let csrf, nonce;
     document.getElementById('compose-message').addEventListener('click', async () => {
+      const emailField = form.elements.student_email;
+      if (account.email) emailField.value = account.email;
+      emailField.readOnly = Boolean(account.email);
       dialog.showModal();
       if (csrf) return;
       feedback.textContent = 'Loading department contacts…';
@@ -291,6 +392,7 @@
         if (!response.ok) throw new Error(result.error || 'Could not send the message.');
         nonce = result.nonce;
         form.elements.subject.value = '';
+        if (!account.email) form.elements.student_email.value = form.elements.student_email.value.trim();
         form.elements.note.value = '';
         feedback.textContent = '';
         dialog.close();

@@ -168,3 +168,6 @@ header{background:#20292c;border-top:5px solid #b82035}
 .muted,.back{color:#59666c}
 .panel{border-color:#deddd9;border-top:4px solid #b82035;border-radius:2px;box-shadow:0 5px 22px #20292c06}
 input,select,textarea,button,.button,.notice{border-radius:2px}
+header nav{align-items:center}
+.main-site-link{padding:8px 14px;border:1px solid #ffffff66;border-radius:2px;font-weight:bold;text-decoration:none}
+.main-site-link:hover{background:#b82035;border-color:#b82035}

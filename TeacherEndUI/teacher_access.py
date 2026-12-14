@@ -63,7 +63,7 @@ def setup(app):
 
     @app.context_processor
     def staff_flag():
-        return {'staff': staff_user()}
+        return {'staff': staff_user(), 'main_site_url': student_dashboard_url().rsplit('/', 1)[0] + '/'}
 
     def page(status=200, **values):
         browser_identity()

@@ -1,12 +1,41 @@
-{% extends "messages_base.html" %}
-{% block title %}Staff sign in{% endblock %}
-{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Staff sign in | Phantom Transfer</title>
+{# Same look as the student site's staff-login.html, so staff see one sign-in design. #}
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5f1;color:#20292c;font:16px/1.6 Arial,Helvetica,sans-serif}
+header{padding:24px max(24px,calc((100vw - 1200px)/2));background:#20292c;border-top:5px solid #b82035;color:white;font-size:24px;font-weight:750}
+header:after{content:'STAFF WORKSPACE';display:block;font-size:10px;letter-spacing:3px;font-weight:500;margin-top:5px}
+main{max-width:540px;margin:58px auto;padding:0 20px}
+main>a{font-size:13px;color:#a02435}
+.card{margin-top:20px;padding:40px;background:white;border:1px solid #deddd9;border-top:4px solid #b82035;border-radius:2px;box-shadow:0 5px 22px #20292c06}
+h1{font-size:35px;letter-spacing:-1px;margin:8px 0}
+.intro{color:#59666c;font-size:15px}
+label{display:block;font-weight:600;margin:18px 0 6px}
+input,button{width:100%;font:inherit;border-radius:2px;padding:12px;border:1px solid #cdd6df}
+button{margin-top:24px;padding:14px;background:#b82035;color:white;font-weight:650;cursor:pointer;border-color:#b82035}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #e9a2a8;outline-offset:3px}
+.error{color:#a02435}
+.notice{color:#2d6a3e}
+small{display:block;color:#59666c;margin-top:20px}
+@media(max-width:850px){main{margin:35px auto}.card{padding:26px}}
+</style>
+</head>
+<body>
+<header>Phantom Transfer</header>
+<main>
+<a href="{{ home_url }}">← Back to home</a>
+<section class="card">
 {% if user and user.must_change %}
 <h1>Set your password</h1>
-<p class="muted">Choose your own password before opening staff applications.</p>
+<p class="intro">Choose your own password before opening staff applications.</p>
 {% else %}
 <h1>Staff sign in</h1>
-<p class="muted">For faculty advisors, registrars, and administrators. Students do not need an account.</p>
+<p class="intro">Review transient applications, compare syllabuses, and record your decision.</p>
 {% endif %}
 {% if notice %}
 <p class="notice" role="status">{{ notice }}</p>
@@ -15,17 +44,17 @@
 <p class="error" role="alert">{{ error }}</p>
 {% endif %}
 {% if user and user.must_change %}
-<form class="panel" method="post" action="{{ url_for('staff_password') }}">
+<form method="post" action="{{ url_for('staff_password') }}">
 <input type="hidden" name="csrf" value="{{ csrf }}">
 <label for="current">Current password</label>
 <input id="current" name="current" type="password" autocomplete="current-password" maxlength="256" required>
 <label for="new_password">New password</label>
 <input id="new_password" name="new_password" type="password" autocomplete="new-password" minlength="12" maxlength="256" required>
-<p class="muted">Use 12 to 256 characters.</p>
-<button type="submit">Save password</button>
+<small>Use 12 to 256 characters.</small>
+<button type="submit">Update password</button>
 </form>
 {% else %}
-<form class="panel" method="post" action="{{ url_for('staff_login') }}">
+<form method="post" action="{{ url_for('staff_login') }}">
 <input type="hidden" name="csrf" value="{{ csrf }}">
 <label for="username">Username</label>
 <input id="username" name="username" autocomplete="username" maxlength="40" required>
@@ -34,4 +63,9 @@
 <button type="submit">Sign in</button>
 </form>
 {% endif %}
-{% endblock %}
+<small>For faculty advisors, registrars, and administrators. Students do not need an account.</small>
+</section>
+</main>
+<script src="{{ url_for('static', filename='a11y-widget.js') }}"></script>
+</body>
+</html>

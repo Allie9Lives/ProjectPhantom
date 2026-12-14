@@ -14,7 +14,7 @@ from flask import abort, g, redirect, render_template, request, session, url_for
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'projectphantom-local'))
 import accounts  # noqa: E402
-from messaging import PUBLIC_HOSTS, browser_identity, check_csrf  # noqa: E402
+from messaging import PUBLIC_HOSTS, browser_identity, check_csrf, student_dashboard_url  # noqa: E402
 
 STAFF_ROLES = ('faculty', 'registrar', 'admin')
 STUDENT_ENDPOINTS = {
@@ -68,7 +68,8 @@ def setup(app):
     def page(status=200, **values):
         browser_identity()
         return render_template('staff_login.html', csrf=session['message_csrf'],
-                               user=signed_in_user(), **values), status
+                               user=signed_in_user(), home_url=student_dashboard_url().rsplit('/', 1)[0] + '/',
+                               **values), status
 
     @app.route('/staff/login', methods=['GET', 'POST'])
     def staff_login():

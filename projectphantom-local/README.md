@@ -1,5 +1,15 @@
 # ProjectPhantom local website
 
+## Integrated team site
+
+The current visual theme draws on UTampa's red, charcoal, white navigation and campus photography. Edit `public/home-template.html` for the landing page and `public/phantom-theme.css` for shared styling. `build_team_assets.py` publishes the landing template and the team's syllabus page. Campus photo: University of Tampa, `Homepage-what-sets-us-apart-2.jpg`, from ut.edu. The bundled photo avoids a runtime dependency on the university website.
+
+The home page now uses Vivian's Studentportal design. `/explorer.html` contains live course search, the transient PDF application and the authenticated staff review workspace incorporating Jaeden's review design. `/syllabus-review.html` connects the team's PDF/DOCX/TXT upload UI to the math-course keyword matcher on the same origin. `/support.html` completes the communications navigation with Registrar and general education contact links.
+
+Source UI files remain in `UIs/`. Run `python3 build_team_assets.py` after updating them to refresh the deployed pages and bundled matcher/extraction code. Generated files are committed so Vercel can deploy without accessing folders outside its project root. Syllabus requests use `/api/syllabus-match` on both local and Vercel servers, with a 3 MB file limit to fit Vercel request limits after base64 encoding. Keyword scores are not approval decisions. Inbox panels explain that messaging is not connected; no sample inbox or teacher decision is presented as real student data.
+
+Staff entry is available from Home's navigation. Students can open the application directly at `/explorer.html#application`. Home and support links are also available inside the explorer.
+
 Open **http://127.0.0.1:3000/** while the server is running. This is the live site, not the older test fixture on port 8765. No Tampermonkey installation is needed.
 
 ## Start again on this Mac

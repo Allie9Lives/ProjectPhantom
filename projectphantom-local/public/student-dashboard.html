@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student dashboard · Phantom Transfer</title>
+  <link rel="stylesheet" href="/phantom-theme.css">
+  <script src="/phantom-config.js" defer></script>
+  <script src="/student-dashboard.js" defer></script>
+  <script src="/a11y-widget.js" defer></script>
+</head>
+<body class="student-dashboard">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="Phantom Transfer home"><span class="wordmark-symbol" aria-hidden="true">P<span>↗</span></span><span>PHANTOM<small>TRANSFER &amp; CREDIT PLANNING</small></span></a>
+    <nav aria-label="Main navigation"><a href="/">← Back to home</a></nav>
+  </header>
+
+  <main id="main">
+    <section class="student-banner" aria-labelledby="dashboard-title">
+      <h1 id="dashboard-title">Student dashboard</h1>
+      <p>Check your transfer credit updates and contact your advisor.</p>
+    </section>
+    <div class="student-workspace student-mail">
+      <div class="student-mail-nav" role="group" aria-label="Message controls">
+        <button class="action-link red-button" id="compose-message" type="button">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4zM4 6l8 7 8-7"/></svg>
+          Send a message
+        </button>
+        <button type="button" aria-pressed="true" aria-controls="student-mail-content" data-folder="inbox">Inbox <span class="credit-update-dot" data-message-unread role="img" aria-label="Unread message" hidden></span></button>
+        <button type="button" aria-pressed="false" aria-controls="student-mail-content" data-folder="sent">Sent</button>
+        <button type="button" aria-pressed="false" aria-controls="student-mail-content" data-folder="updates">Credit updates <span class="credit-update-dot" data-credit-unread role="img" aria-label="Unread credit update" hidden></span></button>
+        <p class="student-account" id="student-account" hidden></p>
+      </div>
+      <section class="student-mail-content" id="student-mail-content" aria-labelledby="mail-heading">
+        <h2 id="mail-heading">Inbox</h2>
+        <div class="student-mail-empty" aria-live="polite" aria-atomic="true">
+          <svg aria-hidden="true" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 4h16l2 10v6H2v-6zm-2 10h6l2 3h4l2-3h6"/></svg>
+          <h3 id="mail-status">Your inbox is empty</h3>
+          <p id="mail-description">Replies from your department will appear here.</p>
+        </div>
+        <div id="dashboard-items" hidden></div>
+        <p id="dashboard-feedback" role="status"></p>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="student-compose" id="message-dialog" aria-labelledby="new-message-title">
+    <div class="student-compose-top">
+      <h2 id="new-message-title">New message</h2>
+      <button class="student-compose-close" id="close-message" type="button" aria-label="Close message">✕</button>
+    </div>
+    <form id="message-form">
+      <label>To <select name="teacher" required><option value="">Loading department contacts…</option></select></label>
+      <label>Your name <input name="student_name" autocomplete="name" maxlength="100" required></label>
+      <label>Your email <input type="email" name="student_email" autocomplete="email" maxlength="254" required></label>
+      <label>Subject <input name="subject" maxlength="160" required></label>
+      <label>Message <textarea name="note" rows="5" maxlength="5000" required></textarea></label>
+      <p id="compose-status" role="status"></p>
+      <button class="action-link red-button" type="submit" disabled>Send message</button>
+    </form>
+  </dialog>
+  <dialog class="student-compose student-conversation" id="conversation-dialog" aria-labelledby="conversation-title">
+    <div class="student-compose-top">
+      <h2 id="conversation-title">Conversation</h2>
+      <button class="student-compose-close" id="back-to-messages" type="button">← Back to inbox</button>
+    </div>
+    <div id="conversation-messages" aria-live="polite"></div>
+    <form id="reply-form" hidden>
+      <label>Reply <textarea name="reply" rows="4" maxlength="5000" required></textarea></label>
+      <button class="action-link red-button" type="submit">Send reply</button>
+    </form>
+    <p id="conversation-status" role="status"></p>
+  </dialog>
+</body>
+</html>

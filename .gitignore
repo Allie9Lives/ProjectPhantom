@@ -6,3 +6,8 @@ Projectphantom-local/*.pyc
 TeacherEndUI/private/
 TeacherEndUI/instance/
 **/__pycache__/
+
+# Local databases and OS/IDE junk
+instance/
+*.sqlite3
+**/.DS_Store

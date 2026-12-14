@@ -22,6 +22,8 @@
                 <a href="#syllabi">Compare Syllabi</a>
                 <a href="#reviewForm">Reviewer Comments</a>
             </nav>
+            <a class="main-site-link" href="{{ main_site_url }}">&larr; Main site</a>
+            {% if staff %}<form class="logout-form" method="post" action="{{ url_for('staff_logout') }}"><input type="hidden" name="csrf" value="{{ staff_csrf }}"><button type="submit" class="logout-button">Log out</button></form>{% endif %}
         </header>
         <main>
             <a class="back-link" href="{{ url_for('dashboard') }}">&larr; Back to dashboard</a>
@@ -102,40 +104,38 @@
                 </section>
             </div>
             <section id="syllabi" aria-labelledby="syllabiTitle">
-                <h2 class="section-label" id="syllabiTitle">Review syllabi</h2>
+                <h2 class="section-label" id="syllabiTitle">Compare syllabuses</h2>
+                {% if courses %}
+                {% include "course_syllabi.html" %}
+                {% elif current_course %}
                 <div class="syllabus-container">
-                    <div class="syllabus-box card">
-                        <div class="card-header">
-                            <h2>{{ "Transient Application PDF" if current_course == "" else "Transfer Syllabus" }}</h2>
-                        </div>
-                        {% if current_course == "" %}
-                        <iframe title="Submitted transient form" src="{{ url_for('application_syllabus', application_id=application_id) }}"></iframe>
-                        {% elif current_course %}
-                        <p class="page-description card-header">{{ current_course }}</p>
-                        <iframe title="Submitted transfer syllabus" src="{{ url_for('application_syllabus', application_id=application_id) }}">
-                        </iframe>
-                        {% else %}
-                        <iframe title="Transfer course syllabus" src="{{ url_for('static', filename='MAT_272_Syllabus.pdf') }}">
-                        </iframe>
-                        {% endif %}
+                    <div class="syllabus-box card syllabus-comparison-panel">
+                        <h3>UTampa syllabus</h3>
+                        {% with codes = legacy_reference_codes %}
+                        {% include "reference_syllabi.html" %}
+                        {% endwith %}
                     </div>
-                    <div class="syllabus-box card">
-                        <div class="card-header">
-                            <h2>{{ "Uploaded Course Syllabi" if courses else "Review Details" if current_course == "" else "University of Tampa Syllabus" }}</h2>
-                        </div>
-                        {% if courses %}
-                        {% include "course_syllabi.html" %}
-                        {% elif current_course == "" %}
-                        <p class="page-description card-header">No course syllabus was saved with this older application. The student can resubmit with their syllabus attached.</p>
-                        {% elif current_course %}
-                        <p class="page-description card-header">No comparison syllabus is linked to {{ equivalent_course }} yet.</p>
-                        {% else %}
-                        <iframe title="University of Tampa course syllabus" src="{{ url_for('static', filename='MAT_272_Syllabus.pdf') }}">
-                        </iframe>
-                        {% endif %}
+                    <div class="syllabus-box card syllabus-comparison-panel">
+                        <h3>Student-uploaded syllabus</h3>
+                        <iframe loading="lazy" title="Submitted transfer syllabus" src="{{ url_for('application_syllabus', application_id=application_id) }}"></iframe>
                     </div>
                 </div>
+                {% else %}
+                <p class="file-note">No course syllabuses were saved with this application.</p>
+                {% endif %}
             </section>
+            {% if current_course == "" %}
+            <section class="syllabus-box card submitted-application" aria-labelledby="submittedPdfTitle">
+                <div class="card-header">
+                    <h2 id="submittedPdfTitle">Transient Credit Application PDF</h2>
+                    <div class="file-actions">
+                        <a href="{{ url_for('application_syllabus', application_id=application_id) }}" target="_blank" rel="noopener">Open PDF ↗</a>
+                        <a href="{{ url_for('application_syllabus', application_id=application_id, download=1) }}">Download PDF</a>
+                    </div>
+                </div>
+                <iframe loading="lazy" title="Submitted Transient Credit Application" src="{{ url_for('application_syllabus', application_id=application_id) }}"></iframe>
+            </section>
+            {% endif %}
             <form method="POST" id="reviewForm">
                 <input type="hidden" name="csrf" value="{{ csrf }}">
                 <input type="hidden" name="teacher_signature" id="teacherSignature" value="">
@@ -164,6 +164,7 @@
         <script src="{{ url_for('static', filename='reviewer-signature.js') }}"></script>
         <script src="{{ url_for('static', filename='navigation.js') }}">
         </script>
+        <script src="{{ url_for('static', filename='a11y-widget.js') }}"></script>
     </body>
 </html>
 

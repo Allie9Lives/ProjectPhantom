@@ -1,21 +1,35 @@
 import hashlib
 import json
+import os
 import re
 import sqlite3
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from pathlib import Path
+
+# PHANTOM_DATA_DIR keeps every database and the session key in one folder, such as a
+# hosting provider's persistent volume. Set it before the modules below read their paths.
+DATA_DIR = os.environ.get("PHANTOM_DATA_DIR", "").strip()
+if DATA_DIR:
+    os.environ.setdefault("PHANTOM_MESSAGE_DIR", str(Path(DATA_DIR) / "private"))
+    os.environ.setdefault("PHANTOM_ACCOUNT_DB", str(Path(DATA_DIR) / "accounts.sqlite3"))
 
 from flask import Flask, Response, abort, jsonify, redirect, render_template, request, session, url_for
 from werkzeug.exceptions import RequestEntityTooLarge
 import course_uploads
-from messaging import setup as setup_messages, teacher_mailbox, browser_identity, check_csrf
+from messaging import STUDENT_ORIGINS, setup as setup_messages, teacher_mailbox, browser_identity, check_csrf
 from approved_forms import signature_image, sign_request
+from student_accounts import students, create_tables as create_student_tables, current_email
+import teacher_access
+from messaging import PUBLIC_HOSTS
 
 app = Flask(__name__)
-app.config["DATABASE"] = str(Path(app.instance_path) / "applications.sqlite3")
+app.config["DATABASE"] = str(Path(DATA_DIR or app.instance_path) / "applications.sqlite3")
+if PUBLIC_HOSTS:
+    # The host's proxy ends HTTPS, so trust its X-Forwarded-Proto to see https:// requests.
+    from werkzeug.middleware.proxy_fix import ProxyFix
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1)
 MAX_PDF_SIZE = 10 * 1024 * 1024
 app.config["MAX_CONTENT_LENGTH"] = 7 * MAX_PDF_SIZE + 65536
-STUDENT_ORIGINS = ("http://127.0.0.1:3000", "http://localhost:3000")
 
 
 def database():
@@ -84,7 +98,8 @@ def database():
     for name, definition in {
         'student_token': "TEXT NOT NULL DEFAULT ''",
         'signed_pdf': 'BLOB',
-        'approved_date': "TEXT NOT NULL DEFAULT ''"
+        'approved_date': "TEXT NOT NULL DEFAULT ''",
+        'reviewed_at': "TEXT NOT NULL DEFAULT ''"
     }.items():
         if name not in columns:
             connection.execute(f"ALTER TABLE applications ADD COLUMN {name} {definition}")
@@ -106,7 +121,11 @@ def dashboard():
 
     try:
         application_rows = connection.execute(
-            "SELECT * FROM applications ORDER BY id DESC"
+            # Hide only the built-in sample row. Older real requests may predate transient_submissions.
+            """SELECT * FROM applications
+               WHERE NOT (student_email = 'john@email.com' AND NOT EXISTS (
+                   SELECT 1 FROM transient_submissions WHERE application_id = applications.id))
+               ORDER BY id DESC"""
         ).fetchall()
 
     finally:
@@ -197,8 +216,11 @@ def review_application(application_id):
                     error = str(exc)
             if not error:
                 connection.execute(
-                    "UPDATE applications SET status=?, comments=?, signed_pdf=?, approved_date=? WHERE id=?",
-                    (decision, comments, signed_pdf, date.today().isoformat() if signed_pdf else '', application_id)
+                    """UPDATE applications
+                       SET status=?, comments=?, signed_pdf=?, approved_date=?, reviewed_at=?
+                       WHERE id=?""",
+                    (decision, comments, signed_pdf, date.today().isoformat() if signed_pdf else '',
+                     datetime.now(timezone.utc).isoformat(), application_id)
                 )
                 connection.commit()
                 return redirect(url_for("review_application", application_id=application_id))
@@ -237,6 +259,7 @@ def review_application(application_id):
         "reviewer.html",
         application_id=application_id,
         courses=courses,
+        legacy_reference_codes=course_uploads.reference_codes(application["equivalent_course"]),
         current_course=application["current_course"],
         student_name=application["student_name"],
         student_email=application["student_email"],
@@ -251,20 +274,16 @@ def review_application(application_id):
         match_score=match_score,
         active_bars=active_bars,
         bar_color=bar_color
-<<<<<<< HEAD
     ), 400 if error else 200
 
-=======
-    )
-#.
->>>>>>> 1b1f3f56187d505d5ac0a337fb0479804b769862
-
 @app.after_request
-def allow_student_upload(response):
+def allow_student_site(response):
 
     origin = request.headers.get("Origin")
 
-    if request.endpoint == "submit_application":
+    if request.endpoint in ("submit_application", "student_applications", "student_reference_courses",
+                            "messages.contact", "messages.student_notes", "messages.student_thread",
+                            "students.account", "students.send_code", "students.verify", "students.logout"):
         response.vary.add("Origin")
 
         if origin in STUDENT_ORIGINS:
@@ -278,7 +297,7 @@ def allow_student_upload(response):
 def submit_application():
 
     if request.headers.get("Origin") not in STUDENT_ORIGINS:
-        return jsonify(error="Open the Transient Application page through port 3000."), 403
+        return jsonify(error="Open the Transient Application page from the Phantom student site."), 403
 
     try:
         student_name = request.form.get("student_name", "").strip()
@@ -287,9 +306,13 @@ def submit_application():
         target_course = request.form.get("targetCourse", "").strip()
         transient_form = request.files.get("transient_form")
         form_key = request.form.get("submission_key", "")
+        department = request.form.get("department", "math")
 
     except RequestEntityTooLarge:
         return jsonify(error="The transient form must be 10 MB or smaller."), 413
+
+    if department != "math":
+        return jsonify(error="Choose the Math Department for review."), 400
 
     fields = (student_name, student_id, school, target_course)
 
@@ -345,7 +368,7 @@ def submit_application():
                 )
                 VALUES (?, ?, ?, ?, ?, ?, -1, 'pending')
             """, (
-                student_name, "", student_id,
+                student_name, current_email() or "", student_id,
                 school, target_course, date.today().strftime("%m/%d/%Y")
             ))
 
@@ -388,11 +411,20 @@ def application_syllabus(application_id):
     if syllabus is None:
         abort(404)
 
-    return Response(
-        syllabus["pdf"],
-        mimetype="application/pdf",
-        headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"}
-    )
+    from io import BytesIO
+    from flask import send_file
+    return send_file(BytesIO(syllabus["pdf"]), mimetype="application/pdf",
+                     download_name="Transient-credit-application.pdf",
+                     as_attachment=request.args.get("download") == "1")
+
+
+@app.get("/reference-syllabi/<code>")
+def reference_syllabus(code):
+    from flask import send_file
+    reference = course_uploads.reference_pdf(code)
+    if reference is None:
+        abort(404)
+    return send_file(reference, mimetype="application/pdf", download_name=reference.name)
 
 
 @app.route("/applications/<int:application_id>/courses/<int:course_id>/syllabus")
@@ -409,7 +441,8 @@ def course_syllabus(application_id, course_id):
         abort(404)
     from io import BytesIO
     from flask import send_file
-    if request.args.get("preview") == "1":
+    preview = request.args.get("preview")
+    if preview in ("1", "pdf"):
         if course["filename"].lower().endswith(".pdf"):
             return send_file(BytesIO(course["syllabus"]), download_name=course["filename"],
                              mimetype="application/pdf", as_attachment=False)
@@ -417,19 +450,31 @@ def course_syllabus(application_id, course_id):
             text = course_uploads.extract_text(course["filename"], course["syllabus"])
         except ValueError:
             return Response("This file cannot be previewed. Use Download syllabus to open it.", mimetype="text/plain")
+        if preview == "pdf":
+            return send_file(course_uploads.make_preview_pdf(text, course["filename"]),
+                             mimetype="application/pdf", download_name="Student-syllabus-preview.pdf")
         return Response(text, mimetype="text/plain")
     return send_file(BytesIO(course["syllabus"]), download_name=course["filename"],
                      mimetype="application/octet-stream", as_attachment=True)
 
 
+@app.get("/api/student-reference-courses")
+def student_reference_courses():
+    return jsonify(courses=course_uploads.list_reference_courses())
+
+
 @app.get("/api/student-applications")
 def student_applications():
-    student = browser_identity()
+    if not current_email():
+        return jsonify(error="Sign in with your @spartans.ut.edu email to track applications."), 401
+    student = browser_identity(create=False)
+    if student is None:
+        return jsonify(applications=[])
     connection = database()
     try:
         rows = connection.execute("""
             SELECT id, transfer_institution, equivalent_course, request_date, status,
-                   comments, approved_date, signed_pdf IS NOT NULL AS download_ready
+                   comments, approved_date, reviewed_at, signed_pdf IS NOT NULL AS download_ready
             FROM applications WHERE student_token=? ORDER BY id DESC
         """, (student,)).fetchall()
     finally:
@@ -439,7 +484,11 @@ def student_applications():
 
 @app.get("/student-applications/<int:application_id>/download")
 def student_application_download(application_id):
-    student = browser_identity()
+    if not current_email():
+        abort(401)
+    student = browser_identity(create=False)
+    if student is None:
+        abort(404)
     connection = database()
     try:
         application = connection.execute("SELECT status, signed_pdf FROM applications WHERE id=? AND student_token=?",
@@ -453,7 +502,8 @@ def student_application_download(application_id):
     from io import BytesIO
     from flask import send_file
     return send_file(BytesIO(application['signed_pdf']), mimetype='application/pdf',
-                     download_name='Approved-transient-credit-request.pdf', as_attachment=True)
+                     download_name='Approved-transient-credit-request.pdf',
+                     as_attachment=request.args.get('preview') != '1')
 
 
 @app.template_filter("match_color")
@@ -466,6 +516,10 @@ def match_color(score):
 
 
 setup_messages(app)
+teacher_access.setup(app)
+app.register_blueprint(students)
+with app.app_context():
+    create_student_tables()
 
 
 @app.template_filter("message_date")

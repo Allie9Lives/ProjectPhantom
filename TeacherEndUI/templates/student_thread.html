@@ -1,7 +1,7 @@
 {% extends "messages_base.html" %}
 {% block title %}Conversation{% endblock %}
 {% block content %}
-<a class="back" href="/student-dashboard">← Inbox &amp; Forms</a>
+<a class="back" href="{{ student_dashboard_url }}">← Back to inbox</a>
 <h1>{{ note.subject }}</h1>
 <article class="panel">
 <h2>{{ 'Message from ' if note.sender == 'teacher' else 'Your note to ' }}{{ note.recipient_name }}</h2>

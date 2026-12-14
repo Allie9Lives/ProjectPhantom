@@ -1,25 +1,40 @@
 {% extends "messages_base.html" %}
-{% block title %}Inbox{% endblock %}
+{% block title %}Messages{% endblock %}
 {% block content %}
 <a class="back" href="/">← Teacher dashboard</a>
 <div class="mail-heading">
-    <div><h1>Inbox</h1><p class="muted">{{ teacher.name }}</p></div>
+    <div><h1>Messages</h1><p class="muted">{{ teacher.name }}</p></div>
     <button type="button" id="composeStudent">Contact Student</button>
 </div>
 {% if request.args.get('sent') %}<p role="status">Message sent to the student’s inbox.</p>{% endif %}
+{% if request.args.get('updated') == 'move' %}<p role="status">Conversation moved to Trash.</p>{% endif %}
+{% if request.args.get('updated') == 'restore' %}<p role="status">Conversation restored.</p>{% endif %}
 <div class="panel mail-panel">
     <nav class="mail-tabs" aria-label="Message folders">
-        <a href="/messages?folder=received" {% if folder == 'received' %}aria-current="page"{% endif %}>Received</a>
-        <a href="/messages?folder=sent" {% if folder == 'sent' %}aria-current="page"{% endif %}>Sent</a>
+        {% for key, label in [('received', 'Inbox'), ('sent', 'Sent'), ('trash', 'Trash')] %}
+        <a href="{{ url_for('messages.teacher_inbox', folder=key) }}" {% if folder == key %}aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
     </nav>
     {% for note in notes %}
-    <a class="mail-row" href="{{ url_for('messages.teacher_thread', note_id=note.note_id) }}">
-        <div class="mail-row-header"><strong>{{ note.student_name }}</strong><span>{{ note.created|message_date }}</span></div>
-        <h2>{{ note.subject }}</h2>
-        <p>{{ note.body|truncate(130) }}</p>
-    </a>
+    <div class="mail-entry">
+        <a class="mail-row" href="{{ url_for('messages.teacher_thread', note_id=note.note_id) }}">
+            <strong>{{ note.student_name }}</strong>
+            <span class="mail-summary"><b>{{ note.subject }}</b> <span>{{ note.body|truncate(130) }}</span></span>
+            <span class="mail-date">{{ note.created|message_date }}</span>
+        </a>
+        <form method="post" action="{{ url_for('messages.manage_trash', note_id=note.note_id) }}">
+            <input type="hidden" name="csrf" value="{{ csrf }}">
+            <input type="hidden" name="folder" value="{{ folder }}">
+            <button class="mail-action" name="action" value="{{ 'restore' if folder == 'trash' else 'move' }}"
+                    aria-label="{{ 'Restore' if folder == 'trash' else 'Move to Trash' }}: {{ note.subject }}">
+                {{ 'Restore' if folder == 'trash' else 'Move to Trash' }}
+            </button>
+        </form>
+    </div>
     {% else %}
-    <div class="mail-empty"><h2>No {{ folder }} messages yet</h2><p>Student messages and your replies will appear here.</p></div>
+    <div class="mail-empty">
+        <h2>{{ {'received': 'Your inbox is empty', 'sent': 'No sent messages yet', 'trash': 'Trash is empty'}[folder] }}</h2>
+    </div>
     {% endfor %}
 </div>
 <dialog id="studentCompose" class="teacher-compose" aria-labelledby="composeTitle">
@@ -33,7 +48,7 @@
         <select name="student" id="studentRecipient" required>
             <option value="">Choose a student</option>
             {% for student in students %}
-            <option value="{{ student.id }}" {% if request.form.get('student') == student.id|string %}selected{% endif %}>{{ student.student_name }} — {{ student.student_email }}</option>
+            <option value="{{ student.id }}" {% if request.form.get('student') == student.id|string %}selected{% endif %}>{{ student.student_name }} — {{ student.student_email or student.subject }}</option>
             {% endfor %}
         </select>
         <label for="studentSubject">Subject</label>

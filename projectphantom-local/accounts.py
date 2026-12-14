@@ -19,8 +19,29 @@ def init():
         if 'last_login' not in columns:
             c.execute('ALTER TABLE users ADD COLUMN last_login REAL')
             c.execute("UPDATE users SET last_login=(SELECT max(at) FROM audit WHERE audit.username=users.username AND action='login' AND (users.created_at IS NULL OR at>=users.created_at))")
+        # A hosted copy sets PHANTOM_ADMIN_PASSWORD so nobody can claim the default admin/password account first.
+        chosen=os.environ.get('PHANTOM_ADMIN_PASSWORD','')
         if not c.execute('SELECT 1 FROM users LIMIT 1').fetchone():
-            salt=secrets.token_hex(16);c.execute('INSERT INTO users(username,salt,hash,role,must_change,created_at) VALUES (?,?,?,?,1,?)',('admin',salt,password_hash('password',salt),'admin',time.time()))
+            salt=secrets.token_hex(16);c.execute('INSERT INTO users(username,salt,hash,role,must_change,created_at) VALUES (?,?,?,?,?,?)',('admin',salt,password_hash(chosen or 'password',salt),'admin',0 if chosen else 1,time.time()))
+        elif chosen:
+            # Apply PHANTOM_ADMIN_PASSWORD whenever its value changes, so changing it on the host resets the admin password.
+            # A password the admin later sets on the site is kept until the variable changes again.
+            c.execute('CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)')
+            applied=c.execute("SELECT value FROM settings WHERE key='admin_env_password'").fetchone()
+            if applied:
+                applied_salt,applied_hash=applied[0].split(':')
+                changed=not hmac.compare_digest(password_hash(chosen,applied_salt),applied_hash)
+            else:changed=True
+            if changed:
+                salt=secrets.token_hex(16);hashed=password_hash(chosen,salt)
+                if c.execute("SELECT 1 FROM users WHERE username='admin'").fetchone():
+                    c.execute("UPDATE users SET salt=?,hash=?,must_change=0,disabled=0 WHERE username='admin'",(salt,hashed))
+                else:
+                    c.execute('INSERT INTO users(username,salt,hash,role,must_change,created_at) VALUES (?,?,?,?,?,?)',('admin',salt,hashed,'admin',0,time.time()))
+                c.execute("DELETE FROM sessions WHERE username='admin'")
+                c.execute('INSERT INTO audit(username,action,at) VALUES (?,?,?)',('admin','password_reset_from_env',time.time()))
+                record_salt=secrets.token_hex(16)
+                c.execute("INSERT OR REPLACE INTO settings(key,value) VALUES ('admin_env_password',?)",(record_salt+':'+password_hash(chosen,record_salt),))
     os.chmod(DB,0o600)
 def session(headers):
     try:

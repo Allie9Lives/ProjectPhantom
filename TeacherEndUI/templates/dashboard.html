@@ -23,6 +23,8 @@
                 <a href="{{ url_for('dashboard', folder='pending') }}#inbox">Pending Applications</a>
                 <a href="{{ url_for('dashboard', folder='reviewed') }}#inbox">Reviewed Applications</a>
             </nav>
+            <a class="main-site-link" href="{{ main_site_url }}">&larr; Main site</a>
+            {% if staff %}<form class="logout-form" method="post" action="{{ url_for('staff_logout') }}"><input type="hidden" name="csrf" value="{{ staff_csrf }}"><button type="submit" class="logout-button">Log out</button></form>{% endif %}
         </header>
         <main>
             <section class="heading" aria-labelledby="pageTitle">
@@ -122,5 +124,6 @@
         </main>
         <script src="{{ url_for('static', filename='navigation.js') }}">
         </script>
+        <script src="{{ url_for('static', filename='a11y-widget.js') }}"></script>
     </body>
 </html>

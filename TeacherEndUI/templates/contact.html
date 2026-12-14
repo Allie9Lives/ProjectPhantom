@@ -1,10 +1,10 @@
 {% extends "messages_base.html" %}
 {% block title %}Contact a Teacher{% endblock %}
 {% block content %}
-<a class="back" href="/student-dashboard">← Back to dashboard</a>
+<a class="back" href="{{ student_dashboard_url }}">← Back to dashboard</a>
 <h1>Contact a Teacher</h1>
-<p class="muted">Send a note about your course or transfer review. Replies appear in Inbox &amp; Forms.</p>
-<p class="notice">Your message history is kept for this browser. Use the same browser and address to see replies. This sends an in-app note, not an email.</p>
+<p class="muted">Send a note about your course or transfer review. Replies appear in your Student dashboard inbox.</p>
+<p class="notice">Use the same browser to see replies before signing in.</p>
 {% if error %}
 <p class="error" role="alert">{{ error }}</p>
 {% endif %}

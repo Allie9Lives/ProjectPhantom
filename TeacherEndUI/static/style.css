@@ -821,3 +821,26 @@ a:focus-visible, button:focus-visible, textarea:focus-visible {
 .teacher-signature p { color: var(--muted); font-size: 14px; line-height: 1.6; }
 #teacherSignatureCanvas { display: block; width: 100%; max-width: 700px; height: 140px; border: 1px solid var(--line); border-radius: 8px; background: white; touch-action: none; margin: 16px 0; }
 #clearTeacherSignature { padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; background: white; cursor: pointer; }
+
+.inbox-link { margin: 0; }
+.syllabus-comparison-panel { padding: 18px; min-width: 0; }
+.syllabus-comparison-panel h3 { margin: 0; }
+.submitted-application { margin: 24px 0; }
+
+/* Staff workspace look: matches the staff sign-in page and the student site's staff pages. */
+:root { --bg: #f7f5f1; --line: #deddd9; --text: #20292c; --muted: #59666c; }
+.topbar { background: #20292c; border-top: 5px solid var(--red); }
+.brand:after { content: 'STAFF WORKSPACE'; display: block; font-size: 10px; letter-spacing: 3px; font-weight: 500; margin-top: 3px; }
+.menu-button { border-radius: 2px; }
+.dropdown, .dropdown a { border-radius: 2px; }
+.eyebrow { font-size: 35px; letter-spacing: -1px; text-transform: none; color: var(--text); margin-bottom: 8px; }
+.page-description { font-size: 15px; }
+.card { border-radius: 2px; border-top: 4px solid var(--red); box-shadow: 0 5px 22px #20292c06; }
+.icon, .inbox-tab, .contact-student, .count-badge, .decision-button, #clearTeacherSignature,
+.comments-section textarea, #teacherSignatureCanvas, .syllabus-box iframe.uploaded-syllabus { border-radius: 2px; }
+.action-card:hover { background: white; box-shadow: 0 16px 30px #20292c12; transform: translateY(-4px); }
+.main-site-link { margin-left: auto; padding: 10px 16px; border: 1px solid #ffffff66; border-radius: 2px; color: white; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.main-site-link:hover { background: var(--red); border-color: var(--red); }
+.logout-form { margin: 0; }
+.logout-button { padding: 10px 16px; border: 1px solid var(--red); border-radius: 2px; background: var(--red); color: white; font-size: 13px; font-weight: 700; cursor: pointer; }
+.logout-button:hover { background: #8e182b; }

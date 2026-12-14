@@ -9,6 +9,7 @@ import json
 import logging
 import os
 import ssl
+from email.utils import parseaddr
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
@@ -31,7 +32,10 @@ def send_code(email, code):
         saved = {}
     key = os.environ.get('MAILERSEND_API_KEY') or saved.get('api_key')
     sender = os.environ.get('MAILERSEND_FROM') or saved.get('from')
-    if not key or not sender:
+    # Accept a pasted value like '"Phantom <no-reply@example.com>"' as well as a bare address.
+    sender = parseaddr((sender or '').strip().strip('"\''))[1]
+    key = (key or '').strip().strip('"\'')
+    if not key or '@' not in sender:
         raise RuntimeError('Email sending is not set up. Ask staff to configure MailerSend.')
     text = (f'Your Phantom Transfer sign-in code is {code}.\n\n'
             'It expires in 10 minutes. If you did not ask for this code, ignore this email.')

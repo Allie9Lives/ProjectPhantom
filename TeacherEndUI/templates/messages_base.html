@@ -14,6 +14,8 @@
 <nav>
 <a href="/">Teacher dashboard</a>
 <a href="/messages">Inbox</a>
+<a class="main-site-link" href="{{ main_site_url }}">&larr; Main site</a>
+{% if staff %}<form class="logout-form" method="post" action="{{ url_for('staff_logout') }}"><input type="hidden" name="csrf" value="{{ staff_csrf }}"><button type="submit" class="logout-button">Log out</button></form>{% endif %}
 </nav>
 {% else %}
 <a href="{{ student_dashboard_url }}">Phantom Transfer</a>

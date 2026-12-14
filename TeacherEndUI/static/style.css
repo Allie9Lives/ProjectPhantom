@@ -839,3 +839,8 @@ a:focus-visible, button:focus-visible, textarea:focus-visible {
 .icon, .inbox-tab, .contact-student, .count-badge, .decision-button, #clearTeacherSignature,
 .comments-section textarea, #teacherSignatureCanvas, .syllabus-box iframe.uploaded-syllabus { border-radius: 2px; }
 .action-card:hover { background: white; box-shadow: 0 16px 30px #20292c12; transform: translateY(-4px); }
+.main-site-link { margin-left: auto; padding: 10px 16px; border: 1px solid #ffffff66; border-radius: 2px; color: white; font-size: 13px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.main-site-link:hover { background: var(--red); border-color: var(--red); }
+.logout-form { margin: 0; }
+.logout-button { padding: 10px 16px; border: 1px solid var(--red); border-radius: 2px; background: var(--red); color: white; font-size: 13px; font-weight: 700; cursor: pointer; }
+.logout-button:hover { background: #8e182b; }

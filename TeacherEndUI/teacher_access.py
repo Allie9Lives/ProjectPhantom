@@ -63,7 +63,11 @@ def setup(app):
 
     @app.context_processor
     def staff_flag():
-        return {'staff': staff_user()}
+        staff = staff_user()
+        if staff:
+            browser_identity()
+        return {'staff': staff, 'main_site_url': student_dashboard_url().rsplit('/', 1)[0] + '/',
+                'staff_csrf': session.get('message_csrf', '') if staff else ''}
 
     def page(status=200, **values):
         browser_identity()

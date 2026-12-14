@@ -23,6 +23,7 @@
                 <a href="#reviewForm">Reviewer Comments</a>
             </nav>
             <a class="main-site-link" href="{{ main_site_url }}">&larr; Main site</a>
+            {% if staff %}<form class="logout-form" method="post" action="{{ url_for('staff_logout') }}"><input type="hidden" name="csrf" value="{{ staff_csrf }}"><button type="submit" class="logout-button">Log out</button></form>{% endif %}
         </header>
         <main>
             <a class="back-link" href="{{ url_for('dashboard') }}">&larr; Back to dashboard</a>

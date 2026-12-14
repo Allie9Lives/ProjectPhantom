@@ -171,3 +171,6 @@ input,select,textarea,button,.button,.notice{border-radius:2px}
 header nav{align-items:center}
 .main-site-link{padding:8px 14px;border:1px solid #ffffff66;border-radius:2px;font-weight:bold;text-decoration:none}
 .main-site-link:hover{background:#b82035;border-color:#b82035}
+.logout-form{margin:0}
+.logout-button{margin:0;padding:8px 14px;font-weight:bold;font-size:14px}
+.logout-button:hover{background:#8e182b}

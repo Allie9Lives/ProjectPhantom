@@ -161,3 +161,10 @@ button,.button{
 .compose-top button { background: transparent; margin: 0; padding: 0 4px; font-size: 26px; }
 .compose-body { padding: 20px; }
 @media (max-width: 500px) { .mail-heading { flex-wrap: wrap; } }
+
+/* Staff workspace look: matches the staff sign-in page and the student site's staff pages. */
+body{background:#f7f5f1;color:#20292c}
+header{background:#20292c;border-top:5px solid #b82035}
+.muted,.back{color:#59666c}
+.panel{border-color:#deddd9;border-top:4px solid #b82035;border-radius:2px;box-shadow:0 5px 22px #20292c06}
+input,select,textarea,button,.button,.notice{border-radius:2px}

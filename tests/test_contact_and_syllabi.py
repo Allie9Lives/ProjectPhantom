@@ -469,9 +469,11 @@ class StudentAccountTest(unittest.TestCase):
         for _ in range(5):
             self.assertEqual(verify_code(browser,'tries.test@spartans.ut.edu',wrong).status_code,400)
         self.assertEqual(verify_code(browser,'tries.test@spartans.ut.edu',code).status_code,400)  # locked after 5 tries
-        for _ in range(2):request_code(browser,'tries.test@spartans.ut.edu')
+        # There is no per-student limit, so a locked-out student can ask for another code right away.
+        for _ in range(3):request_code(browser,'tries.test@spartans.ut.edu')
         response,code=request_code(browser,'tries.test@spartans.ut.edu')
-        self.assertEqual(response.status_code,429);self.assertIsNone(code)
+        self.assertEqual(response.status_code,200)
+        self.assertEqual(verify_code(browser,'tries.test@spartans.ut.edu',code).status_code,200)
         csrf=browser.get('/api/student-account',base_url=BASE).json['csrf']
         with patch('mailer.send_code',side_effect=RuntimeError('Could not send the code. Try again in a minute.')):
             failed=browser.post('/student/code',base_url=BASE,data={'csrf':csrf,'email':'down.test@spartans.ut.edu'})

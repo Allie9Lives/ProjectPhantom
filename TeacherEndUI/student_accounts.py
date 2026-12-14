@@ -20,7 +20,6 @@ students = Blueprint('students', __name__)
 EMAIL = re.compile(r'[a-z0-9._%+-]{1,64}@spartans\.ut\.edu')
 CODE_LIFETIME = 600
 MAX_TRIES = 5
-SENDS_PER_EMAIL = 3  # per SEND_WINDOW
 SENDS_TOTAL = 100  # per SEND_WINDOW, protects the email quota
 SEND_WINDOW = 900
 
@@ -86,9 +85,10 @@ def send_code():
     with connect() as c:
         c.execute('BEGIN IMMEDIATE')
         c.execute('DELETE FROM student_code_sends WHERE at < ?', (now - SEND_WINDOW,))
-        if (c.execute('SELECT count(*) FROM student_code_sends WHERE email=?', (email,)).fetchone()[0] >= SENDS_PER_EMAIL
-                or c.execute('SELECT count(*) FROM student_code_sends').fetchone()[0] >= SENDS_TOTAL):
-            return jsonify(error='Too many codes requested. Try again in 15 minutes.'), 429
+        # No per-student limit: a student can ask for a new code at any time.
+        # Only the site-wide cap remains, so a flood of requests can't use up the MailerSend quota.
+        if c.execute('SELECT count(*) FROM student_code_sends').fetchone()[0] >= SENDS_TOTAL:
+            return jsonify(error='Sign-in emails are busy right now. Try again shortly.'), 429
         c.execute('INSERT INTO student_code_sends(email, at) VALUES (?, ?)', (email, now))
         c.execute('INSERT OR REPLACE INTO student_codes VALUES (?, ?, ?, 0)', (email, code_hash(email, code), now + CODE_LIFETIME))
     try:
